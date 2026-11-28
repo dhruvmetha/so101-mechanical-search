@@ -103,7 +103,7 @@ at least 2 cm in front of the board's front edge, tilt under 20°, all held for 
 A run counts as a pull-out success only if it gets there, so it includes the grasp.
 
 **Push outcome** (studies 02 to 05): slid (max tilt ≤ 5°), leaned (5° to 20°, stayed up), toppled (> 20°), or glitch
-(section 15). Study 05 adds **jammed** against a wall, a failure: the arm touches a side wall, the back wall or the
+(section 16). Study 05 adds **jammed** against a wall, a failure: the arm touches a side wall, the back wall or the
 top board, or pushes with more than 100 N while the red touches one.
 
 ## 5. Skills and parameters
@@ -377,7 +377,8 @@ start, 5 mm short of the cylinder, moved up to ±1 cm sideways and 0 to 1 cm bac
 redrawn and counted; then jammed, glitch, toppled, off the board, or the exact check decides.
 
 - **27.1% of trials made the red retrievable** (1315 of 4860 non-glitch; 95% interval 25.8 to 28.3%). Still blocked
-  55.6%, toppled 10.6%, jammed 6.0%, gray off the board 0.7%; 140 glitches excluded (but see section 14). 45% of
+  55.6%, toppled 10.6%, jammed 6.0%, gray off the board 0.7%; 140 glitches excluded (recounted with rule v2 in
+  section 14: toppled 11.8%). 45% of
   sampled sweeps were refused before moving.
 - **Which cylinder matters most.** In every scene exactly one gray gives 42 to 79% success; the other two give 0 to
   22% (both 0 in 5 scenes). Sweeping the red gives 15 to 58%.
@@ -413,15 +414,17 @@ gripper values IK plans with.
 |---|---|---|
 | success | 27.1% (25.8 to 28.3) | 20.5% (19.3 to 21.6) |
 | still blocked | 55.6% | 70.5% |
-| toppled, as reported | 10.6% (9.7 to 11.5) | 0.55% (0.4 to 0.8) |
-| toppled, counting glitch-flagged trials that toppled (of all 5000; section 14) | 12.9% (12.0 to 13.9) | 4.4% (3.9 to 5.0) |
+| toppled, as reported (rule v1) | 10.6% (9.7 to 11.5) | 0.55% (0.4 to 0.8) |
+| **toppled, recounted with rule v2 (section 14)** | **11.8% (10.9 to 12.7)** | **4.7% (4.1 to 5.3)** |
+| success, rule v2 | 27.0% (25.8 to 28.3) | 19.7% (18.6 to 20.9) |
+| glitch, rule v2 (of all 5000) | 2.5% | 0.6% |
 | jammed | 6.0% (5.4 to 6.7) | 8.3% (7.5 to 9.1) |
 | gray left the board | 0.74% | 0.17% |
 | glitch-flagged (of all 5000) | 2.8% | 5.8% |
 | refused before moving | 45.0% | 32.1% |
 | mean progress | 12.0 mm | 7.3 mm |
 
-- **Topples fall to about a third, not to zero.** A lone cylinder never toppled, but in clutter a swept cylinder
+- **Topples fall to about 40% (11.8% to 4.7% under rule v2), not to zero.** A lone cylinder never toppled, but in clutter a swept cylinder
   pushes or pinches a neighbour, which falls (the fastest cylinder was the swept one in only 88 of the 291 glitch
   replays).
 - **Success falls**, because 4.5 cm cylinders crowd the same board: the plan's starting overlap with the nearest gray
@@ -432,15 +435,78 @@ gripper values IK plans with.
 Videos (`videos/README.md`): study 10 front | wrist; study 11 top-down with the sweep drawn | wrist, 3 successes and
 3 failures each.
 
-## 14. Known issues (not yet fixed)
+## 14. Success against clutter (study 12)
 
-1. **The glitch rule hides real topples in clutter.** A trial is a glitch when an arm-cylinder force passes 100 N or
-   any cylinder passes 1 m/s, and that test comes before the topple outcome. The limits were set on lone-cylinder
-   pushes. Replaying every glitch-flagged trial (same seed, same sweep; study 11 `--parts glitches`): 133 of study
-   10's 140 and 195 of study 11's 291 ended with a cylinder toppled (the env's own check). In study 11, 130 of the 140
-   flagged with forces of 100 N or less had a cylinder past the topple angle (median largest tilt 37.2°). **Corrected
-   topple rates: 12.9% (study 10) and 4.4% (study 11), against the reported 10.6% and 0.55%.** Studies 01 to 08 used
-   the same rule, mostly on lone cylinders where it was measured; studies 07 and 08 have grays and were not checked.
+Outputs: `studies/12_clutter_scaling/outputs/` (reclassify_table.csv, reclassify_summary.json, reclassify_replays.csv,
+trials.csv, per_n_table.csv, summary.json, success_vs_n.png, outcomes_vs_n.png, examples/). Details:
+`studies/12_clutter_scaling/README.md`. Ran after the friction-order fix.
+
+Dhruv's question: with study 11's wide cylinders, how does the chance that one random sweep frees the red change as
+the board fills, from 3 to 10 cylinders (the red included)?
+
+**Step 0, outcome rule v2** (`random_sweeps.classify_v2`), in this order: glitch only for a solver blow-up (any
+contact over 1000 N or any cylinder over 5 m/s, `measures.is_blowup`); toppled (any cylinder past 20°); jammed against
+a wall; gray off the board; red off, arm hit the shelf; else the exact check says success or still blocked. No
+arm-force limit for topples. Every study 10 and 11 trial v2 could move was replayed with its seed (1899 replays) and
+reclassified; v2 moved none of 100 sampled successes or still-blocked trials per study. Corrected counts (rates of
+non-glitch trials):
+
+| outcome | study 10, v1 | study 10, v2 | study 11, v1 | study 11, v2 |
+|---|---|---|---|---|
+| success | 27.1% | 27.0% | 20.5% | 19.7% |
+| still blocked | 55.6% | 55.5% | 70.5% | 67.7% |
+| toppled | 10.6% | 11.8% | 0.5% | 4.7% |
+| jammed | 6.0% | 5.0% | 8.3% | 7.2% |
+| gray left the board | 0.7% | 0.7% | 0.2% | 0.2% |
+| arm hit the shelf | 0 | 0 | 2 trials | 0.6% |
+| glitch (of all 5000) | 2.8% | 2.5% | 5.8% | 0.6% |
+
+63 of study 10's 981 replays did not reproduce (its scene random4_0000 ran partly with the friction bug) and keep
+their saved outcome.
+
+**Steps 1 and 2.** N = 3 to 10, 500 trials per N, each trial its own random scene (seed [12, N, trial, attempt]): the
+red in study 11's graspable zone inside the action box, grays anywhere, kept only if the exact check says the red is
+blocked (up to 50 attempts; none hit the limit). Then one random sweep, sampled as in studies 10 and 11, classified by
+rule v2. 4000 trials in 6672 s on 10 workers.
+
+| N | already solvable draws | success (95% interval) | swept the red | swept a gray | toppled | jammed | arm hit shelf | glitch | refused |
+|---|---|---|---|---|---|---|---|---|---|
+| 3 | 79.5% | 27.8% (24.1 to 31.9) | 29.0% | 27.3% | 1.8% | 6.4% | 0 | 0 | 0.34 |
+| 4 | 69.5% | 24.0% (20.5 to 28.0) | 28.8% | 22.8% | 4.6% | 7.4% | 0.6% | 0.2% | 0.35 |
+| 5 | 59.1% | 23.7% (20.2 to 27.7) | 38.5% | 20.4% | 4.6% | 7.8% | 1.4% | 0.6% | 0.37 |
+| 6 | 49.0% | 15.2% (12.3 to 18.6) | 26.7% | 13.1% | 4.9% | 8.5% | 1.2% | 1.2% | 0.36 |
+| 7 | 42.9% | 15.3% (12.4 to 18.7) | 31.8% | 11.9% | 5.0% | 13.5% | 0.6% | 0.4% | 0.38 |
+| 8 | 27.8% | 10.7% (8.3 to 13.7) | 30.5% | 8.0% | 9.5% | 9.9% | 1.4% | 1.0% | 0.36 |
+| 9 | 25.0% | 11.6% (9.1 to 14.7) | 17.4% | 10.7% | 10.8% | 12.6% | 2.9% | 1.8% | 0.39 |
+| 10 | 17.6% | 7.8% (5.7 to 10.5) | 18.0% | 6.3% | 15.7% | 9.4% | 3.7% | 2.2% | 0.42 |
+
+Outcome shares are of non-glitch trials, glitches of all 500; "refused" is refused sweep draws / (refused +
+executed). Crowding failures (no room, or did not settle) were at most 1.0% of draws per N.
+
+![success against N](studies/12_clutter_scaling/outputs/success_vs_n.png)
+![outcomes against N](studies/12_clutter_scaling/outputs/outcomes_vs_n.png)
+
+- **Success falls about 3 points per added cylinder**, 27.8% at N = 3 to 7.8% at N = 10; neighbouring Ns (4 and 5,
+  6 and 7, 8 and 9) are within noise of each other.
+- **Sweeping the red holds up; sweeping a gray doesn't.** The red: 27 to 39% up to N = 8, about 18% at 9 and 10. A
+  gray: 27.3% down to 6.3%, as a random gray is less often the one in the way.
+- **Topples come back with crowding**: 1.8% to 15.7%. The size was chosen on a lone cylinder; in a crowd, cylinders
+  pushed into each other fall. Arm hits rise to 3.7%.
+- At N = 4 success is 24.0% (20.5 to 28.0) against study 11's 19.7% under v2; study 11 reused 10 fixed scenes, this
+  draws a new scene per trial.
+
+## 15. Known issues (not yet fixed)
+
+1. **The glitch rule hid real topples in clutter (fixed for random sweeps by rule v2, section 14).** Rule v1 called
+   a trial a glitch when an arm-cylinder force passed 100 N or any cylinder passed 1 m/s, before the topple test.
+   Rule v2 keeps glitch for solver blow-ups only and recounts studies 10 and 11 from replays: **toppled 11.8% (study
+   10) and 4.7% (study 11), against the reported 10.6% and 0.55%.** Studies 10 and 11's own outputs stay on v1 so they
+   reproduce. Studies 01 to 08 used v1, mostly on lone cylinders where it was measured; studies 07 and 08 have grays
+   and were not checked.
+4. **Wall jams over 1000 N are counted as glitches under rule v2**, because the blow-up test comes first. Study 05
+   measured real wall pins up to 1404 N, so some are real jams: 26 of study 10's and 5 of study 11's v1 jams became
+   glitches. In study 12, glitches are at most 2.2% per N, so the effect is bounded by that.
+5. **Study 12's topples and glitches were not replayed** to check them, as studies 10 and 11's were.
 2. **Friction order in `common/shelf_env.py` (fixed 2026-11-25, the affected studies not rerun).**
    `RedAndGraysShelf.reset_scene` set friction and density before the scene's grays joined the task, so the grays
    kept whatever they last had: in each new env's first scene, the model's stock friction 1.0 and density 1000
@@ -452,11 +518,10 @@ Videos (`videos/README.md`): study 10 front | wrist; study 11 top-down with the 
 3. **The hybrid check's fast-no cutoff (−33 mm) was tuned on 3 cm cylinders**; at 4.5 cm it missed 3 of 41
    retrievable scenes (section 13). The exact mode, which studies 10 and 11 use, is unaffected.
 
-**Next:** fix the glitch rule (count a trial where the env reports a topple and the forces stay normal as a topple,
-and recheck the limits in clutter); rerun studies 07, 08 and 10 with both fixes; then, in clutter, test a lower sweep
+**Next:** separate wall pins from blow-ups in rule v2; rerun studies 07, 08 and 10 with the friction fix and rule v2; then, in clutter, test a lower sweep
 height and slower contact (and radius 2.5 cm) to push topples toward zero.
 
-## 15. Decisions and deviations
+## 16. Decisions and deviations
 
 - **Widened action box** (studies 01 heatmap, 02, 03, 04): picks and pushes are accepted anywhere a cylinder fits on
   the board, not only in the env's box, to measure what the arm can do. `in_action_box` records whether the
@@ -480,6 +545,8 @@ height and slower contact (and radius 2.5 cm) to push topples toward zero.
   the env is not changed.
 - **Wider cylinders for the random sweeps** (study 11, Dhruv): radius 2.25 cm, 5 cm tall, chosen on a lone
   cylinder; the repo's files are unchanged and every other study keeps the repo's size.
+- **Outcome rule v2 for random sweeps** (study 12, Dhruv): glitch only for blow-ups (1000 N, 5 m/s), checked
+  first; then toppled, jammed, off the board. Studies 10 and 11 keep v1 in their own outputs; section 14 recounts them.
 - **Slower pushes** resample the push trajectory (float64 linear interpolation), the whole primitive, not only the
   stroke.
 
@@ -493,7 +560,7 @@ Other simulator caveats:
 - **Gripper friction.** The gripper geoms have friction 1.0 and MuJoCo uses the larger of a contact's two frictions,
   so the jaw-cylinder friction is 1.0 whatever the episode's friction is.
 
-## 16. Open questions for Dhruv
+## 17. Open questions for Dhruv
 
 1. **Sweep parameters.** Both forms are built (`sweep` and `sweep_points`). Which should the planner use?
 2. **What "duration" means.** Built as stroke time at a fixed 0.020 m/s, so it sets the length. Is that right?
@@ -511,12 +578,12 @@ Other simulator caveats:
 9. **Simulating inside the check.** The hybrid check runs physics for about half the scenes. Fine for a planner on
    full simulator state; for one on camera data it would need its own model of friction and poses. Which planner is
    it for?
-10. **Cylinder size.** Keep 2.25 cm (topples down to about a third, success down from 27% to 20%), or try 2.5 cm or
-    a lower, slower sweep first? And should the glitch rule be redefined for clutter as section 14 suggests?
+10. **Cylinder size.** Keep 2.25 cm (topples down to about 40%, success down from 27% to 20%; topples reach 15.7% at
+    10 cylinders, section 14), or try 2.5 cm or a lower, slower sweep first?
 
-## 17. Next steps
+## 18. Next steps
 
-0. **First, the known issues (section 14):** fix the glitch rule, rerun studies 07, 08 and 10, and test a lower
+0. **First, the known issues (section 15):** separate wall pins from blow-ups, rerun studies 07, 08 and 10, and test a lower
    sweep height and slower contact in clutter.
 1. **A sweep pre-check against other cylinders.** The sweep plans and its path check ignore cylinders other than the
    one being swept; check the planned arm path against them (as the retrieval check does) and refuse or flag.

@@ -153,7 +153,7 @@ the other 18 were retrievable), saved in `scenes/wide4/`; 500 trials each, frict
 | wide4_0025 | 0.4148, 0.0994 | -32.0 | 59 / 488 | 0.095 to 0.153 | 0 | 16 | 12 |
 | wide4_0027 | 0.4254, 0.0452 | -40.0 | 95 / 477 | 0.166 to 0.237 | 1 | 20 | 23 |
 
-Known issues for these numbers (the glitch rule, the friction-order fix): HANDOFF.md section 14.
+Known issues for these numbers (the glitch rule, the friction-order fix): HANDOFF.md section 15.
 
 **Caveats.** One friction (0.55), 10 scenes per study, different scenes in the two studies (same rules, different
 sizes, so not paired). Study 10 has the friction bug in up to 250 of random4_0000's trials (its README). The size was

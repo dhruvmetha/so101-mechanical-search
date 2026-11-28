@@ -2,7 +2,7 @@
 
 The shelf task's board (`so101sim/shelf.py`): the red cylinder alone (studies 01 to 06), then with two grays (07, 08),
 then three grays in random scenes (10, 11; 11 with wider, shorter cylinders). Full simulator state, no repo files
-changed. **Known issues, not yet fixed: HANDOFF.md section 14.** Demo videos: `videos/` (`videos/README.md`).
+changed. **Known issues, not yet fixed: HANDOFF.md section 15.** Demo videos: `videos/` (`videos/README.md`).
 `HANDOFF.md` is the summary for Dhruv. Each study's README has its question, method, results and caveats.
 
 | study | question |
@@ -17,6 +17,7 @@ changed. **Known issues, not yet fixed: HANDOFF.md section 14.** Demo videos: `v
 | `studies/08_scenes` | ten hand-made scenes from easy to hard: does each hand-written solution (sweeps, then retrieve) work |
 | `studies/10_random_sweeps` | in random blocked scenes (red + 3 grays), how often does one random sensible sweep make the red retrievable |
 | `studies/11_wide_cylinders` | wider, shorter cylinders (r 2.25 cm, 5 cm tall) that sweeps never topple; study 10 again at that size |
+| `studies/12_clutter_scaling` | outcome rule v2 (studies 10 and 11 recounted), then success of one random sweep against clutter, N = 3 to 10 wide cylinders: 27.8% to 7.8% |
 
 Latest, in brief (details in HANDOFF.md, sections 10 to 14):
 
@@ -41,15 +42,19 @@ Latest, in brief (details in HANDOFF.md, sections 10 to 14):
   | success | 27.1% | 20.5% |
   | still blocked | 55.6% | 70.5% |
   | toppled, as reported | 10.6% | 0.55% |
-  | toppled, counting glitch-flagged topples (HANDOFF section 14) | 12.9% | 4.4% |
+  | toppled, recounted with rule v2 (study 12, HANDOFF section 14) | 11.8% | 4.7% |
   | jammed | 6.0% | 8.3% |
   | glitch-flagged | 2.8% | 5.8% |
 
-  Topples drop to about a third, not to zero: in clutter a swept cylinder knocks a neighbour over. Success drops
+  Topples drop to about 40%, not to zero: in clutter a swept cylinder knocks a neighbour over. Success drops
   because wider cylinders crowd the board. Videos: `videos/study10/`, `videos/study11/`.
-- **Known issues (not yet fixed):** the glitch rule hides real topples in clutter; a friction-order bug in
-  `common/shelf_env.py` (fixed) means studies 07, 08 and 10 need rerunning. Details and next steps: HANDOFF.md
-  section 14.
+- **12, success against clutter** (wide cylinders, N = 3 to 10, 500 trials per N, a new random blocked scene per
+  trial): one random sweep frees the red in 27.8% of trials at N = 3 down to 7.8% at N = 10; topples rise from 1.8% to
+  15.7%. Also outcome rule v2 (glitch only for blow-ups), with studies 10 and 11 recounted.
+- **Known issues (not yet fixed):** wall jams over 1000 N count as glitches under rule v2; study 12's topples and
+  glitches were not replayed; a friction-order bug in `common/shelf_env.py` (fixed) means studies 07, 08 and 10 need
+  rerunning. Details and next steps: HANDOFF.md
+  section 15.
 
 `common/`: the env (`shelf_env.py`), what is measured (`measures.py`), plots (`plotting.py`), and running and saving
 (`runner.py`), the retrieval check (`retrieval_check.py`), scenes (`scenes.py`, stored in `scenes/`), other cylinder

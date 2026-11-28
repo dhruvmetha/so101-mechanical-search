@@ -12,6 +12,12 @@ away from the robot, a stroke in length_range_m, the skill's start moved up to s
 start_back_m further back); a sweep refused before moving is logged and another drawn; then jammed, glitch, toppled,
 off the board, arm hit, or can_retrieve(mode="exact") decides success or still blocked. Every random draw is seeded
 by (study_seed, scene index, trial). `settings.size` sets the cylinder size (common.cylinder_size) in every worker.
+
+Outcome rules (`settings.outcome_rule`). "v1" (studies 10 and 11, kept so their outputs reproduce): jammed; glitch
+(arm-cylinder force over 100 N or a cylinder over 1 m/s); toppled; gray off; red off; arm hit the shelf. "v2" (study 12
+on; Dhruv 2026-11-28): glitch only for a solver blow-up (any contact over 1000 N or a cylinder over 5 m/s); toppled
+(any cylinder past 20 deg); jammed; gray off; red off; arm hit the shelf. v1's limits caught real topples in clutter
+(study 11, `--parts glitches`).
 """
 
 from __future__ import annotations
@@ -34,7 +40,7 @@ from common.shelf_env import RedAndGraysShelf, push_start_back_distance
 from skills import sweep as sweep_skill
 from so101sim import shelf_layout
 from so101sim.primitives import Unreachable
-from so101sim.shelf import TARGET
+from so101sim.shelf import TARGET, TOPPLE_DEG
 
 Z_95 = 1.959964
 OUTCOMES = ("success", "still blocked", "toppled", "jammed", "gray left the board", "red left the board",
@@ -72,6 +78,7 @@ class Settings:
     length_bins_cm: tuple = ((2, 5), (5, 8), (8, 12))
     zone_csv: Path = scenes.GRASP_ZONE_CSV  # where the red may stand: a grasp map (scenes.graspable_cells)
     zone_grid_m: float = scenes.GRASP_ZONE_GRID_M
+    outcome_rule: str = "v1"  # "v1" or "v2", see the module docstring
     description: str = field(default="random: red in the graspable zone, 3 grays anywhere, not retrievable at start")
 
     def config(self) -> dict:
@@ -85,13 +92,13 @@ _ENV: RedAndGraysShelf | None = None
 def init_worker(settings: Settings) -> None:
     """Set the cylinder size, then build this process's env."""
     global _ENV
-    cylinder_size.use(settings.size)
-    _ENV = RedAndGraysShelf()
+    _ENV = make_env(settings)
 
 
 def make_env(settings: Settings) -> RedAndGraysShelf:
+    """An env with the settings' cylinder size, measuring every contact when the outcome rule needs it."""
     cylinder_size.use(settings.size)
-    return RedAndGraysShelf()
+    return RedAndGraysShelf(measure_all_contacts=settings.outcome_rule == "v2")
 
 
 # ---- scenes ----------------------------------------------------------------------------------------------------
@@ -100,10 +107,12 @@ def graspable_zone(settings: Settings) -> set[tuple[int, int]]:
     return scenes.graspable_cells(settings.zone_csv, grid_m=settings.zone_grid_m)
 
 
-def draw_candidate(settings: Settings, index: int, layout, zone: set | None) -> scenes.Scene | None:
+def draw_candidate(settings: Settings, index: int, layout, zone: set | None,
+                   seed: list[int] | None = None) -> scenes.Scene | None:
     """Red uniform over the board where a cylinder fits, accepted only inside the graspable zone (None: anywhere);
-    then the grays uniform over the board, 5 mm or more apart. Seeded by the candidate's index."""
-    rng = np.random.default_rng([settings.study_seed, index])
+    then the grays uniform over the board, 5 mm or more apart. Seeded by `seed`, else (study_seed, index). None if a
+    cylinder found no free spot in max_placement_tries draws (the board too crowded)."""
+    rng = np.random.default_rng(seed if seed is not None else [settings.study_seed, index])
     radius = shelf_layout.CYL_RADIUS
     inset = radius + shelf_layout.WALL_GAP
 
@@ -228,8 +237,10 @@ def refusal_kind(reason: str) -> str:
     return "IK" if "IK" in reason or "unreachable" in reason else reason[:30]
 
 
-def classify(env: RedAndGraysShelf, info: dict) -> str | None:
-    """What one executed sweep did, before the retrieval check: jammed, glitch, an env failure, or None."""
+def classify(env: RedAndGraysShelf, info: dict, rule: str = "v1") -> str | None:
+    """What one executed sweep did, before the retrieval check: by outcome rule v1 or v2, or None."""
+    if rule == "v2":
+        return classify_v2(env.log, info["failure"])
     log = env.log
     if measures.is_wall_jam(max(log.max_contact_force_on_wall_n, log.max_gray_force_on_wall_n), log.arm_shelf_touch):
         return "jammed"
@@ -239,6 +250,26 @@ def classify(env: RedAndGraysShelf, info: dict) -> str | None:
     failure = info["failure"] or ""
     if failure.startswith("toppled"):
         return "toppled"
+    if failure.startswith(f"left the shelf: {scenes.GRAY_PREFIX}"):
+        return "gray left the board"
+    if failure.startswith("left the shelf"):
+        return "red left the board"
+    if failure.startswith("hit the shelf"):
+        return "arm hit the shelf"
+    return None
+
+
+def classify_v2(log, failure: str | None) -> str | None:
+    """Outcome rule v2 on a sweep's RunLog and the env's failure: blow-up glitch, toppled, jammed, off the board, arm
+    hit the shelf, or None."""
+    if measures.is_blowup(max(log.max_any_contact_force_n, log.max_contact_force_n, log.max_gray_contact_force_n),
+                          max(log.max_red_speed_m_s, log.max_gray_speed_m_s)):
+        return "glitch"
+    failure = failure or ""
+    if failure.startswith("toppled") or log.max_cylinder_tilt_deg > TOPPLE_DEG:
+        return "toppled"
+    if measures.is_wall_jam(max(log.max_contact_force_on_wall_n, log.max_gray_force_on_wall_n), log.arm_shelf_touch):
+        return "jammed"
     if failure.startswith(f"left the shelf: {scenes.GRAY_PREFIX}"):
         return "gray left the board"
     if failure.startswith("left the shelf"):
@@ -281,7 +312,7 @@ def run_trial(settings: Settings, env: RedAndGraysShelf, scene_index: int, trial
         if executed is None:
             return {**record, "outcome": "no executable sweep", "refusals": len(refusals)}
         sample, plan, info = executed
-        outcome = classify(env, info)
+        outcome = classify(env, info, settings.outcome_rule)
         after = None
         if outcome is None:
             ok, _ = retrieval_check.can_retrieve(env, mode="exact")
@@ -296,7 +327,9 @@ def run_trial(settings: Settings, env: RedAndGraysShelf, scene_index: int, trial
                        "progress_mm": round(after * 1000 - before_mm, 1) if after is not None and before_mm is not None
                        else None,
                        "max_contact_force_n": round(max(env.log.max_contact_force_n, env.log.max_gray_contact_force_n), 1),
-                       "max_speed_m_s": round(max(env.log.max_red_speed_m_s, env.log.max_gray_speed_m_s), 3)})
+                       "max_speed_m_s": round(max(env.log.max_red_speed_m_s, env.log.max_gray_speed_m_s), 3),
+                       "max_any_contact_force_n": round(env.log.max_any_contact_force_n, 1),
+                       "max_cylinder_tilt_deg": round(env.log.max_cylinder_tilt_deg, 1)})
     record["wall_s"] = round(time.perf_counter() - started, 2)
     return record
 

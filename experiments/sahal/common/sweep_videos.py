@@ -108,13 +108,14 @@ def replay_trial(settings: random_sweeps.Settings, env: RecordingShelf, scene_in
     scene = scenes.load_scene(settings.scene_dir / f"{row['scene']}.json")
     scenes.place_scene(env, scene)
     env.log = type(env.log)()
+    env.measure_all_contacts = settings.outcome_rule == "v2"
     env.clear_recording()
     env.phase = "sweep"
     refusals: list[str] = []
     sample, plan, info = random_sweeps.first_executable_sweep(
         settings, env, random_sweeps.trial_rng(settings, scene_index, int(row["trial"])), sorted(scene.positions),
         refusals)
-    outcome = random_sweeps.classify(env, info)
+    outcome = random_sweeps.classify(env, info, settings.outcome_rule)
     replay = Replay(outcome=outcome or "", sample=sample, refusals=len(refusals),
                     max_contact_force_n=round(max(env.log.max_contact_force_n, env.log.max_gray_contact_force_n), 1),
                     start_xy=tuple(plan.start_xy_m), end_xy=tuple(plan.end_xy_m), cylinder=sample["cylinder"])

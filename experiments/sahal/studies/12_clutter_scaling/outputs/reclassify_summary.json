@@ -1,0 +1,306 @@
+{
+ "wall_s": 753.0,
+ "study 10": {
+  "v1_as_saved": {
+   "trials": 5000,
+   "non_glitch": 4860,
+   "success": {
+    "count": 1315,
+    "rate": 0.2706,
+    "ci95": [
+     0.258,
+     0.283
+    ]
+   },
+   "still blocked": {
+    "count": 2704,
+    "rate": 0.5564,
+    "ci95": [
+     0.542,
+     0.57
+    ]
+   },
+   "toppled": {
+    "count": 514,
+    "rate": 0.1058,
+    "ci95": [
+     0.097,
+     0.115
+    ]
+   },
+   "jammed": {
+    "count": 291,
+    "rate": 0.0599,
+    "ci95": [
+     0.054,
+     0.067
+    ]
+   },
+   "gray left the board": {
+    "count": 36,
+    "rate": 0.0074,
+    "ci95": [
+     0.005,
+     0.01
+    ]
+   },
+   "red left the board": {
+    "count": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.001
+    ]
+   },
+   "arm hit the shelf": {
+    "count": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.001
+    ]
+   },
+   "glitch": {
+    "count": 140,
+    "rate": 0.028,
+    "ci95": [
+     0.024,
+     0.033
+    ]
+   }
+  },
+  "v2": {
+   "trials": 5000,
+   "non_glitch": 4874,
+   "success": {
+    "count": 1316,
+    "rate": 0.27,
+    "ci95": [
+     0.258,
+     0.283
+    ]
+   },
+   "still blocked": {
+    "count": 2705,
+    "rate": 0.555,
+    "ci95": [
+     0.541,
+     0.569
+    ]
+   },
+   "toppled": {
+    "count": 575,
+    "rate": 0.118,
+    "ci95": [
+     0.109,
+     0.127
+    ]
+   },
+   "jammed": {
+    "count": 242,
+    "rate": 0.0497,
+    "ci95": [
+     0.044,
+     0.056
+    ]
+   },
+   "gray left the board": {
+    "count": 36,
+    "rate": 0.0074,
+    "ci95": [
+     0.005,
+     0.01
+    ]
+   },
+   "red left the board": {
+    "count": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.001
+    ]
+   },
+   "arm hit the shelf": {
+    "count": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.001
+    ]
+   },
+   "glitch": {
+    "count": 126,
+    "rate": 0.0252,
+    "ci95": [
+     0.021,
+     0.03
+    ]
+   },
+   "not_reproduced_kept_as_saved": 63
+  },
+  "replayed": 981,
+  "reproduced": 918,
+  "check_sample": 100,
+  "check_sample_changed_by_v2": 0,
+  "check_sample_not_reproduced": 2,
+  "moved": {
+   "glitch -> toppled": 38,
+   "jammed -> glitch": 26,
+   "jammed -> toppled": 23,
+   "glitch -> success": 1,
+   "glitch -> still blocked": 1
+  }
+ },
+ "study 11": {
+  "v1_as_saved": {
+   "trials": 5000,
+   "non_glitch": 4709,
+   "success": {
+    "count": 964,
+    "rate": 0.2047,
+    "ci95": [
+     0.193,
+     0.216
+    ]
+   },
+   "still blocked": {
+    "count": 3318,
+    "rate": 0.7046,
+    "ci95": [
+     0.691,
+     0.717
+    ]
+   },
+   "toppled": {
+    "count": 26,
+    "rate": 0.0055,
+    "ci95": [
+     0.004,
+     0.008
+    ]
+   },
+   "jammed": {
+    "count": 391,
+    "rate": 0.083,
+    "ci95": [
+     0.075,
+     0.091
+    ]
+   },
+   "gray left the board": {
+    "count": 8,
+    "rate": 0.0017,
+    "ci95": [
+     0.001,
+     0.003
+    ]
+   },
+   "red left the board": {
+    "count": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.001
+    ]
+   },
+   "arm hit the shelf": {
+    "count": 2,
+    "rate": 0.0004,
+    "ci95": [
+     0.0,
+     0.002
+    ]
+   },
+   "glitch": {
+    "count": 291,
+    "rate": 0.0582,
+    "ci95": [
+     0.052,
+     0.065
+    ]
+   }
+  },
+  "v2": {
+   "trials": 5000,
+   "non_glitch": 4972,
+   "success": {
+    "count": 981,
+    "rate": 0.1973,
+    "ci95": [
+     0.186,
+     0.209
+    ]
+   },
+   "still blocked": {
+    "count": 3367,
+    "rate": 0.6772,
+    "ci95": [
+     0.664,
+     0.69
+    ]
+   },
+   "toppled": {
+    "count": 232,
+    "rate": 0.0467,
+    "ci95": [
+     0.041,
+     0.053
+    ]
+   },
+   "jammed": {
+    "count": 356,
+    "rate": 0.0716,
+    "ci95": [
+     0.065,
+     0.079
+    ]
+   },
+   "gray left the board": {
+    "count": 8,
+    "rate": 0.0016,
+    "ci95": [
+     0.001,
+     0.003
+    ]
+   },
+   "red left the board": {
+    "count": 0,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.001
+    ]
+   },
+   "arm hit the shelf": {
+    "count": 28,
+    "rate": 0.0056,
+    "ci95": [
+     0.004,
+     0.008
+    ]
+   },
+   "glitch": {
+    "count": 28,
+    "rate": 0.0056,
+    "ci95": [
+     0.004,
+     0.008
+    ]
+   },
+   "not_reproduced_kept_as_saved": 0
+  },
+  "replayed": 718,
+  "reproduced": 718,
+  "check_sample": 100,
+  "check_sample_changed_by_v2": 0,
+  "check_sample_not_reproduced": 0,
+  "moved": {
+   "glitch -> toppled": 176,
+   "glitch -> still blocked": 49,
+   "jammed -> toppled": 30,
+   "glitch -> arm hit the shelf": 26,
+   "glitch -> success": 17,
+   "jammed -> glitch": 5
+  }
+ }
+}

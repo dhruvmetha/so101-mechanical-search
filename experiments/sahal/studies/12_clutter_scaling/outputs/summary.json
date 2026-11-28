@@ -1,0 +1,362 @@
+{
+ "run_wall_s": 6672.3,
+ "workers": 10,
+ "trials": 4000,
+ "sweep_trial_wall_s_median": 8.31,
+ "trial_total_s_mean_by_n": {
+  "3": 17.54,
+  "4": 16.09,
+  "5": 15.51,
+  "6": 15.28,
+  "7": 16.28,
+  "8": 15.95,
+  "9": 17.23,
+  "10": 16.91
+ },
+ "per_n": [
+  {
+   "n_cylinders": 3,
+   "trials": 500,
+   "trials_hit_attempt_limit": 0,
+   "scenes_drawn": 2436,
+   "no_room": 0,
+   "did_not_settle": 1,
+   "already_solvable": 1935,
+   "already_solvable_share": 0.795,
+   "crowded_share": 0.0,
+   "executed": 500,
+   "glitches": 0,
+   "successes": 139,
+   "success_rate": 0.278,
+   "success_ci95": [
+    0.241,
+    0.319
+   ],
+   "n_success": 139,
+   "n_still_blocked": 320,
+   "n_toppled": 9,
+   "n_jammed": 32,
+   "n_gray_left_the_board": 0,
+   "n_red_left_the_board": 0,
+   "n_arm_hit_the_shelf": 0,
+   "n_glitch": 0,
+   "refusals": 258,
+   "refusal_rate": 0.34,
+   "mean_progress_mm": 11.1,
+   "trials_with_progress_value": 459,
+   "red_swept_trials": 138,
+   "red_success_rate": 0.29,
+   "red_success_ci95": [
+    0.221,
+    0.37
+   ],
+   "gray_swept_trials": 362,
+   "gray_success_rate": 0.273,
+   "gray_success_ci95": [
+    0.23,
+    0.322
+   ]
+  },
+  {
+   "n_cylinders": 4,
+   "trials": 500,
+   "trials_hit_attempt_limit": 0,
+   "scenes_drawn": 1640,
+   "no_room": 0,
+   "did_not_settle": 0,
+   "already_solvable": 1140,
+   "already_solvable_share": 0.695,
+   "crowded_share": 0.0,
+   "executed": 500,
+   "glitches": 1,
+   "successes": 120,
+   "success_rate": 0.24,
+   "success_ci95": [
+    0.205,
+    0.28
+   ],
+   "n_success": 120,
+   "n_still_blocked": 314,
+   "n_toppled": 23,
+   "n_jammed": 37,
+   "n_gray_left_the_board": 2,
+   "n_red_left_the_board": 0,
+   "n_arm_hit_the_shelf": 3,
+   "n_glitch": 1,
+   "refusals": 265,
+   "refusal_rate": 0.346,
+   "mean_progress_mm": 10.0,
+   "trials_with_progress_value": 434,
+   "red_swept_trials": 104,
+   "red_success_rate": 0.288,
+   "red_success_ci95": [
+    0.21,
+    0.382
+   ],
+   "gray_swept_trials": 395,
+   "gray_success_rate": 0.228,
+   "gray_success_ci95": [
+    0.189,
+    0.272
+   ]
+  },
+  {
+   "n_cylinders": 5,
+   "trials": 500,
+   "trials_hit_attempt_limit": 0,
+   "scenes_drawn": 1222,
+   "no_room": 0,
+   "did_not_settle": 0,
+   "already_solvable": 722,
+   "already_solvable_share": 0.591,
+   "crowded_share": 0.0,
+   "executed": 500,
+   "glitches": 3,
+   "successes": 118,
+   "success_rate": 0.237,
+   "success_ci95": [
+    0.202,
+    0.277
+   ],
+   "n_success": 118,
+   "n_still_blocked": 309,
+   "n_toppled": 23,
+   "n_jammed": 39,
+   "n_gray_left_the_board": 1,
+   "n_red_left_the_board": 0,
+   "n_arm_hit_the_shelf": 7,
+   "n_glitch": 3,
+   "refusals": 292,
+   "refusal_rate": 0.369,
+   "mean_progress_mm": 8.7,
+   "trials_with_progress_value": 427,
+   "red_swept_trials": 91,
+   "red_success_rate": 0.385,
+   "red_success_ci95": [
+    0.291,
+    0.487
+   ],
+   "gray_swept_trials": 406,
+   "gray_success_rate": 0.204,
+   "gray_success_ci95": [
+    0.168,
+    0.246
+   ]
+  },
+  {
+   "n_cylinders": 6,
+   "trials": 500,
+   "trials_hit_attempt_limit": 0,
+   "scenes_drawn": 982,
+   "no_room": 0,
+   "did_not_settle": 1,
+   "already_solvable": 481,
+   "already_solvable_share": 0.49,
+   "crowded_share": 0.001,
+   "executed": 500,
+   "glitches": 6,
+   "successes": 75,
+   "success_rate": 0.152,
+   "success_ci95": [
+    0.123,
+    0.186
+   ],
+   "n_success": 75,
+   "n_still_blocked": 344,
+   "n_toppled": 24,
+   "n_jammed": 42,
+   "n_gray_left_the_board": 3,
+   "n_red_left_the_board": 0,
+   "n_arm_hit_the_shelf": 6,
+   "n_glitch": 6,
+   "refusals": 281,
+   "refusal_rate": 0.36,
+   "mean_progress_mm": 7.2,
+   "trials_with_progress_value": 419,
+   "red_swept_trials": 75,
+   "red_success_rate": 0.267,
+   "red_success_ci95": [
+    0.18,
+    0.376
+   ],
+   "gray_swept_trials": 419,
+   "gray_success_rate": 0.131,
+   "gray_success_ci95": [
+    0.102,
+    0.167
+   ]
+  },
+  {
+   "n_cylinders": 7,
+   "trials": 500,
+   "trials_hit_attempt_limit": 0,
+   "scenes_drawn": 876,
+   "no_room": 0,
+   "did_not_settle": 1,
+   "already_solvable": 375,
+   "already_solvable_share": 0.429,
+   "crowded_share": 0.001,
+   "executed": 500,
+   "glitches": 2,
+   "successes": 76,
+   "success_rate": 0.153,
+   "success_ci95": [
+    0.124,
+    0.187
+   ],
+   "n_success": 76,
+   "n_still_blocked": 325,
+   "n_toppled": 25,
+   "n_jammed": 67,
+   "n_gray_left_the_board": 2,
+   "n_red_left_the_board": 0,
+   "n_arm_hit_the_shelf": 3,
+   "n_glitch": 2,
+   "refusals": 302,
+   "refusal_rate": 0.377,
+   "mean_progress_mm": 5.2,
+   "trials_with_progress_value": 401,
+   "red_swept_trials": 85,
+   "red_success_rate": 0.318,
+   "red_success_ci95": [
+    0.228,
+    0.423
+   ],
+   "gray_swept_trials": 413,
+   "gray_success_rate": 0.119,
+   "gray_success_ci95": [
+    0.091,
+    0.153
+   ]
+  },
+  {
+   "n_cylinders": 8,
+   "trials": 500,
+   "trials_hit_attempt_limit": 0,
+   "scenes_drawn": 695,
+   "no_room": 0,
+   "did_not_settle": 2,
+   "already_solvable": 193,
+   "already_solvable_share": 0.278,
+   "crowded_share": 0.003,
+   "executed": 500,
+   "glitches": 5,
+   "successes": 53,
+   "success_rate": 0.107,
+   "success_ci95": [
+    0.083,
+    0.137
+   ],
+   "n_success": 53,
+   "n_still_blocked": 337,
+   "n_toppled": 47,
+   "n_jammed": 49,
+   "n_gray_left_the_board": 2,
+   "n_red_left_the_board": 0,
+   "n_arm_hit_the_shelf": 7,
+   "n_glitch": 5,
+   "refusals": 286,
+   "refusal_rate": 0.364,
+   "mean_progress_mm": 4.9,
+   "trials_with_progress_value": 390,
+   "red_swept_trials": 59,
+   "red_success_rate": 0.305,
+   "red_success_ci95": [
+    0.203,
+    0.431
+   ],
+   "gray_swept_trials": 436,
+   "gray_success_rate": 0.08,
+   "gray_success_ci95": [
+    0.058,
+    0.11
+   ]
+  },
+  {
+   "n_cylinders": 9,
+   "trials": 500,
+   "trials_hit_attempt_limit": 0,
+   "scenes_drawn": 671,
+   "no_room": 0,
+   "did_not_settle": 4,
+   "already_solvable": 167,
+   "already_solvable_share": 0.25,
+   "crowded_share": 0.006,
+   "executed": 500,
+   "glitches": 9,
+   "successes": 57,
+   "success_rate": 0.116,
+   "success_ci95": [
+    0.091,
+    0.147
+   ],
+   "n_success": 57,
+   "n_still_blocked": 299,
+   "n_toppled": 53,
+   "n_jammed": 62,
+   "n_gray_left_the_board": 6,
+   "n_red_left_the_board": 0,
+   "n_arm_hit_the_shelf": 14,
+   "n_glitch": 9,
+   "refusals": 323,
+   "refusal_rate": 0.392,
+   "mean_progress_mm": 3.6,
+   "trials_with_progress_value": 356,
+   "red_swept_trials": 69,
+   "red_success_rate": 0.174,
+   "red_success_ci95": [
+    0.102,
+    0.28
+   ],
+   "gray_swept_trials": 422,
+   "gray_success_rate": 0.107,
+   "gray_success_ci95": [
+    0.081,
+    0.14
+   ]
+  },
+  {
+   "n_cylinders": 10,
+   "trials": 500,
+   "trials_hit_attempt_limit": 0,
+   "scenes_drawn": 613,
+   "no_room": 3,
+   "did_not_settle": 3,
+   "already_solvable": 107,
+   "already_solvable_share": 0.176,
+   "crowded_share": 0.01,
+   "executed": 500,
+   "glitches": 11,
+   "successes": 38,
+   "success_rate": 0.078,
+   "success_ci95": [
+    0.057,
+    0.105
+   ],
+   "n_success": 38,
+   "n_still_blocked": 305,
+   "n_toppled": 77,
+   "n_jammed": 46,
+   "n_gray_left_the_board": 5,
+   "n_red_left_the_board": 0,
+   "n_arm_hit_the_shelf": 18,
+   "n_glitch": 11,
+   "refusals": 357,
+   "refusal_rate": 0.417,
+   "mean_progress_mm": 4.0,
+   "trials_with_progress_value": 343,
+   "red_swept_trials": 61,
+   "red_success_rate": 0.18,
+   "red_success_ci95": [
+    0.104,
+    0.295
+   ],
+   "gray_swept_trials": 428,
+   "gray_success_rate": 0.063,
+   "gray_success_ci95": [
+    0.044,
+    0.09
+   ]
+  }
+ ]
+}

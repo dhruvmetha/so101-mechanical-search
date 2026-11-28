@@ -53,6 +53,8 @@ class RunLog:
     max_gray_force_on_wall_n: float = 0.0  # peak arm force on a gray while that gray touches a wall or the top board
     arm_shelf_touch: str | None = None
     substeps: list[dict] | None = None
+    max_any_contact_force_n: float = 0.0  # peak normal force of any contact in the scene (measure_all_contacts only)
+    max_cylinder_tilt_deg: float = 0.0  # largest tilt of any task cylinder at a 30 Hz frame end
     video: list[np.ndarray] = field(default_factory=list)
 
 
@@ -63,10 +65,13 @@ class SingleRedShelf(ShelfPrimitiveEnv):
     bypass_path_check: run primitives the path check would refuse; its verdict goes to `would_refuse`.
     arm_touch_ends_episode: False keeps going when the arm touches the shelf, recording it in `log.arm_shelf_touch`.
     record_video: keep a front | wrist image per 30 Hz frame in `log.video`.
+    measure_all_contacts: also record the peak normal force of every contact in the scene, every substep
+    (`log.max_any_contact_force_n`, for outcome rule v2's glitch test); off by default, it costs time.
     """
 
     def __init__(self, *, widen_action_box: bool = False, bypass_path_check: bool = False,
-                 arm_touch_ends_episode: bool = True, record_video: bool = False) -> None:
+                 arm_touch_ends_episode: bool = True, record_video: bool = False,
+                 measure_all_contacts: bool = False) -> None:
         super().__init__(on_frame=self._on_frame)
         self.open_value = side_primitives.side_open_value(self.model, cylinder_size.open_gap_m())
         inner = self.env
@@ -85,6 +90,8 @@ class SingleRedShelf(ShelfPrimitiveEnv):
             self.action_space = spaces.Dict({**self.action_space.spaces, "xy": spaces.Box(low, high)})
         self.bypass_path_check = bypass_path_check
         self.record_video = record_video
+        self.measure_all_contacts = measure_all_contacts
+        self._force = np.zeros(6)
         self.record_substeps = False
         self.base_geometry = self.geo
         self.push_speed_fraction = 1.0
@@ -185,6 +192,8 @@ class SingleRedShelf(ShelfPrimitiveEnv):
     def _on_frame(self, _env) -> None:
         inner = self.env
         pose = inner.cylinder_pose(TARGET)
+        self.log.max_cylinder_tilt_deg = max(self.log.max_cylinder_tilt_deg,
+                                             max(inner.tilt(n) for n in inner.cyls))
         self.log.frames.append({"phase": self.phase, "frame": inner._steps, "x": pose["pos"][0], "y": pose["pos"][1],
                                 "z": pose["pos"][2], "tilt": pose["tilt"], "held": inner.held(TARGET),
                                 "gripper": float(inner.joint_state[5])})
@@ -206,6 +215,10 @@ class SingleRedShelf(ShelfPrimitiveEnv):
         walls = frozenset(model.geom(name).id for name in measures.WALL_GEOMS)
         for _ in range(inner._n_substeps):
             mujoco.mj_step(model, data)
+            if self.measure_all_contacts:
+                for i in range(data.ncon):
+                    mujoco.mj_contactForce(model, data, i, self._force)
+                    log.max_any_contact_force_n = max(log.max_any_contact_force_n, float(self._force[0]))
             if inner._hit is None:
                 inner._hit = inner.arm_hit()
             if inner._hit is not None and log.arm_shelf_touch is None:

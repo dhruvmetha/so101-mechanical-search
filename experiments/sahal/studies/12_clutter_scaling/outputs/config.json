@@ -1,0 +1,87 @@
+{
+  "command": "experiments/sahal/studies/12_clutter_scaling/run.py --parts trials --workers 10",
+  "settings": {
+    "quick": false,
+    "parts": [
+      "trials"
+    ],
+    "study_seed": 12,
+    "size": {
+      "radius_m": 0.0225,
+      "height_m": 0.05,
+      "grasp_up_m": null
+    },
+    "ns": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "trials_per_n": 500,
+    "max_scene_attempts": 50,
+    "examples_per_n": 3,
+    "replay_check_sample": 100,
+    "sweep_heights_m": [
+      0.023,
+      0.024,
+      0.025,
+      0.026
+    ],
+    "random_sweeps": {
+      "study_seed": 12,
+      "scene_dir": "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/scenes/clutter",
+      "out_dir": "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/studies/12_clutter_scaling/outputs",
+      "scene_prefix": "clutter",
+      "size": {
+        "radius_m": 0.0225,
+        "height_m": 0.05,
+        "grasp_up_m": null
+      },
+      "friction": 0.55,
+      "n_scenes": 10,
+      "n_grays": 3,
+      "candidate_batch": 40,
+      "max_candidates": 2000,
+      "max_placement_tries": 500,
+      "trials_per_scene": 500,
+      "trials_per_job": 25,
+      "quick_trials": 20,
+      "length_range_m": [
+        0.02,
+        0.12
+      ],
+      "max_direction_deg": 157.5,
+      "start_sideways_m": 0.01,
+      "start_back_m": 0.01,
+      "max_attempts": 200,
+      "length_bins_cm": [
+        [
+          2,
+          5
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          8,
+          12
+        ]
+      ],
+      "zone_csv": "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/studies/11_wide_cylinders/outputs/reach_grid.csv",
+      "zone_grid_m": 0.02,
+      "outcome_rule": "v2",
+      "description": "random: red in the wide graspable zone, N - 1 grays anywhere"
+    },
+    "cylinder_size_open_gap_slack_m": 0.012999999999999998
+  },
+  "python": "3.11.17",
+  "mujoco": "3.8.1",
+  "numpy": "2.4.6",
+  "machine": "arm64",
+  "written": "2026-11-28 13:38:04"
+}

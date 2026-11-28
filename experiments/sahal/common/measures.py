@@ -103,6 +103,19 @@ def is_glitch(max_contact_force_n: float, max_speed_m_s: float, grasping: bool =
     return max_contact_force_n > force_limit or max_speed_m_s > GLITCH_SPEED_M_S
 
 
+# Outcome rule v2 (study 12, Dhruv 2026-11-28): only a real solver blow-up is a glitch. Normal grasps reach about
+# 147 N and pinned or falling cylinders 100 to 1404 N and 1 to 2 m/s (studies 05 and 11), so the v1 limits above
+# (100 N, 1 m/s) also caught real topples; these catch only blow-ups (428 N to 44 kN and 6.9 to 46 m/s seen so far,
+# with most over 1000 N or 5 m/s). The force is the largest of any contact in the scene, not only the arm's.
+BLOWUP_CONTACT_FORCE_N = 1000.0
+BLOWUP_SPEED_M_S = 5.0
+
+
+def is_blowup(max_any_contact_force_n: float, max_speed_m_s: float) -> bool:
+    """Outcome rule v2's glitch: any contact force over BLOWUP_CONTACT_FORCE_N or any cylinder over BLOWUP_SPEED_M_S."""
+    return max_any_contact_force_n > BLOWUP_CONTACT_FORCE_N or max_speed_m_s > BLOWUP_SPEED_M_S
+
+
 def is_wall_jam(max_contact_force_on_wall_n: float, arm_shelf_touch: str | None) -> bool:
     """True if the arm touched a shelf wall or the top board, or pushed the red with more than JAM_CONTACT_FORCE_N
     while the red touched one (`max_contact_force_on_wall_n`: peak arm-red force over substeps with red-wall contact)."""
