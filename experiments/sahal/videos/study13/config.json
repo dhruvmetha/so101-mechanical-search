@@ -1,0 +1,69 @@
+{
+  "command": "experiments/sahal/studies/13_heuristic_vs_random/run.py --parts videos",
+  "settings": {
+    "picks": [
+      [
+        "heuristic_toppled",
+        "heuristic",
+        "toppled",
+        null
+      ],
+      [
+        "heuristic_not_retrieved",
+        "heuristic",
+        "still blocked",
+        null
+      ],
+      [
+        "heuristic_jammed",
+        "heuristic",
+        "jammed",
+        null
+      ],
+      [
+        "random_toppled",
+        "random",
+        "toppled",
+        null
+      ],
+      [
+        "random_no_contact",
+        "random",
+        "no contact",
+        null
+      ],
+      [
+        "heuristic_success_easy",
+        "heuristic",
+        "retrieved",
+        "easy"
+      ],
+      [
+        "heuristic_success_medium",
+        "heuristic",
+        "retrieved",
+        "medium"
+      ],
+      [
+        "heuristic_success_hard",
+        "heuristic",
+        "retrieved",
+        "hard"
+      ]
+    ],
+    "after_failure_s": 2.0,
+    "fps": 30,
+    "quality": 6,
+    "size": {
+      "radius_m": 0.0225,
+      "height_m": 0.05,
+      "grasp_up_m": null
+    },
+    "trials_csv": "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/studies/13_heuristic_vs_random/outputs/trials.csv"
+  },
+  "python": "3.11.17",
+  "mujoco": "3.8.1",
+  "numpy": "2.4.6",
+  "machine": "arm64",
+  "written": "2026-12-14 16:28:14"
+}

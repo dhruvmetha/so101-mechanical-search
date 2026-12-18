@@ -16,7 +16,7 @@ Reused from the repo, not copied: level IK along straight tool paths (`side_prim
 the 2 deg/frame joint cap (`primitives._retime`), the bridge from the current pose (`side_primitives.bridge`) and
 the env's path check (`ShelfPrimitiveEnv._path_hit`: arm against shelf and table, 6 mm margin).
 
-    plan = sweep(env, x_start_m, y_start_m, direction_rad, duration_s)    # or sweep_points(...)
+    plan = sweep(env, x_start_m, y_start_m, direction_rad, duration_s)    # or sweep_points(...), sweep_between(...)
     if plan.refused is None:
         execute(env, plan)
 """
@@ -97,6 +97,21 @@ def sweep_points(env: SingleRedShelf, x_start_m: float, y_start_m: float, x_end_
     length = float(np.linalg.norm(delta))
     return _plan(env, start, end, math.atan2(delta[1], delta[0]), length, length / CONTACT_SPEED_M_S,
                  allow_toward_robot)
+
+
+def sweep_between(env: SingleRedShelf, start_xy: tuple[float, float] | np.ndarray,
+                  end_xy: tuple[float, float] | np.ndarray, allow_toward_robot: bool = False) -> SweepPlan:
+    """Plan a sweep given by its start and end points, through sweep(): direction = atan2 from start to end,
+    duration = distance / CONTACT_SPEED_M_S (2.0 cm/s), so height, slow contact speed and the toward-robot refusal
+    are sweep()'s own. The end is recomputed from the direction and duration, which can move it by rounding only.
+
+    start_xy, end_xy: jaw midpoint at the start and end of the stroke, world metres (x, y).
+    allow_toward_robot: as for sweep().
+    """
+    start = np.asarray(start_xy, dtype=np.float64)
+    delta = np.asarray(end_xy, dtype=np.float64) - start
+    return sweep(env, float(start[0]), float(start[1]), math.atan2(delta[1], delta[0]),
+                 float(np.linalg.norm(delta)) / CONTACT_SPEED_M_S, allow_toward_robot)
 
 
 def sweep_cylinder(env: SingleRedShelf, cylinder: str, direction_rad: float, distance_m: float) -> SweepPlan:

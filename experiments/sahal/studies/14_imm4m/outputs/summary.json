@@ -1,0 +1,839 @@
+{
+ "run_wall_s": 4505.3,
+ "workers": 10,
+ "trials": 2200,
+ "no_blocked_scene": 0,
+ "study13_seed_mismatches": 0,
+ "per_method": {
+  "random (study 13)": {
+   "outcomes": {
+    "arm hit the shelf": 3,
+    "glitch": 2,
+    "gray left the board": 1,
+    "jammed": 28,
+    "retrieved": 112,
+    "still blocked": 424,
+    "toppled": 30
+   }
+  },
+  "heuristic (study 13)": {
+   "outcomes": {
+    "arm hit the shelf": 0,
+    "glitch": 3,
+    "gray left the board": 0,
+    "jammed": 1,
+    "retrieved": 354,
+    "still blocked": 206,
+    "toppled": 36
+   }
+  },
+  "heuristic + sim check": {
+   "outcomes": {
+    "arm hit the shelf": 0,
+    "glitch": 0,
+    "gray left the board": 0,
+    "jammed": 0,
+    "retrieved": 396,
+    "still blocked": 204,
+    "toppled": 0
+   },
+   "stop_reasons": {
+    "exhausted": 1,
+    "valid sweep": 599
+   },
+   "simulated_topples": 52,
+   "cbs_failures": 0
+  },
+  "I-M4M, 1 sweep": {
+   "outcomes": {
+    "arm hit the shelf": 0,
+    "glitch": 0,
+    "gray left the board": 0,
+    "jammed": 0,
+    "retrieved": 462,
+    "still blocked": 138,
+    "toppled": 0
+   },
+   "stop_reasons": {
+    "exhausted": 138,
+    "retrievable": 462
+   },
+   "simulated_topples": 53,
+   "cbs_failures": 58,
+   "execution_mismatches": 0
+  },
+  "I-M4M, 3 sweeps": {
+   "outcomes": {
+    "arm hit the shelf": 0,
+    "glitch": 0,
+    "gray left the board": 0,
+    "jammed": 0,
+    "retrieved": 479,
+    "still blocked": 121,
+    "toppled": 0
+   },
+   "stop_reasons": {
+    "exhausted": 118,
+    "retrievable": 479,
+    "simulation budget": 3
+   },
+   "simulated_topples": 54,
+   "cbs_failures": 116,
+   "execution_mismatches": 0
+  }
+ },
+ "by_n": [
+  {
+   "n_cylinders": 2,
+   "method": "random (study 13)",
+   "trials": 100,
+   "retrieved": 17,
+   "retrieved_rate": 0.17,
+   "retrieved_ci95": [
+    0.109,
+    0.255
+   ],
+   "toppled": 7,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 2,
+   "method": "heuristic (study 13)",
+   "trials": 100,
+   "retrieved": 57,
+   "retrieved_rate": 0.57,
+   "retrieved_ci95": [
+    0.472,
+    0.663
+   ],
+   "toppled": 5,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 2,
+   "method": "heuristic + sim check",
+   "trials": 100,
+   "retrieved": 64,
+   "retrieved_rate": 0.64,
+   "retrieved_ci95": [
+    0.542,
+    0.727
+   ],
+   "toppled": 2,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.21,
+   "mean_planning_s": 4.85
+  },
+  {
+   "n_cylinders": 2,
+   "method": "I-M4M, 1 sweep",
+   "trials": 100,
+   "retrieved": 86,
+   "retrieved_rate": 0.86,
+   "retrieved_ci95": [
+    0.779,
+    0.915
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.86,
+   "mean_simulations": 1.72,
+   "mean_planning_s": 6.68
+  },
+  {
+   "n_cylinders": 2,
+   "method": "I-M4M, 3 sweeps",
+   "trials": 100,
+   "retrieved": 86,
+   "retrieved_rate": 0.86,
+   "retrieved_ci95": [
+    0.779,
+    0.915
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.86,
+   "mean_simulations": 1.72,
+   "mean_planning_s": 6.18
+  },
+  {
+   "n_cylinders": 3,
+   "method": "random (study 13)",
+   "trials": 100,
+   "retrieved": 29,
+   "retrieved_rate": 0.29,
+   "retrieved_ci95": [
+    0.21,
+    0.385
+   ],
+   "toppled": 2,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 3,
+   "method": "heuristic (study 13)",
+   "trials": 100,
+   "retrieved": 71,
+   "retrieved_rate": 0.71,
+   "retrieved_ci95": [
+    0.615,
+    0.79
+   ],
+   "toppled": 4,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 3,
+   "method": "heuristic + sim check",
+   "trials": 100,
+   "retrieved": 77,
+   "retrieved_rate": 0.77,
+   "retrieved_ci95": [
+    0.678,
+    0.842
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.99,
+   "mean_simulations": 1.18,
+   "mean_planning_s": 5.75
+  },
+  {
+   "n_cylinders": 3,
+   "method": "I-M4M, 1 sweep",
+   "trials": 100,
+   "retrieved": 88,
+   "retrieved_rate": 0.88,
+   "retrieved_ci95": [
+    0.802,
+    0.93
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.89,
+   "mean_simulations": 2.29,
+   "mean_planning_s": 9.45
+  },
+  {
+   "n_cylinders": 3,
+   "method": "I-M4M, 3 sweeps",
+   "trials": 100,
+   "retrieved": 88,
+   "retrieved_rate": 0.88,
+   "retrieved_ci95": [
+    0.802,
+    0.93
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.05,
+   "mean_simulations": 2.39,
+   "mean_planning_s": 10.21
+  },
+  {
+   "n_cylinders": 4,
+   "method": "random (study 13)",
+   "trials": 100,
+   "retrieved": 17,
+   "retrieved_rate": 0.17,
+   "retrieved_ci95": [
+    0.109,
+    0.255
+   ],
+   "toppled": 8,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 4,
+   "method": "heuristic (study 13)",
+   "trials": 100,
+   "retrieved": 61,
+   "retrieved_rate": 0.61,
+   "retrieved_ci95": [
+    0.512,
+    0.7
+   ],
+   "toppled": 4,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 4,
+   "method": "heuristic + sim check",
+   "trials": 100,
+   "retrieved": 66,
+   "retrieved_rate": 0.66,
+   "retrieved_ci95": [
+    0.563,
+    0.745
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.34,
+   "mean_planning_s": 5.4
+  },
+  {
+   "n_cylinders": 4,
+   "method": "I-M4M, 1 sweep",
+   "trials": 100,
+   "retrieved": 81,
+   "retrieved_rate": 0.81,
+   "retrieved_ci95": [
+    0.722,
+    0.875
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.88,
+   "mean_simulations": 2.87,
+   "mean_planning_s": 10.0
+  },
+  {
+   "n_cylinders": 4,
+   "method": "I-M4M, 3 sweeps",
+   "trials": 100,
+   "retrieved": 81,
+   "retrieved_rate": 0.81,
+   "retrieved_ci95": [
+    0.722,
+    0.875
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.14,
+   "mean_simulations": 2.74,
+   "mean_planning_s": 9.83
+  },
+  {
+   "n_cylinders": 5,
+   "method": "random (study 13)",
+   "trials": 100,
+   "retrieved": 12,
+   "retrieved_rate": 0.12,
+   "retrieved_ci95": [
+    0.07,
+    0.198
+   ],
+   "toppled": 2,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 5,
+   "method": "heuristic (study 13)",
+   "trials": 100,
+   "retrieved": 65,
+   "retrieved_rate": 0.65,
+   "retrieved_ci95": [
+    0.553,
+    0.736
+   ],
+   "toppled": 7,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 5,
+   "method": "heuristic + sim check",
+   "trials": 100,
+   "retrieved": 70,
+   "retrieved_rate": 0.7,
+   "retrieved_ci95": [
+    0.604,
+    0.781
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.33,
+   "mean_planning_s": 5.6
+  },
+  {
+   "n_cylinders": 5,
+   "method": "I-M4M, 1 sweep",
+   "trials": 100,
+   "retrieved": 78,
+   "retrieved_rate": 0.78,
+   "retrieved_ci95": [
+    0.689,
+    0.85
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.89,
+   "mean_simulations": 3.68,
+   "mean_planning_s": 13.35
+  },
+  {
+   "n_cylinders": 5,
+   "method": "I-M4M, 3 sweeps",
+   "trials": 100,
+   "retrieved": 80,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.711,
+    0.867
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.43,
+   "mean_simulations": 4.4,
+   "mean_planning_s": 16.56
+  },
+  {
+   "n_cylinders": 6,
+   "method": "random (study 13)",
+   "trials": 98,
+   "retrieved": 19,
+   "retrieved_rate": 0.194,
+   "retrieved_ci95": [
+    0.128,
+    0.283
+   ],
+   "toppled": 10,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 6,
+   "method": "heuristic (study 13)",
+   "trials": 100,
+   "retrieved": 56,
+   "retrieved_rate": 0.56,
+   "retrieved_ci95": [
+    0.462,
+    0.653
+   ],
+   "toppled": 12,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 6,
+   "method": "heuristic + sim check",
+   "trials": 100,
+   "retrieved": 64,
+   "retrieved_rate": 0.64,
+   "retrieved_ci95": [
+    0.542,
+    0.727
+   ],
+   "toppled": 3,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.31,
+   "mean_planning_s": 5.78
+  },
+  {
+   "n_cylinders": 6,
+   "method": "I-M4M, 1 sweep",
+   "trials": 100,
+   "retrieved": 74,
+   "retrieved_rate": 0.74,
+   "retrieved_ci95": [
+    0.646,
+    0.816
+   ],
+   "toppled": 2,
+   "mean_sweeps": 0.88,
+   "mean_simulations": 4.13,
+   "mean_planning_s": 16.42
+  },
+  {
+   "n_cylinders": 6,
+   "method": "I-M4M, 3 sweeps",
+   "trials": 100,
+   "retrieved": 77,
+   "retrieved_rate": 0.77,
+   "retrieved_ci95": [
+    0.678,
+    0.842
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.51,
+   "mean_simulations": 5.18,
+   "mean_planning_s": 21.73
+  },
+  {
+   "n_cylinders": 8,
+   "method": "random (study 13)",
+   "trials": 100,
+   "retrieved": 18,
+   "retrieved_rate": 0.18,
+   "retrieved_ci95": [
+    0.117,
+    0.267
+   ],
+   "toppled": 17,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 8,
+   "method": "heuristic (study 13)",
+   "trials": 97,
+   "retrieved": 44,
+   "retrieved_rate": 0.454,
+   "retrieved_ci95": [
+    0.358,
+    0.553
+   ],
+   "toppled": 17,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 8,
+   "method": "heuristic + sim check",
+   "trials": 100,
+   "retrieved": 55,
+   "retrieved_rate": 0.55,
+   "retrieved_ci95": [
+    0.452,
+    0.644
+   ],
+   "toppled": 6,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.55,
+   "mean_planning_s": 8.24
+  },
+  {
+   "n_cylinders": 8,
+   "method": "I-M4M, 1 sweep",
+   "trials": 100,
+   "retrieved": 55,
+   "retrieved_rate": 0.55,
+   "retrieved_ci95": [
+    0.452,
+    0.644
+   ],
+   "toppled": 3,
+   "mean_sweeps": 0.72,
+   "mean_simulations": 4.57,
+   "mean_planning_s": 22.35
+  },
+  {
+   "n_cylinders": 8,
+   "method": "I-M4M, 3 sweeps",
+   "trials": 100,
+   "retrieved": 67,
+   "retrieved_rate": 0.67,
+   "retrieved_ci95": [
+    0.573,
+    0.754
+   ],
+   "toppled": 2,
+   "mean_sweeps": 1.46,
+   "mean_simulations": 5.66,
+   "mean_planning_s": 29.75
+  },
+  {
+   "n_cylinders": "all",
+   "method": "random (study 13)",
+   "trials": 598,
+   "retrieved": 112,
+   "retrieved_rate": 0.187,
+   "retrieved_ci95": [
+    0.158,
+    0.221
+   ],
+   "toppled": 46,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": "all",
+   "method": "heuristic (study 13)",
+   "trials": 597,
+   "retrieved": 354,
+   "retrieved_rate": 0.593,
+   "retrieved_ci95": [
+    0.553,
+    0.632
+   ],
+   "toppled": 49,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": "all",
+   "method": "heuristic + sim check",
+   "trials": 600,
+   "retrieved": 396,
+   "retrieved_rate": 0.66,
+   "retrieved_ci95": [
+    0.621,
+    0.697
+   ],
+   "toppled": 12,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.32,
+   "mean_planning_s": 5.94
+  },
+  {
+   "n_cylinders": "all",
+   "method": "I-M4M, 1 sweep",
+   "trials": 600,
+   "retrieved": 462,
+   "retrieved_rate": 0.77,
+   "retrieved_ci95": [
+    0.735,
+    0.802
+   ],
+   "toppled": 7,
+   "mean_sweeps": 0.85,
+   "mean_simulations": 3.21,
+   "mean_planning_s": 13.04
+  },
+  {
+   "n_cylinders": "all",
+   "method": "I-M4M, 3 sweeps",
+   "trials": 600,
+   "retrieved": 479,
+   "retrieved_rate": 0.798,
+   "retrieved_ci95": [
+    0.764,
+    0.828
+   ],
+   "toppled": 4,
+   "mean_sweeps": 1.24,
+   "mean_simulations": 3.68,
+   "mean_planning_s": 15.71
+  }
+ ],
+ "by_difficulty": [
+  {
+   "difficulty": "easy",
+   "method": "random (study 13)",
+   "trials": 282,
+   "retrieved": 67,
+   "retrieved_rate": 0.238,
+   "retrieved_ci95": [
+    0.192,
+    0.291
+   ],
+   "toppled": 14,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "difficulty": "easy",
+   "method": "heuristic (study 13)",
+   "trials": 283,
+   "retrieved": 179,
+   "retrieved_rate": 0.633,
+   "retrieved_ci95": [
+    0.575,
+    0.687
+   ],
+   "toppled": 15,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "difficulty": "easy",
+   "method": "heuristic + sim check",
+   "trials": 283,
+   "retrieved": 200,
+   "retrieved_rate": 0.707,
+   "retrieved_ci95": [
+    0.651,
+    0.757
+   ],
+   "toppled": 3,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.23,
+   "mean_planning_s": 5.23
+  },
+  {
+   "difficulty": "easy",
+   "method": "I-M4M, 1 sweep",
+   "trials": 283,
+   "retrieved": 233,
+   "retrieved_rate": 0.823,
+   "retrieved_ci95": [
+    0.775,
+    0.863
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.86,
+   "mean_simulations": 2.08,
+   "mean_planning_s": 7.95
+  },
+  {
+   "difficulty": "easy",
+   "method": "I-M4M, 3 sweeps",
+   "trials": 283,
+   "retrieved": 234,
+   "retrieved_rate": 0.827,
+   "retrieved_ci95": [
+    0.778,
+    0.866
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.97,
+   "mean_simulations": 2.09,
+   "mean_planning_s": 7.98
+  },
+  {
+   "difficulty": "medium",
+   "method": "random (study 13)",
+   "trials": 193,
+   "retrieved": 29,
+   "retrieved_rate": 0.15,
+   "retrieved_ci95": [
+    0.107,
+    0.207
+   ],
+   "toppled": 13,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "difficulty": "medium",
+   "method": "heuristic (study 13)",
+   "trials": 191,
+   "retrieved": 119,
+   "retrieved_rate": 0.623,
+   "retrieved_ci95": [
+    0.553,
+    0.689
+   ],
+   "toppled": 14,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "difficulty": "medium",
+   "method": "heuristic + sim check",
+   "trials": 193,
+   "retrieved": 128,
+   "retrieved_rate": 0.663,
+   "retrieved_ci95": [
+    0.594,
+    0.726
+   ],
+   "toppled": 2,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.3,
+   "mean_planning_s": 5.84
+  },
+  {
+   "difficulty": "medium",
+   "method": "I-M4M, 1 sweep",
+   "trials": 193,
+   "retrieved": 149,
+   "retrieved_rate": 0.772,
+   "retrieved_ci95": [
+    0.708,
+    0.826
+   ],
+   "toppled": 3,
+   "mean_sweeps": 0.92,
+   "mean_simulations": 3.91,
+   "mean_planning_s": 15.45
+  },
+  {
+   "difficulty": "medium",
+   "method": "I-M4M, 3 sweeps",
+   "trials": 193,
+   "retrieved": 155,
+   "retrieved_rate": 0.803,
+   "retrieved_ci95": [
+    0.741,
+    0.853
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.47,
+   "mean_simulations": 5.01,
+   "mean_planning_s": 21.29
+  },
+  {
+   "difficulty": "hard",
+   "method": "random (study 13)",
+   "trials": 123,
+   "retrieved": 16,
+   "retrieved_rate": 0.13,
+   "retrieved_ci95": [
+    0.082,
+    0.201
+   ],
+   "toppled": 19,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "difficulty": "hard",
+   "method": "heuristic (study 13)",
+   "trials": 123,
+   "retrieved": 56,
+   "retrieved_rate": 0.455,
+   "retrieved_ci95": [
+    0.37,
+    0.543
+   ],
+   "toppled": 20,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "difficulty": "hard",
+   "method": "heuristic + sim check",
+   "trials": 124,
+   "retrieved": 68,
+   "retrieved_rate": 0.548,
+   "retrieved_ci95": [
+    0.461,
+    0.633
+   ],
+   "toppled": 7,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.55,
+   "mean_planning_s": 7.69
+  },
+  {
+   "difficulty": "hard",
+   "method": "I-M4M, 1 sweep",
+   "trials": 124,
+   "retrieved": 80,
+   "retrieved_rate": 0.645,
+   "retrieved_ci95": [
+    0.558,
+    0.724
+   ],
+   "toppled": 3,
+   "mean_sweeps": 0.75,
+   "mean_simulations": 4.69,
+   "mean_planning_s": 20.92
+  },
+  {
+   "difficulty": "hard",
+   "method": "I-M4M, 3 sweeps",
+   "trials": 124,
+   "retrieved": 90,
+   "retrieved_rate": 0.726,
+   "retrieved_ci95": [
+    0.641,
+    0.797
+   ],
+   "toppled": 2,
+   "mean_sweeps": 1.51,
+   "mean_simulations": 5.26,
+   "mean_planning_s": 24.67
+  }
+ ]
+}

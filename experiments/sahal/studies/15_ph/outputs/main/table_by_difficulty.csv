@@ -1,0 +1,34 @@
+difficulty,method,trials,retrieved,retrieved_rate,retrieved_ci95,toppled,mean_sweeps,mean_simulations,mean_planning_s
+easy,random (study 13),137,27,0.197,"[0.139, 0.272]",4,1.0,,
+easy,heuristic (study 13),138,88,0.638,"[0.555, 0.713]",9,1.0,,
+easy,heuristic + sim check,138,98,0.71,"[0.63, 0.779]",2,1.0,1.2,5.15
+easy,"I-M4M, 1 sweep",138,116,0.841,"[0.77, 0.892]",1,0.88,2.15,8.47
+easy,"I-M4M, 3 sweeps",138,116,0.841,"[0.77, 0.892]",1,0.99,2.2,8.5
+easy,heuristic + sim check (relaxed),138,100,0.725,"[0.645, 0.792]",2,1.0,1.25,4.11
+easy,"I-M4M (relaxed), 1 sweep",138,116,0.841,"[0.77, 0.892]",1,0.88,2.09,6.73
+easy,"I-M4M (relaxed), 3 sweeps",138,116,0.841,"[0.77, 0.892]",1,0.99,2.2,7.27
+easy,"PHIA blind, 1 sweep",136,125,0.919,"[0.861, 0.954]",2,0.93,0.0,0.94
+easy,"PHIS + fallback (relaxed), 1 sweep",138,128,0.928,"[0.872, 0.96]",1,0.93,3.43,11.42
+easy,"PHIS + fallback (relaxed), 3 sweeps",138,128,0.928,"[0.872, 0.96]",1,0.93,3.43,11.4
+medium,random (study 13),98,12,0.122,"[0.071, 0.202]",7,1.0,,
+medium,heuristic (study 13),97,62,0.639,"[0.54, 0.728]",7,1.0,,
+medium,heuristic + sim check,98,68,0.694,"[0.597, 0.776]",0,1.0,1.3,5.61
+medium,"I-M4M, 1 sweep",98,76,0.776,"[0.683, 0.847]",2,0.92,3.85,14.6
+medium,"I-M4M, 3 sweeps",98,79,0.806,"[0.717, 0.872]",1,1.46,4.73,19.54
+medium,heuristic + sim check (relaxed),98,69,0.704,"[0.607, 0.785]",0,1.0,1.39,5.74
+medium,"I-M4M (relaxed), 1 sweep",98,76,0.776,"[0.683, 0.847]",2,0.92,3.88,14.52
+medium,"I-M4M (relaxed), 3 sweeps",98,80,0.816,"[0.728, 0.881]",1,1.45,4.88,19.41
+medium,"PHIA blind, 1 sweep",96,63,0.656,"[0.557, 0.744]",15,0.86,0.0,1.44
+medium,"PHIS + fallback (relaxed), 1 sweep",98,89,0.908,"[0.835, 0.951]",1,0.93,5.68,25.92
+medium,"PHIS + fallback (relaxed), 3 sweeps",98,90,0.918,"[0.847, 0.958]",1,0.94,5.7,25.98
+hard,random (study 13),64,8,0.125,"[0.065, 0.228]",11,1.0,,
+hard,heuristic (study 13),63,29,0.46,"[0.343, 0.582]",14,1.0,,
+hard,heuristic + sim check,64,34,0.531,"[0.411, 0.648]",5,1.0,1.59,8.04
+hard,"I-M4M, 1 sweep",64,45,0.703,"[0.582, 0.801]",3,0.78,4.78,20.65
+hard,"I-M4M, 3 sweeps",64,49,0.766,"[0.649, 0.853]",2,1.56,5.5,24.83
+hard,heuristic + sim check (relaxed),64,37,0.578,"[0.456, 0.691]",5,1.0,1.8,8.73
+hard,"I-M4M (relaxed), 1 sweep",64,45,0.703,"[0.582, 0.801]",3,0.78,5.11,22.01
+hard,"I-M4M (relaxed), 3 sweeps",64,49,0.766,"[0.649, 0.853]",2,1.53,5.61,24.75
+hard,"PHIA blind, 1 sweep",63,12,0.19,"[0.112, 0.304]",23,0.63,0.0,1.97
+hard,"PHIS + fallback (relaxed), 1 sweep",64,46,0.719,"[0.599, 0.814]",1,1.0,6.67,38.64
+hard,"PHIS + fallback (relaxed), 3 sweeps",64,58,0.906,"[0.81, 0.956]",1,1.34,9.55,54.64

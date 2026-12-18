@@ -1,9 +1,10 @@
-"""Demo videos of saved random-sweep trials (studies 10 and 11): replay a trial exactly, then render it.
+"""Demo videos of saved random-sweep trials (studies 10 to 12): replay a trial exactly, then render it.
 
     env = RecordingShelf()                                   # after cylinder_size.use(...)
-    replay = replay_trial(settings, env, scene_index, row, after_failure_s=2.0)
-    frames = compose(env, replay, label, layout="top+wrist")  # or "front+wrist" (study 10's videos)
-    write_mp4(path, frames)
+    replay = replay_trial(settings, env, scene_index, row, after_failure_s=2.0)  # a scene saved as JSON
+    # or: scenes.place_scene(env, scene); replay = replay_from_start(settings, env, scene, scene_index, row, 2.0)
+    frames = compose(env, replay, label, layout="top+wrist")  # "front+wrist" (study 10), "board" (top view only,
+    write_mp4(path, frames)                                   # framed on the whole board, for side-by-side clips)
 
 The replay stores only the state of every 30 Hz frame (qpos), whether the arm touches a cylinder and the phase;
 images are rendered afterwards from those states on a separate MjData, so recording never touches the physics. The
@@ -13,7 +14,8 @@ a failed sweep or retrieval (the arm holding still), for the video only: the out
 
 Top-down view: a free camera straight down on the board, framed on the cylinders and the sweep, with the shelf's top
 board hidden, the arm see-through and softer light (rendering only). The sweep is drawn as an arrow from its start to
-its planned end and the swept cylinder gets a yellow ring, during the sweep.
+its planned end and the swept cylinder gets a yellow ring, during the sweep. A plan of several sweeps (study 14) gives
+`Replay.strokes` and records phases "sweep 1", "sweep 2", ...; each draws its own stroke.
 """
 
 from __future__ import annotations
@@ -68,9 +70,11 @@ class Replay:
     max_contact_force_n: float
     start_xy: tuple[float, float]
     end_xy: tuple[float, float]
-    cylinder: str
+    cylinder: str | None  # the swept cylinder(s), space-separated, ringed in the top view; None draws no ring
     retrieve_reason: str | None = None
     extra: dict = field(default_factory=dict)
+    # several sweeps in a row (study 14): (start, end, swept cylinder) each, drawn during phase "sweep k" (k from 1)
+    strokes: tuple[tuple[tuple[float, float], tuple[float, float], str | None], ...] = ()
 
 
 class RecordingShelf(RedAndGraysShelf):
@@ -103,10 +107,17 @@ class RecordingShelf(RedAndGraysShelf):
 
 def replay_trial(settings: random_sweeps.Settings, env: RecordingShelf, scene_index: int, row: dict,
                  after_failure_s: float = 0.0) -> Replay:
-    """Re-run a saved trial from the scene's settled start: the same sweep (same seed), then, unless the sweep
-    already failed, the pick + pull the exact check simulates. After a failure, `after_failure_s` more of physics."""
+    """Re-run a saved trial of a scene saved in settings.scene_dir (see replay_from_start)."""
     scene = scenes.load_scene(settings.scene_dir / f"{row['scene']}.json")
     scenes.place_scene(env, scene)
+    return replay_from_start(settings, env, scene, scene_index, row, after_failure_s)
+
+
+def replay_from_start(settings: random_sweeps.Settings, env: RecordingShelf, scene: scenes.Scene, scene_index: int,
+                      row: dict, after_failure_s: float = 0.0) -> Replay:
+    """Re-run a saved trial from the scene's settled start, already placed: the same sweep (same seed), then, unless
+    the sweep already failed, the pick + pull the exact check simulates. After a failure, `after_failure_s` more of
+    physics."""
     env.log = type(env.log)()
     env.measure_all_contacts = settings.outcome_rule == "v2"
     env.clear_recording()
@@ -153,7 +164,7 @@ def compose(env: RecordingShelf, replay: Replay, label: str, layout: str) -> lis
     frames = []
     try:
         for state, slow, phase in zip(env.states, slow_frames(env), env.frame_phase):
-            image = view.render(state, sweeping=phase == "sweep")
+            image = view.render(state, phase)
             canvas = Image.new("RGB", _padded(image.shape[1], image.shape[0] + LABEL_BAR_PX), (20, 20, 20))
             canvas.paste(Image.fromarray(image), (0, LABEL_BAR_PX))
             draw = ImageDraw.Draw(canvas)
@@ -187,41 +198,58 @@ class _Views:
             self.renderer = mujoco.Renderer(self.model, FRONT_WRIST_HEIGHT_PX, FRONT_WRIST_WIDTH_PX)
         else:
             self.renderer = mujoco.Renderer(self.model, VIEW_HEIGHT_PX, VIEW_HEIGHT_PX)
-            self.wrist = mujoco.Renderer(self.model, VIEW_HEIGHT_PX, WRIST_WIDTH_PX)
-            self.camera = self._frame_top_camera()
+            if layout == "top+wrist":
+                self.wrist = mujoco.Renderer(self.model, VIEW_HEIGHT_PX, WRIST_WIDTH_PX)
+            self.camera = self._frame_top_camera(whole_board=layout == "board")
             root = self.model.body_rootid[self.model.geom_bodyid[next(iter(grasp.jaw_geom_ids(self.model)))]]
             self.arm_geoms = [g for g in range(self.model.ngeom)
                               if self.model.body_rootid[self.model.geom_bodyid[g]] == root]
 
     def close(self) -> None:
         self.renderer.close()
-        if self.layout != "front+wrist":
+        if self.layout == "top+wrist":
             self.wrist.close()
 
-    def render(self, state: np.ndarray, sweeping: bool) -> np.ndarray:
+    def render(self, state: np.ndarray, phase: str) -> np.ndarray:
         self.data.qpos[:] = state
         mujoco.mj_forward(self.model, self.data)
         if self.layout == "front+wrist":
             images = [self._camera(self.renderer, CAMERAS["front"]), self._camera(self.renderer, CAMERAS["wrist"])]
+        elif self.layout == "board":
+            images = [self._top(self._stroke(phase))]
         else:
-            images = [self._top(sweeping), self._camera(self.wrist, CAMERAS["wrist"])]
+            images = [self._top(self._stroke(phase)), self._camera(self.wrist, CAMERAS["wrist"])]
         return np.hstack(images)
+
+    def _stroke(self, phase: str) -> tuple | None:
+        """The sweep to draw in this phase: "sweep" draws the replay's one sweep, "sweep k" its k-th stroke."""
+        if phase == "sweep":
+            return self.replay.start_xy, self.replay.end_xy, self.replay.cylinder
+        if phase.startswith("sweep ") and self.replay.strokes:
+            return self.replay.strokes[int(phase.split()[1]) - 1]
+        return None
 
     def _camera(self, renderer: mujoco.Renderer, name: str) -> np.ndarray:
         renderer.update_scene(self.data, camera=name)
         return renderer.render().copy()
 
-    def _frame_top_camera(self) -> mujoco.MjvCamera:
+    def _frame_top_camera(self, whole_board: bool) -> mujoco.MjvCamera:
         """Straight down, image up = away from the robot, framed on everywhere the cylinders stood before the pick
-        (the pull carries the red out of the shelf) and on the sweep."""
-        board_z = self.env.env.layout.board_z
-        points = [np.asarray(self.replay.start_xy), np.asarray(self.replay.end_xy)]
-        for state, phase in zip(self.env.states, self.env.frame_phase):
-            if phase == "pick + pull":
-                continue
-            self.data.qpos[:] = state
-            mujoco.mj_kinematics(self.model, self.data)
-            points += [self.data.xpos[self.model.body(n).id][:2].copy() for n in self.env.env.cyls]
+        (the pull carries the red out of the shelf) and on the sweep; or on the whole board, the same in every
+        video, so clips side by side share one scale."""
+        layout = self.env.env.layout
+        board_z = layout.board_z
+        if whole_board:
+            points = [np.array([layout.front_x, -layout.half_width]), np.array([layout.back_x, layout.half_width])]
+        else:
+            points = [np.asarray(self.replay.start_xy), np.asarray(self.replay.end_xy)]
+            points += [np.asarray(xy) for start, end, _ in self.replay.strokes for xy in (start, end)]
+            for state, phase in zip(self.env.states, self.env.frame_phase):
+                if phase == "pick + pull":
+                    continue
+                self.data.qpos[:] = state
+                mujoco.mj_kinematics(self.model, self.data)
+                points += [self.data.xpos[self.model.body(n).id][:2].copy() for n in self.env.env.cyls]
         low, high = np.min(points, axis=0), np.max(points, axis=0)
         reach = float(np.max(high - low)) / 2 + shelf_layout.CYL_RADIUS + TOP_MARGIN_M
         half = max(reach * TOP_PERSPECTIVE_SCALE, TOP_MIN_HALF_EXTENT_M)
@@ -232,7 +260,7 @@ class _Views:
         camera.elevation, camera.azimuth = -90.0, 0.0
         return camera
 
-    def _top(self, sweeping: bool) -> np.ndarray:
+    def _top(self, stroke: tuple | None) -> np.ndarray:
         model = self.model
         saved = (model.geom_rgba.copy(), model.light_diffuse.copy(), model.light_castshadow.copy(),
                  model.vis.headlight.diffuse.copy())
@@ -244,30 +272,30 @@ class _Views:
             model.light_castshadow[:] = 0
             model.vis.headlight.diffuse[:] = HEADLIGHT_DIFFUSE
             self.renderer.update_scene(self.data, camera=self.camera)
-            if sweeping:
-                self._draw_sweep()
+            if stroke is not None:
+                self._draw_sweep(*stroke)
             return self.renderer.render().copy()
         finally:
             model.geom_rgba[:], model.light_diffuse[:], model.light_castshadow[:] = saved[:3]
             model.vis.headlight.diffuse[:] = saved[3]
 
-    def _draw_sweep(self) -> None:
-        """The sweep's arrow (start to planned end) and a ring under the swept cylinder, as extra scene geoms."""
+    def _draw_sweep(self, start_xy, end_xy, cylinder: str | None) -> None:
+        """The sweep's arrow (start to planned end) and a ring under each swept cylinder, as extra scene geoms."""
         scene, board_z = self.renderer.scene, self.env.env.layout.board_z
-        body = self.model.body(self.replay.cylinder).id
-        centre = self.data.xpos[body]
-        ring = scene.geoms[scene.ngeom]
-        mujoco.mjv_initGeom(ring, mujoco.mjtGeom.mjGEOM_CYLINDER,
-                            np.array([shelf_layout.CYL_RADIUS + RING_EXTRA_M, 0, RING_HEIGHT_M]),
-                            np.array([centre[0], centre[1], board_z + RING_HEIGHT_M]), np.eye(3).ravel(),
-                            np.array(RING_RGBA, dtype=np.float32))
-        scene.ngeom += 1
+        for name in (cylinder or "").split():  # a group sweep (study 15) names several, space-separated
+            centre = self.data.xpos[self.model.body(name).id]
+            ring = scene.geoms[scene.ngeom]
+            mujoco.mjv_initGeom(ring, mujoco.mjtGeom.mjGEOM_CYLINDER,
+                                np.array([shelf_layout.CYL_RADIUS + RING_EXTRA_M, 0, RING_HEIGHT_M]),
+                                np.array([centre[0], centre[1], board_z + RING_HEIGHT_M]), np.eye(3).ravel(),
+                                np.array(RING_RGBA, dtype=np.float32))
+            scene.ngeom += 1
         arrow = scene.geoms[scene.ngeom]
         mujoco.mjv_initGeom(arrow, mujoco.mjtGeom.mjGEOM_ARROW, np.zeros(3), np.zeros(3), np.eye(3).ravel(),
                             np.array(ARROW_RGBA, dtype=np.float32))
         z = board_z + 2 * shelf_layout.CYL_HALF_HEIGHT + ARROW_LIFT_M
         mujoco.mjv_connector(arrow, mujoco.mjtGeom.mjGEOM_ARROW, ARROW_WIDTH_M,
-                             np.array([*self.replay.start_xy, z]), np.array([*self.replay.end_xy, z]))
+                             np.array([*start_xy, z]), np.array([*end_xy, z]))
         scene.ngeom += 1
 
 
@@ -302,20 +330,34 @@ def make_videos(settings: random_sweeps.Settings, rows: list[dict], picks: list[
         for pick in picks:
             row = pick_trial(rows, pick)
             replay = replay_trial(settings, env, scene_index[row["scene"]], row, after_failure_s)
-            label = (f"{row['scene']}  trial {row['trial']}  swept {row['cylinder'].replace('cyl_', '')}"
-                     f"  dir {row['direction_deg']:+.0f} deg  {row['length_cm']:.1f} cm  ->  {row['outcome'].upper()}")
-            frames = compose(env, replay, label, layout)
-            path = video_dir / f"{pick.name}.mp4"
-            write_mp4(path, frames)
-            seconds = len(frames) / VIDEO_FPS
-            report.append({"video": path.name, "scene": row["scene"], "trial": row["trial"],
-                           "cylinder": row["cylinder"], "direction_deg": row["direction_deg"],
-                           "length_cm": row["length_cm"], "saved_outcome": row["outcome"],
-                           "replayed_outcome": replay.outcome, "replay_matches": matches(replay, row),
-                           "retrieve_reason": replay.retrieve_reason, "seconds": round(seconds, 1),
-                           "over_limit": seconds > max_seconds, "size_mb": round(path.stat().st_size / 1e6, 2),
-                           "cylinder_size": cylinder_size.current().name})
+            frames = compose(env, replay, f"{row['scene']}  {sweep_label(row)}", layout)
+            report.append({"scene": row["scene"],
+                           **write_video(video_dir / f"{pick.name}.mp4", frames, replay, row, max_seconds)})
             print(report[-1], flush=True)
     finally:
         env.close()
     return report
+
+
+def sweep_label(row: dict) -> str:
+    """The trial, its sweep and its saved outcome, for a video's label bar."""
+    return (f"trial {row['trial']}  swept {row['cylinder'].replace('cyl_', '')}  dir {row['direction_deg']:+.0f} deg"
+            f"  {row['length_cm']:.1f} cm  ->  {row['outcome'].upper()}")
+
+
+def write_video(path: Path, frames: list[np.ndarray], replay: Replay, row: dict, max_seconds: float) -> dict:
+    """Write the mp4 and return its line for videos.csv: the sweep, saved and replayed outcomes, length, size."""
+    write_mp4(path, frames)
+    seconds = len(frames) / VIDEO_FPS
+    return {"video": path.name, "trial": row["trial"], "cylinder": row["cylinder"],
+            "direction_deg": row["direction_deg"], "length_cm": row["length_cm"], "saved_outcome": row["outcome"],
+            "replayed_outcome": replay.outcome, "replay_matches": matches(replay, row),
+            "retrieve_reason": replay.retrieve_reason, "seconds": round(seconds, 1),
+            "over_limit": seconds > max_seconds, "size_mb": round(path.stat().st_size / 1e6, 2),
+            "cylinder_size": cylinder_size.current().name}
+
+
+def side_by_side(clips: list[list[np.ndarray]]) -> list[np.ndarray]:
+    """Clips next to each other, frame by frame; a clip that ends early holds its last frame."""
+    length = max(len(c) for c in clips)
+    return [np.hstack([c[min(i, len(c) - 1)] for c in clips]) for i in range(length)]

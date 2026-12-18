@@ -1,0 +1,7 @@
+method,trials,executed_sweeps,mean_group_size,groups_of_2_plus,sweeps_moving_2_plus_blockers,share_moving_2_plus,fallback_sweeps
+heuristic + sim check (relaxed),300,270,1.05,13,105,0.389,0
+"I-M4M (relaxed), 1 sweep",300,234,1.0,0,78,0.333,0
+"I-M4M (relaxed), 3 sweeps",300,336,1.0,0,87,0.259,0
+"PHIA blind, 1 sweep",295,249,1.59,107,104,0.418,0
+"PHIS + fallback (relaxed), 1 sweep",300,283,1.16,35,84,0.297,127
+"PHIS + fallback (relaxed), 3 sweeps",300,306,1.16,39,94,0.307,142

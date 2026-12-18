@@ -1,0 +1,4 @@
+video,n_cylinders,scene,scene_seed,method,difficulty,sweeps,groups,saved_outcome,replayed_outcome,replay_matches,seconds,size_mb
+main_phis_fallback3_hard_success.mp4,5,28,13-5-28-0,"PHIS + fallback (relaxed), 3 sweeps",hard,2,cyl_gray_0 cyl_gray_2,retrieved,retrieved,True,27.2,1.14
+main_phis_fallback3_beats_imm4m.mp4,8,3,13-8-3-0,"PHIS + fallback (relaxed), 3 sweeps",hard,2,cyl_gray_3 cyl_gray_6,retrieved,retrieved,True,29.9,1.38
+main_phis_fallback3_failure.mp4,5,39,13-5-39-1,"PHIS + fallback (relaxed), 3 sweeps",hard,3,cyl_gray_0 cyl_gray_0 cyl_gray_0,still blocked,still blocked,True,40.0,1.61

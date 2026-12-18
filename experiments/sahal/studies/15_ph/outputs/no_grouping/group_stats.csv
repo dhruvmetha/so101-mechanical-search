@@ -1,0 +1,3 @@
+method,trials,executed_sweeps,mean_group_size,groups_of_2_plus,sweeps_moving_2_plus_blockers,share_moving_2_plus,fallback_sweeps
+"PHIS + fallback, no grouping (relaxed), 1 sweep",300,280,1.0,0,59,0.211,36
+"PHIS + fallback, no grouping (relaxed), 3 sweeps",300,330,1.0,0,76,0.23,49

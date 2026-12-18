@@ -118,6 +118,15 @@ def min_gray_clearance(env: ShelfPrimitiveEnv) -> float | None:
     return _plan_gray_clearance(env, *plans)
 
 
+def pick_approach_poses(env: ShelfPrimitiveEnv) -> Iterator[mujoco.MjData]:
+    """A probe MjData posed at each frame of the planned pick on the red, up to the jaws closing (the gripper open,
+    moving in along the ray). Kinematic; the env is untouched. Raises Unreachable if IK fails."""
+    pick, _, closed_from = _plans(env, env.env.cylinder_pose(TARGET)["pos"][:2].copy())
+    ids = _ids(env)
+    for _ in _posed_frames(env, ids, pick[:closed_from], closed_from):
+        yield ids.probe
+
+
 def _plan_gray_clearance(env: ShelfPrimitiveEnv, pick: np.ndarray, pull: np.ndarray, held_from: int,
                          stop_below_m: float = -np.inf) -> float | None:
     """min_gray_clearance for given plans; stops scanning once the clearance is below `stop_below_m`."""
@@ -195,20 +204,39 @@ def pick_and_pull(env: ShelfPrimitiveEnv, red_xy: np.ndarray) -> dict:
 def simulation_copy(env: ShelfPrimitiveEnv) -> Iterator[None]:
     """Run physics inside the block, then put the env back exactly: the whole MjData (warm starts included) and the
     env's own bookkeeping. A RunLog, if the env keeps one, is swapped for an empty one while inside."""
-    saved = mujoco.MjData(env.model)
-    mujoco.mj_copyData(saved, env.model, env.data)
-    outer = {k: getattr(env, k) for k in _SAVED_ENV_ATTRIBUTES if hasattr(env, k)}
-    inner = {k: getattr(env.env, k) for k in _SAVED_INNER_ATTRIBUTES if hasattr(env.env, k)}
-    if "log" in outer:
-        env.log = type(outer["log"])()
+    saved = snapshot(env)
+    if "log" in saved.outer:
+        env.log = type(saved.outer["log"])()
     try:
         yield
     finally:
-        mujoco.mj_copyData(env.data, env.model, saved)
-        for k, v in outer.items():
-            setattr(env, k, v)
-        for k, v in inner.items():
-            setattr(env.env, k, v)
+        restore(env, saved)
+
+
+@dataclass
+class Snapshot:
+    """The whole MjData (warm starts included) and the env's own bookkeeping, as `snapshot` saved them."""
+
+    data: mujoco.MjData
+    outer: dict
+    inner: dict
+
+
+def snapshot(env: ShelfPrimitiveEnv) -> Snapshot:
+    """Save the env's state so `restore` can put it back exactly (breadth-first search keeps several)."""
+    saved = mujoco.MjData(env.model)
+    mujoco.mj_copyData(saved, env.model, env.data)
+    return Snapshot(saved, {k: getattr(env, k) for k in _SAVED_ENV_ATTRIBUTES if hasattr(env, k)},
+                    {k: getattr(env.env, k) for k in _SAVED_INNER_ATTRIBUTES if hasattr(env.env, k)})
+
+
+def restore(env: ShelfPrimitiveEnv, saved: Snapshot) -> None:
+    """Put the env back to a snapshot; the snapshot stays usable."""
+    mujoco.mj_copyData(env.data, env.model, saved.data)
+    for k, v in saved.outer.items():
+        setattr(env, k, v)
+    for k, v in saved.inner.items():
+        setattr(env.env, k, v)
 
 
 def _plans(env: ShelfPrimitiveEnv, red_xy: np.ndarray) -> tuple[np.ndarray, np.ndarray, int]:
@@ -218,7 +246,11 @@ def _plans(env: ShelfPrimitiveEnv, red_xy: np.ndarray) -> tuple[np.ndarray, np.n
     pick = side_primitives.bridge(model, geo, env.env.joint_state, side_primitives.pick(model, geo, red_xy,
                                                                                        env.open_value))
     pull = side_primitives.bridge(model, geo, pick[-1], side_primitives.pull(model, geo, geo.on_ray(red_xy, geo.aisle_x)))
-    closed = np.flatnonzero(pick[:, 5] <= GRIP_CLOSE + CLOSED_GRIP_SLACK)
+    # the first closed frame after the jaws have opened: after a sweep the bridge starts with them closed
+    # (fixed 2026-12-16; before, the red counted as held from frame 0 there)
+    is_open = pick[:, 5] > GRIP_CLOSE + CLOSED_GRIP_SLACK
+    opened = int(np.argmax(is_open)) if is_open.any() else len(pick)
+    closed = opened + np.flatnonzero(~is_open[opened:])
     return pick, pull, int(closed[0]) if len(closed) else len(pick)
 
 

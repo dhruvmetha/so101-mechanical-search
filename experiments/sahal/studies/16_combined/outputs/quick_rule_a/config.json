@@ -1,0 +1,155 @@
+{
+  "command": "experiments/sahal/studies/16_combined/run.py --quick --parts trials videos",
+  "settings": {
+    "quick": true,
+    "parts": [
+      "trials",
+      "videos"
+    ],
+    "scene_seed": 13,
+    "size": {
+      "radius_m": 0.0225,
+      "height_m": 0.05,
+      "grasp_up_m": null
+    },
+    "ns": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+    ],
+    "friction": 0.55,
+    "scenes_per_n": 5,
+    "held_out_from": 5,
+    "max_scene_attempts": 100,
+    "sweep_budgets": [
+      1,
+      3
+    ],
+    "max_simulations": 30,
+    "rule": "relaxed",
+    "width_mode": "jaw tips",
+    "methods": {
+      "heuristic + sim check (relaxed)": [
+        "heuristic + sim check",
+        1
+      ],
+      "I-M4M (relaxed), 1 sweep": [
+        "I-M4M",
+        1
+      ],
+      "I-M4M (relaxed), 3 sweeps": [
+        "I-M4M",
+        3
+      ],
+      "PHIS + fallback (relaxed), 1 sweep": [
+        "PHIS + fallback",
+        1
+      ],
+      "PHIS + fallback (relaxed), 3 sweeps": [
+        "PHIS + fallback",
+        3
+      ],
+      "PHIS + fallback, no grouping (relaxed), 1 sweep": [
+        "PHIS + fallback, no grouping",
+        1
+      ],
+      "PHIS + fallback, no grouping (relaxed), 3 sweeps": [
+        "PHIS + fallback, no grouping",
+        3
+      ],
+      "combined (relaxed), 1 sweep": [
+        "combined",
+        1
+      ],
+      "combined (relaxed), 3 sweeps": [
+        "combined",
+        3
+      ],
+      "combined without group CBS (check), 1 sweep": [
+        "combined without group CBS (check)",
+        1
+      ],
+      "combined without group CBS (check), 3 sweeps": [
+        "combined without group CBS (check)",
+        3
+      ]
+    },
+    "reuse_sources": [
+      "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/studies/15_ph/outputs/main/trials.csv",
+      "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/studies/15_ph/outputs/no_grouping/trials.csv"
+    ],
+    "group_cbs": {
+      "GROUP_ANGLE_TOLERANCE_DEG": 30.0,
+      "GROUP_WIDTH_MODE": "jaw tips",
+      "GOAL_GAP_M": 0.005,
+      "overshoot_m": 0.03
+    },
+    "ph_sweep": {
+      "OVERSHOOT_M": 0.03,
+      "SIDE_TIE_M": 0.001,
+      "MIN_STROKE_M": 0.005,
+      "JAW_TIP_DEPTH_M": 0.01
+    },
+    "imm4m": {
+      "RED_MOVED_LIMIT_M": 0.005,
+      "BLOCKER_MOVED_M": 0.005
+    },
+    "multi_blocker_sweep": 2,
+    "corridor_margin_m": 0.005,
+    "scene_settings": {
+      "study_seed": 13,
+      "scene_dir": "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/scenes/clutter",
+      "out_dir": "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/studies/16_combined/outputs",
+      "scene_prefix": "s16",
+      "size": {
+        "radius_m": 0.0225,
+        "height_m": 0.05,
+        "grasp_up_m": null
+      },
+      "friction": 0.55,
+      "n_scenes": 10,
+      "n_grays": 3,
+      "candidate_batch": 40,
+      "max_candidates": 2000,
+      "max_placement_tries": 500,
+      "trials_per_scene": 500,
+      "trials_per_job": 25,
+      "quick_trials": 20,
+      "length_range_m": [
+        0.02,
+        0.12
+      ],
+      "max_direction_deg": 157.5,
+      "start_sideways_m": 0.01,
+      "start_back_m": 0.01,
+      "max_attempts": 200,
+      "length_bins_cm": [
+        [
+          2,
+          5
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          8,
+          12
+        ]
+      ],
+      "zone_csv": "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/studies/11_wide_cylinders/outputs/reach_grid.csv",
+      "zone_grid_m": 0.02,
+      "outcome_rule": "v2",
+      "description": "random: red in the wide graspable zone, N - 1 grays anywhere, not retrievable"
+    }
+  },
+  "python": "3.11.17",
+  "mujoco": "3.8.1",
+  "numpy": "2.4.6",
+  "machine": "arm64",
+  "written": "2026-12-17 16:59:25"
+}

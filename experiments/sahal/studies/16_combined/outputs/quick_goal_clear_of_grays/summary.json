@@ -1,0 +1,2118 @@
+{
+ "run_wall_s": 671.2,
+ "workers": 10,
+ "trials": 385,
+ "reused_rows": 210,
+ "no_blocked_scene": 0,
+ "blockers": {
+  "1": 12,
+  "2": 12,
+  "3": 7,
+  "4": 3,
+  "5": 1
+ },
+ "execution_mismatches": 0,
+ "search_check": {
+  "combined without group CBS (check), 1 sweep": {
+   "against": "PHIS + fallback (relaxed), 1 sweep",
+   "compared": 35,
+   "matched": 35,
+   "mismatches": []
+  },
+  "combined without group CBS (check), 3 sweeps": {
+   "against": "PHIS + fallback (relaxed), 3 sweeps",
+   "compared": 35,
+   "matched": 35,
+   "mismatches": []
+  }
+ },
+ "group_cbs_use": [
+  {
+   "method": "combined (relaxed), 1 sweep",
+   "trials": 35,
+   "successes": 30,
+   "successes_using_group_cbs": 7,
+   "share_using_group_cbs": 0.233,
+   "group_cbs_sweeps_run": 7,
+   "mean_group_cbs_group_size": 1.0,
+   "group_cbs_groups_of_2_plus": 0,
+   "cbs_calls": 35,
+   "cbs_failures": 3,
+   "cbs_failure_share": 0.086,
+   "scenes_with_a_cbs_failure": 3
+  },
+  {
+   "method": "combined (relaxed), 3 sweeps",
+   "trials": 35,
+   "successes": 32,
+   "successes_using_group_cbs": 7,
+   "share_using_group_cbs": 0.219,
+   "group_cbs_sweeps_run": 7,
+   "mean_group_cbs_group_size": 1.0,
+   "group_cbs_groups_of_2_plus": 0,
+   "cbs_calls": 39,
+   "cbs_failures": 7,
+   "cbs_failure_share": 0.179,
+   "scenes_with_a_cbs_failure": 3
+  }
+ ],
+ "cost_by_n": {
+  "2": {
+   "scenes": 5,
+   "methods": [
+    "combined (relaxed), 1 sweep",
+    "combined (relaxed), 3 sweeps",
+    "combined without group CBS (check), 1 sweep",
+    "combined without group CBS (check), 3 sweeps"
+   ],
+   "seconds_per_scene": 57.8
+  },
+  "3": {
+   "scenes": 5,
+   "methods": [
+    "combined (relaxed), 1 sweep",
+    "combined (relaxed), 3 sweeps",
+    "combined without group CBS (check), 1 sweep",
+    "combined without group CBS (check), 3 sweeps"
+   ],
+   "seconds_per_scene": 62.9
+  },
+  "4": {
+   "scenes": 5,
+   "methods": [
+    "combined (relaxed), 1 sweep",
+    "combined (relaxed), 3 sweeps",
+    "combined without group CBS (check), 1 sweep",
+    "combined without group CBS (check), 3 sweeps"
+   ],
+   "seconds_per_scene": 107.1
+  },
+  "5": {
+   "scenes": 5,
+   "methods": [
+    "combined (relaxed), 1 sweep",
+    "combined (relaxed), 3 sweeps",
+    "combined without group CBS (check), 1 sweep",
+    "combined without group CBS (check), 3 sweeps"
+   ],
+   "seconds_per_scene": 132.3
+  },
+  "6": {
+   "scenes": 5,
+   "methods": [
+    "combined (relaxed), 1 sweep",
+    "combined (relaxed), 3 sweeps",
+    "combined without group CBS (check), 1 sweep",
+    "combined without group CBS (check), 3 sweeps"
+   ],
+   "seconds_per_scene": 140.1
+  },
+  "8": {
+   "scenes": 5,
+   "methods": [
+    "combined (relaxed), 1 sweep",
+    "combined (relaxed), 3 sweeps",
+    "combined without group CBS (check), 1 sweep",
+    "combined without group CBS (check), 3 sweeps"
+   ],
+   "seconds_per_scene": 251.3
+  },
+  "10": {
+   "scenes": 5,
+   "methods": [
+    "I-M4M (relaxed), 1 sweep",
+    "I-M4M (relaxed), 3 sweeps",
+    "PHIS + fallback (relaxed), 1 sweep",
+    "PHIS + fallback (relaxed), 3 sweeps",
+    "PHIS + fallback, no grouping (relaxed), 1 sweep",
+    "PHIS + fallback, no grouping (relaxed), 3 sweeps",
+    "combined (relaxed), 1 sweep",
+    "combined (relaxed), 3 sweeps",
+    "combined without group CBS (check), 1 sweep",
+    "combined without group CBS (check), 3 sweeps",
+    "heuristic + sim check (relaxed)"
+   ],
+   "seconds_per_scene": 504.8
+  }
+ },
+ "outcomes": {
+  "heuristic + sim check (relaxed)": {
+   "retrieved": 23,
+   "still blocked": 12
+  },
+  "I-M4M (relaxed), 1 sweep": {
+   "retrieved": 26,
+   "still blocked": 9
+  },
+  "I-M4M (relaxed), 3 sweeps": {
+   "retrieved": 29,
+   "still blocked": 6
+  },
+  "PHIS + fallback (relaxed), 1 sweep": {
+   "retrieved": 29,
+   "still blocked": 6
+  },
+  "PHIS + fallback (relaxed), 3 sweeps": {
+   "retrieved": 32,
+   "still blocked": 3
+  },
+  "PHIS + fallback, no grouping (relaxed), 1 sweep": {
+   "retrieved": 24,
+   "still blocked": 11
+  },
+  "PHIS + fallback, no grouping (relaxed), 3 sweeps": {
+   "retrieved": 32,
+   "still blocked": 3
+  },
+  "combined (relaxed), 1 sweep": {
+   "retrieved": 30,
+   "still blocked": 5
+  },
+  "combined (relaxed), 3 sweeps": {
+   "retrieved": 32,
+   "still blocked": 3
+  },
+  "combined without group CBS (check), 1 sweep": {
+   "retrieved": 29,
+   "still blocked": 6
+  },
+  "combined without group CBS (check), 3 sweeps": {
+   "retrieved": 32,
+   "still blocked": 3
+  }
+ },
+ "group_stats": [
+  {
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 35,
+   "executed_sweeps": 5,
+   "mean_group_size": 1.2,
+   "groups_of_2_plus": 1,
+   "sweeps_moving_2_plus_blockers": 3,
+   "share_moving_2_plus": 0.6,
+   "fallback_sweeps": 0
+  },
+  {
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 35,
+   "executed_sweeps": 4,
+   "mean_group_size": 1.0,
+   "groups_of_2_plus": 0,
+   "sweeps_moving_2_plus_blockers": 2,
+   "share_moving_2_plus": 0.5,
+   "fallback_sweeps": 0
+  },
+  {
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 35,
+   "executed_sweeps": 11,
+   "mean_group_size": 1.0,
+   "groups_of_2_plus": 0,
+   "sweeps_moving_2_plus_blockers": 4,
+   "share_moving_2_plus": 0.364,
+   "fallback_sweeps": 0
+  },
+  {
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 35,
+   "executed_sweeps": 32,
+   "mean_group_size": 1.28,
+   "groups_of_2_plus": 5,
+   "sweeps_moving_2_plus_blockers": 10,
+   "share_moving_2_plus": 0.312,
+   "fallback_sweeps": 17
+  },
+  {
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 35,
+   "executed_sweeps": 35,
+   "mean_group_size": 1.26,
+   "groups_of_2_plus": 5,
+   "sweeps_moving_2_plus_blockers": 11,
+   "share_moving_2_plus": 0.314,
+   "fallback_sweeps": 19
+  },
+  {
+   "method": "PHIS + fallback, no grouping (relaxed), 1 sweep",
+   "trials": 35,
+   "executed_sweeps": 32,
+   "mean_group_size": 1.0,
+   "groups_of_2_plus": 0,
+   "sweeps_moving_2_plus_blockers": 6,
+   "share_moving_2_plus": 0.188,
+   "fallback_sweeps": 3
+  },
+  {
+   "method": "PHIS + fallback, no grouping (relaxed), 3 sweeps",
+   "trials": 35,
+   "executed_sweeps": 40,
+   "mean_group_size": 1.0,
+   "groups_of_2_plus": 0,
+   "sweeps_moving_2_plus_blockers": 11,
+   "share_moving_2_plus": 0.275,
+   "fallback_sweeps": 8
+  },
+  {
+   "method": "combined (relaxed), 1 sweep",
+   "trials": 35,
+   "executed_sweeps": 32,
+   "mean_group_size": 1.16,
+   "groups_of_2_plus": 2,
+   "sweeps_moving_2_plus_blockers": 11,
+   "share_moving_2_plus": 0.344,
+   "fallback_sweeps": 14
+  },
+  {
+   "method": "combined (relaxed), 3 sweeps",
+   "trials": 35,
+   "executed_sweeps": 34,
+   "mean_group_size": 1.15,
+   "groups_of_2_plus": 2,
+   "sweeps_moving_2_plus_blockers": 12,
+   "share_moving_2_plus": 0.353,
+   "fallback_sweeps": 16
+  },
+  {
+   "method": "combined without group CBS (check), 1 sweep",
+   "trials": 35,
+   "executed_sweeps": 32,
+   "mean_group_size": 1.28,
+   "groups_of_2_plus": 5,
+   "sweeps_moving_2_plus_blockers": 10,
+   "share_moving_2_plus": 0.312,
+   "fallback_sweeps": 17
+  },
+  {
+   "method": "combined without group CBS (check), 3 sweeps",
+   "trials": 35,
+   "executed_sweeps": 35,
+   "mean_group_size": 1.26,
+   "groups_of_2_plus": 5,
+   "sweeps_moving_2_plus_blockers": 11,
+   "share_moving_2_plus": 0.314,
+   "fallback_sweeps": 19
+  }
+ ],
+ "by_n": [
+  {
+   "n_cylinders": 2,
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 5,
+   "retrieved": 3,
+   "retrieved_rate": 0.6,
+   "retrieved_ci95": [
+    0.231,
+    0.882
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.4,
+   "mean_planning_s": 3.55
+  },
+  {
+   "n_cylinders": 2,
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 2.0,
+   "mean_planning_s": 5.05
+  },
+  {
+   "n_cylinders": 2,
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 2.0,
+   "mean_planning_s": 4.94
+  },
+  {
+   "n_cylinders": 2,
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 4.0,
+   "mean_planning_s": 10.96
+  },
+  {
+   "n_cylinders": 2,
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 4.0,
+   "mean_planning_s": 10.36
+  },
+  {
+   "n_cylinders": 2,
+   "method": "PHIS + fallback, no grouping (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 4.0,
+   "mean_planning_s": 12.04
+  },
+  {
+   "n_cylinders": 2,
+   "method": "PHIS + fallback, no grouping (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 4.0,
+   "mean_planning_s": 12.04
+  },
+  {
+   "n_cylinders": 2,
+   "method": "combined (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 6.0,
+   "mean_planning_s": 15.75
+  },
+  {
+   "n_cylinders": 2,
+   "method": "combined (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 6.0,
+   "mean_planning_s": 15.75
+  },
+  {
+   "n_cylinders": 2,
+   "method": "combined without group CBS (check), 1 sweep",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 4.0,
+   "mean_planning_s": 10.51
+  },
+  {
+   "n_cylinders": 2,
+   "method": "combined without group CBS (check), 3 sweeps",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 4.0,
+   "mean_planning_s": 10.51
+  },
+  {
+   "n_cylinders": 3,
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.2,
+   "mean_planning_s": 3.89
+  },
+  {
+   "n_cylinders": 3,
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.8,
+   "mean_simulations": 2.0,
+   "mean_planning_s": 6.43
+  },
+  {
+   "n_cylinders": 3,
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.8,
+   "mean_simulations": 2.0,
+   "mean_planning_s": 6.25
+  },
+  {
+   "n_cylinders": 3,
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.8,
+   "mean_simulations": 3.6,
+   "mean_planning_s": 12.3
+  },
+  {
+   "n_cylinders": 3,
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.8,
+   "mean_simulations": 3.6,
+   "mean_planning_s": 11.65
+  },
+  {
+   "n_cylinders": 3,
+   "method": "PHIS + fallback, no grouping (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.8,
+   "mean_simulations": 2.6,
+   "mean_planning_s": 8.55
+  },
+  {
+   "n_cylinders": 3,
+   "method": "PHIS + fallback, no grouping (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.8,
+   "mean_simulations": 2.6,
+   "mean_planning_s": 8.55
+  },
+  {
+   "n_cylinders": 3,
+   "method": "combined (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.8,
+   "mean_simulations": 5.8,
+   "mean_planning_s": 18.05
+  },
+  {
+   "n_cylinders": 3,
+   "method": "combined (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.8,
+   "mean_simulations": 5.8,
+   "mean_planning_s": 18.05
+  },
+  {
+   "n_cylinders": 3,
+   "method": "combined without group CBS (check), 1 sweep",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.8,
+   "mean_simulations": 3.6,
+   "mean_planning_s": 10.99
+  },
+  {
+   "n_cylinders": 3,
+   "method": "combined without group CBS (check), 3 sweeps",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.8,
+   "mean_simulations": 3.6,
+   "mean_planning_s": 10.99
+  },
+  {
+   "n_cylinders": 4,
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.8,
+   "mean_planning_s": 5.27
+  },
+  {
+   "n_cylinders": 4,
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 3.4,
+   "mean_planning_s": 10.0
+  },
+  {
+   "n_cylinders": 4,
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.4,
+   "mean_simulations": 4.0,
+   "mean_planning_s": 12.13
+  },
+  {
+   "n_cylinders": 4,
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 5.2,
+   "mean_planning_s": 20.36
+  },
+  {
+   "n_cylinders": 4,
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 5.2,
+   "mean_planning_s": 20.37
+  },
+  {
+   "n_cylinders": 4,
+   "method": "PHIS + fallback, no grouping (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 3.8,
+   "mean_planning_s": 13.98
+  },
+  {
+   "n_cylinders": 4,
+   "method": "PHIS + fallback, no grouping (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 3.8,
+   "mean_planning_s": 13.98
+  },
+  {
+   "n_cylinders": 4,
+   "method": "combined (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 8.4,
+   "mean_planning_s": 29.96
+  },
+  {
+   "n_cylinders": 4,
+   "method": "combined (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 8.4,
+   "mean_planning_s": 29.96
+  },
+  {
+   "n_cylinders": 4,
+   "method": "combined without group CBS (check), 1 sweep",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 5.2,
+   "mean_planning_s": 19.87
+  },
+  {
+   "n_cylinders": 4,
+   "method": "combined without group CBS (check), 3 sweeps",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 5.2,
+   "mean_planning_s": 19.87
+  },
+  {
+   "n_cylinders": 5,
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.2,
+   "mean_planning_s": 5.02
+  },
+  {
+   "n_cylinders": 5,
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.8,
+   "mean_simulations": 3.2,
+   "mean_planning_s": 10.32
+  },
+  {
+   "n_cylinders": 5,
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.2,
+   "mean_simulations": 2.8,
+   "mean_planning_s": 9.51
+  },
+  {
+   "n_cylinders": 5,
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 6.2,
+   "mean_planning_s": 26.27
+  },
+  {
+   "n_cylinders": 5,
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 6.2,
+   "mean_planning_s": 27.01
+  },
+  {
+   "n_cylinders": 5,
+   "method": "PHIS + fallback, no grouping (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 4.0,
+   "mean_planning_s": 15.89
+  },
+  {
+   "n_cylinders": 5,
+   "method": "PHIS + fallback, no grouping (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.2,
+   "mean_simulations": 5.4,
+   "mean_planning_s": 21.16
+  },
+  {
+   "n_cylinders": 5,
+   "method": "combined (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 9.4,
+   "mean_planning_s": 36.28
+  },
+  {
+   "n_cylinders": 5,
+   "method": "combined (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 9.4,
+   "mean_planning_s": 36.28
+  },
+  {
+   "n_cylinders": 5,
+   "method": "combined without group CBS (check), 1 sweep",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 6.2,
+   "mean_planning_s": 25.67
+  },
+  {
+   "n_cylinders": 5,
+   "method": "combined without group CBS (check), 3 sweeps",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 6.2,
+   "mean_planning_s": 25.67
+  },
+  {
+   "n_cylinders": 6,
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 5,
+   "retrieved": 2,
+   "retrieved_rate": 0.4,
+   "retrieved_ci95": [
+    0.118,
+    0.769
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.6,
+   "mean_planning_s": 6.26
+  },
+  {
+   "n_cylinders": 6,
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 3,
+   "retrieved_rate": 0.6,
+   "retrieved_ci95": [
+    0.231,
+    0.882
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 7.0,
+   "mean_planning_s": 27.93
+  },
+  {
+   "n_cylinders": 6,
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.8,
+   "mean_simulations": 5.6,
+   "mean_planning_s": 22.56
+  },
+  {
+   "n_cylinders": 6,
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.8,
+   "mean_simulations": 5.6,
+   "mean_planning_s": 29.17
+  },
+  {
+   "n_cylinders": 6,
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.8,
+   "mean_simulations": 5.6,
+   "mean_planning_s": 27.61
+  },
+  {
+   "n_cylinders": 6,
+   "method": "PHIS + fallback, no grouping (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 3,
+   "retrieved_rate": 0.6,
+   "retrieved_ci95": [
+    0.231,
+    0.882
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.8,
+   "mean_simulations": 3.0,
+   "mean_planning_s": 13.42
+  },
+  {
+   "n_cylinders": 6,
+   "method": "PHIS + fallback, no grouping (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 4.2,
+   "mean_planning_s": 18.82
+  },
+  {
+   "n_cylinders": 6,
+   "method": "combined (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.8,
+   "mean_simulations": 7.4,
+   "mean_planning_s": 36.38
+  },
+  {
+   "n_cylinders": 6,
+   "method": "combined (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.8,
+   "mean_simulations": 7.4,
+   "mean_planning_s": 36.38
+  },
+  {
+   "n_cylinders": 6,
+   "method": "combined without group CBS (check), 1 sweep",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.8,
+   "mean_simulations": 5.6,
+   "mean_planning_s": 28.06
+  },
+  {
+   "n_cylinders": 6,
+   "method": "combined without group CBS (check), 3 sweeps",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.8,
+   "mean_simulations": 5.6,
+   "mean_planning_s": 28.06
+  },
+  {
+   "n_cylinders": 8,
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 3.0,
+   "mean_planning_s": 15.57
+  },
+  {
+   "n_cylinders": 8,
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 3,
+   "retrieved_rate": 0.6,
+   "retrieved_ci95": [
+    0.231,
+    0.882
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.8,
+   "mean_simulations": 4.8,
+   "mean_planning_s": 24.16
+  },
+  {
+   "n_cylinders": 8,
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.8,
+   "mean_simulations": 6.0,
+   "mean_planning_s": 31.31
+  },
+  {
+   "n_cylinders": 8,
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 3,
+   "retrieved_rate": 0.6,
+   "retrieved_ci95": [
+    0.231,
+    0.882
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 6.8,
+   "mean_planning_s": 43.3
+  },
+  {
+   "n_cylinders": 8,
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.4,
+   "mean_simulations": 11.8,
+   "mean_planning_s": 68.83
+  },
+  {
+   "n_cylinders": 8,
+   "method": "PHIS + fallback, no grouping (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 1,
+   "retrieved_rate": 0.2,
+   "retrieved_ci95": [
+    0.036,
+    0.624
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 3.8,
+   "mean_planning_s": 18.24
+  },
+  {
+   "n_cylinders": 8,
+   "method": "PHIS + fallback, no grouping (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.8,
+   "mean_simulations": 9.8,
+   "mean_planning_s": 49.6
+  },
+  {
+   "n_cylinders": 8,
+   "method": "combined (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 9.6,
+   "mean_planning_s": 56.22
+  },
+  {
+   "n_cylinders": 8,
+   "method": "combined (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.2,
+   "mean_simulations": 11.2,
+   "mean_planning_s": 68.04
+  },
+  {
+   "n_cylinders": 8,
+   "method": "combined without group CBS (check), 1 sweep",
+   "trials": 5,
+   "retrieved": 3,
+   "retrieved_rate": 0.6,
+   "retrieved_ci95": [
+    0.231,
+    0.882
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 6.8,
+   "mean_planning_s": 41.27
+  },
+  {
+   "n_cylinders": 8,
+   "method": "combined without group CBS (check), 3 sweeps",
+   "trials": 5,
+   "retrieved": 5,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.566,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.4,
+   "mean_simulations": 11.8,
+   "mean_planning_s": 69.29
+  },
+  {
+   "n_cylinders": 10,
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 5,
+   "retrieved": 2,
+   "retrieved_rate": 0.4,
+   "retrieved_ci95": [
+    0.118,
+    0.769
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 2.2,
+   "mean_planning_s": 10.68
+  },
+  {
+   "n_cylinders": 10,
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 2,
+   "retrieved_rate": 0.4,
+   "retrieved_ci95": [
+    0.118,
+    0.769
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.8,
+   "mean_simulations": 6.2,
+   "mean_planning_s": 29.3
+  },
+  {
+   "n_cylinders": 10,
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 3,
+   "retrieved_rate": 0.6,
+   "retrieved_ci95": [
+    0.231,
+    0.882
+   ],
+   "toppled": 0,
+   "mean_sweeps": 2.2,
+   "mean_simulations": 9.6,
+   "mean_planning_s": 49.97
+  },
+  {
+   "n_cylinders": 10,
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 3,
+   "retrieved_rate": 0.6,
+   "retrieved_ci95": [
+    0.231,
+    0.882
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.8,
+   "mean_simulations": 6.2,
+   "mean_planning_s": 39.09
+  },
+  {
+   "n_cylinders": 10,
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 8.6,
+   "mean_planning_s": 57.22
+  },
+  {
+   "n_cylinders": 10,
+   "method": "PHIS + fallback, no grouping (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 2,
+   "retrieved_rate": 0.4,
+   "retrieved_ci95": [
+    0.118,
+    0.769
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.8,
+   "mean_simulations": 3.2,
+   "mean_planning_s": 17.75
+  },
+  {
+   "n_cylinders": 10,
+   "method": "PHIS + fallback, no grouping (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.2,
+   "mean_simulations": 6.2,
+   "mean_planning_s": 34.47
+  },
+  {
+   "n_cylinders": 10,
+   "method": "combined (relaxed), 1 sweep",
+   "trials": 5,
+   "retrieved": 3,
+   "retrieved_rate": 0.6,
+   "retrieved_ci95": [
+    0.231,
+    0.882
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.8,
+   "mean_simulations": 8.4,
+   "mean_planning_s": 52.02
+  },
+  {
+   "n_cylinders": 10,
+   "method": "combined (relaxed), 3 sweeps",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 10.8,
+   "mean_planning_s": 68.32
+  },
+  {
+   "n_cylinders": 10,
+   "method": "combined without group CBS (check), 1 sweep",
+   "trials": 5,
+   "retrieved": 3,
+   "retrieved_rate": 0.6,
+   "retrieved_ci95": [
+    0.231,
+    0.882
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.8,
+   "mean_simulations": 6.2,
+   "mean_planning_s": 36.14
+  },
+  {
+   "n_cylinders": 10,
+   "method": "combined without group CBS (check), 3 sweeps",
+   "trials": 5,
+   "retrieved": 4,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.376,
+    0.964
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 8.6,
+   "mean_planning_s": 50.75
+  },
+  {
+   "n_cylinders": "all",
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 35,
+   "retrieved": 23,
+   "retrieved_rate": 0.657,
+   "retrieved_ci95": [
+    0.492,
+    0.792
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.77,
+   "mean_planning_s": 7.18
+  },
+  {
+   "n_cylinders": "all",
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 35,
+   "retrieved": 26,
+   "retrieved_rate": 0.743,
+   "retrieved_ci95": [
+    0.579,
+    0.858
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.89,
+   "mean_simulations": 4.09,
+   "mean_planning_s": 16.17
+  },
+  {
+   "n_cylinders": "all",
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 35,
+   "retrieved": 29,
+   "retrieved_rate": 0.829,
+   "retrieved_ci95": [
+    0.673,
+    0.919
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.46,
+   "mean_simulations": 4.57,
+   "mean_planning_s": 19.52
+  },
+  {
+   "n_cylinders": "all",
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 35,
+   "retrieved": 29,
+   "retrieved_rate": 0.829,
+   "retrieved_ci95": [
+    0.673,
+    0.919
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.91,
+   "mean_simulations": 5.37,
+   "mean_planning_s": 25.92
+  },
+  {
+   "n_cylinders": "all",
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 35,
+   "retrieved": 32,
+   "retrieved_rate": 0.914,
+   "retrieved_ci95": [
+    0.776,
+    0.97
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 6.43,
+   "mean_planning_s": 31.86
+  },
+  {
+   "n_cylinders": "all",
+   "method": "PHIS + fallback, no grouping (relaxed), 1 sweep",
+   "trials": 35,
+   "retrieved": 24,
+   "retrieved_rate": 0.686,
+   "retrieved_ci95": [
+    0.52,
+    0.814
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.91,
+   "mean_simulations": 3.49,
+   "mean_planning_s": 14.27
+  },
+  {
+   "n_cylinders": "all",
+   "method": "PHIS + fallback, no grouping (relaxed), 3 sweeps",
+   "trials": 35,
+   "retrieved": 32,
+   "retrieved_rate": 0.914,
+   "retrieved_ci95": [
+    0.776,
+    0.97
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.14,
+   "mean_simulations": 5.14,
+   "mean_planning_s": 22.66
+  },
+  {
+   "n_cylinders": "all",
+   "method": "combined (relaxed), 1 sweep",
+   "trials": 35,
+   "retrieved": 30,
+   "retrieved_rate": 0.857,
+   "retrieved_ci95": [
+    0.706,
+    0.937
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.91,
+   "mean_simulations": 7.86,
+   "mean_planning_s": 34.95
+  },
+  {
+   "n_cylinders": "all",
+   "method": "combined (relaxed), 3 sweeps",
+   "trials": 35,
+   "retrieved": 32,
+   "retrieved_rate": 0.914,
+   "retrieved_ci95": [
+    0.776,
+    0.97
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.97,
+   "mean_simulations": 8.43,
+   "mean_planning_s": 38.97
+  },
+  {
+   "n_cylinders": "all",
+   "method": "combined without group CBS (check), 1 sweep",
+   "trials": 35,
+   "retrieved": 29,
+   "retrieved_rate": 0.829,
+   "retrieved_ci95": [
+    0.673,
+    0.919
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.91,
+   "mean_simulations": 5.37,
+   "mean_planning_s": 24.64
+  },
+  {
+   "n_cylinders": "all",
+   "method": "combined without group CBS (check), 3 sweeps",
+   "trials": 35,
+   "retrieved": 32,
+   "retrieved_rate": 0.914,
+   "retrieved_ci95": [
+    0.776,
+    0.97
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 6.43,
+   "mean_planning_s": 30.73
+  }
+ ],
+ "by_difficulty": [
+  {
+   "difficulty": "easy",
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 12,
+   "retrieved": 8,
+   "retrieved_rate": 0.667,
+   "retrieved_ci95": [
+    0.391,
+    0.862
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.25,
+   "mean_planning_s": 3.6
+  },
+  {
+   "difficulty": "easy",
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 12,
+   "retrieved": 11,
+   "retrieved_rate": 0.917,
+   "retrieved_ci95": [
+    0.646,
+    0.985
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.92,
+   "mean_simulations": 1.83,
+   "mean_planning_s": 5.42
+  },
+  {
+   "difficulty": "easy",
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 12,
+   "retrieved": 11,
+   "retrieved_rate": 0.917,
+   "retrieved_ci95": [
+    0.646,
+    0.985
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.92,
+   "mean_simulations": 1.83,
+   "mean_planning_s": 5.32
+  },
+  {
+   "difficulty": "easy",
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 12,
+   "retrieved": 11,
+   "retrieved_rate": 0.917,
+   "retrieved_ci95": [
+    0.646,
+    0.985
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.92,
+   "mean_simulations": 3.42,
+   "mean_planning_s": 10.79
+  },
+  {
+   "difficulty": "easy",
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 12,
+   "retrieved": 11,
+   "retrieved_rate": 0.917,
+   "retrieved_ci95": [
+    0.646,
+    0.985
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.92,
+   "mean_simulations": 3.42,
+   "mean_planning_s": 10.54
+  },
+  {
+   "difficulty": "easy",
+   "method": "PHIS + fallback, no grouping (relaxed), 1 sweep",
+   "trials": 12,
+   "retrieved": 11,
+   "retrieved_rate": 0.917,
+   "retrieved_ci95": [
+    0.646,
+    0.985
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.92,
+   "mean_simulations": 3.42,
+   "mean_planning_s": 11.67
+  },
+  {
+   "difficulty": "easy",
+   "method": "PHIS + fallback, no grouping (relaxed), 3 sweeps",
+   "trials": 12,
+   "retrieved": 11,
+   "retrieved_rate": 0.917,
+   "retrieved_ci95": [
+    0.646,
+    0.985
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.92,
+   "mean_simulations": 3.42,
+   "mean_planning_s": 11.67
+  },
+  {
+   "difficulty": "easy",
+   "method": "combined (relaxed), 1 sweep",
+   "trials": 12,
+   "retrieved": 11,
+   "retrieved_rate": 0.917,
+   "retrieved_ci95": [
+    0.646,
+    0.985
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.92,
+   "mean_simulations": 5.17,
+   "mean_planning_s": 16.12
+  },
+  {
+   "difficulty": "easy",
+   "method": "combined (relaxed), 3 sweeps",
+   "trials": 12,
+   "retrieved": 11,
+   "retrieved_rate": 0.917,
+   "retrieved_ci95": [
+    0.646,
+    0.985
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.92,
+   "mean_simulations": 5.17,
+   "mean_planning_s": 16.12
+  },
+  {
+   "difficulty": "easy",
+   "method": "combined without group CBS (check), 1 sweep",
+   "trials": 12,
+   "retrieved": 11,
+   "retrieved_rate": 0.917,
+   "retrieved_ci95": [
+    0.646,
+    0.985
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.92,
+   "mean_simulations": 3.42,
+   "mean_planning_s": 10.68
+  },
+  {
+   "difficulty": "easy",
+   "method": "combined without group CBS (check), 3 sweeps",
+   "trials": 12,
+   "retrieved": 11,
+   "retrieved_rate": 0.917,
+   "retrieved_ci95": [
+    0.646,
+    0.985
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.92,
+   "mean_simulations": 3.42,
+   "mean_planning_s": 10.68
+  },
+  {
+   "difficulty": "medium",
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 12,
+   "retrieved": 10,
+   "retrieved_rate": 0.833,
+   "retrieved_ci95": [
+    0.552,
+    0.953
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.92,
+   "mean_planning_s": 7.83
+  },
+  {
+   "difficulty": "medium",
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 12,
+   "retrieved": 9,
+   "retrieved_rate": 0.75,
+   "retrieved_ci95": [
+    0.468,
+    0.911
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.92,
+   "mean_simulations": 4.42,
+   "mean_planning_s": 16.38
+  },
+  {
+   "difficulty": "medium",
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 12,
+   "retrieved": 10,
+   "retrieved_rate": 0.833,
+   "retrieved_ci95": [
+    0.552,
+    0.953
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.67,
+   "mean_simulations": 4.42,
+   "mean_planning_s": 17.38
+  },
+  {
+   "difficulty": "medium",
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 12,
+   "retrieved": 11,
+   "retrieved_rate": 0.917,
+   "retrieved_ci95": [
+    0.646,
+    0.985
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.92,
+   "mean_simulations": 6.08,
+   "mean_planning_s": 27.86
+  },
+  {
+   "difficulty": "medium",
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 12,
+   "retrieved": 11,
+   "retrieved_rate": 0.917,
+   "retrieved_ci95": [
+    0.646,
+    0.985
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.92,
+   "mean_simulations": 6.08,
+   "mean_planning_s": 27.63
+  },
+  {
+   "difficulty": "medium",
+   "method": "PHIS + fallback, no grouping (relaxed), 1 sweep",
+   "trials": 12,
+   "retrieved": 10,
+   "retrieved_rate": 0.833,
+   "retrieved_ci95": [
+    0.552,
+    0.953
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.92,
+   "mean_simulations": 3.5,
+   "mean_planning_s": 15.03
+  },
+  {
+   "difficulty": "medium",
+   "method": "PHIS + fallback, no grouping (relaxed), 3 sweeps",
+   "trials": 12,
+   "retrieved": 11,
+   "retrieved_rate": 0.917,
+   "retrieved_ci95": [
+    0.646,
+    0.985
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 4.08,
+   "mean_planning_s": 17.22
+  },
+  {
+   "difficulty": "medium",
+   "method": "combined (relaxed), 1 sweep",
+   "trials": 12,
+   "retrieved": 11,
+   "retrieved_rate": 0.917,
+   "retrieved_ci95": [
+    0.646,
+    0.985
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.92,
+   "mean_simulations": 9.0,
+   "mean_planning_s": 38.39
+  },
+  {
+   "difficulty": "medium",
+   "method": "combined (relaxed), 3 sweeps",
+   "trials": 12,
+   "retrieved": 11,
+   "retrieved_rate": 0.917,
+   "retrieved_ci95": [
+    0.646,
+    0.985
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.92,
+   "mean_simulations": 9.0,
+   "mean_planning_s": 38.39
+  },
+  {
+   "difficulty": "medium",
+   "method": "combined without group CBS (check), 1 sweep",
+   "trials": 12,
+   "retrieved": 11,
+   "retrieved_rate": 0.917,
+   "retrieved_ci95": [
+    0.646,
+    0.985
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.92,
+   "mean_simulations": 6.08,
+   "mean_planning_s": 26.13
+  },
+  {
+   "difficulty": "medium",
+   "method": "combined without group CBS (check), 3 sweeps",
+   "trials": 12,
+   "retrieved": 11,
+   "retrieved_rate": 0.917,
+   "retrieved_ci95": [
+    0.646,
+    0.985
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.92,
+   "mean_simulations": 6.08,
+   "mean_planning_s": 26.13
+  },
+  {
+   "difficulty": "hard",
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 11,
+   "retrieved": 5,
+   "retrieved_rate": 0.455,
+   "retrieved_ci95": [
+    0.213,
+    0.72
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 2.18,
+   "mean_planning_s": 10.36
+  },
+  {
+   "difficulty": "hard",
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 11,
+   "retrieved": 6,
+   "retrieved_rate": 0.545,
+   "retrieved_ci95": [
+    0.28,
+    0.787
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.82,
+   "mean_simulations": 6.18,
+   "mean_planning_s": 27.67
+  },
+  {
+   "difficulty": "hard",
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 11,
+   "retrieved": 8,
+   "retrieved_rate": 0.727,
+   "retrieved_ci95": [
+    0.434,
+    0.903
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.82,
+   "mean_simulations": 7.73,
+   "mean_planning_s": 37.36
+  },
+  {
+   "difficulty": "hard",
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 11,
+   "retrieved": 7,
+   "retrieved_rate": 0.636,
+   "retrieved_ci95": [
+    0.354,
+    0.848
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.91,
+   "mean_simulations": 6.73,
+   "mean_planning_s": 40.31
+  },
+  {
+   "difficulty": "hard",
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 11,
+   "retrieved": 10,
+   "retrieved_rate": 0.909,
+   "retrieved_ci95": [
+    0.623,
+    0.984
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.18,
+   "mean_simulations": 10.09,
+   "mean_planning_s": 59.75
+  },
+  {
+   "difficulty": "hard",
+   "method": "PHIS + fallback, no grouping (relaxed), 1 sweep",
+   "trials": 11,
+   "retrieved": 3,
+   "retrieved_rate": 0.273,
+   "retrieved_ci95": [
+    0.097,
+    0.566
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.91,
+   "mean_simulations": 3.55,
+   "mean_planning_s": 16.27
+  },
+  {
+   "difficulty": "hard",
+   "method": "PHIS + fallback, no grouping (relaxed), 3 sweeps",
+   "trials": 11,
+   "retrieved": 10,
+   "retrieved_rate": 0.909,
+   "retrieved_ci95": [
+    0.623,
+    0.984
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.55,
+   "mean_simulations": 8.18,
+   "mean_planning_s": 40.59
+  },
+  {
+   "difficulty": "hard",
+   "method": "combined (relaxed), 1 sweep",
+   "trials": 11,
+   "retrieved": 8,
+   "retrieved_rate": 0.727,
+   "retrieved_ci95": [
+    0.434,
+    0.903
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.91,
+   "mean_simulations": 9.55,
+   "mean_planning_s": 51.74
+  },
+  {
+   "difficulty": "hard",
+   "method": "combined (relaxed), 3 sweeps",
+   "trials": 11,
+   "retrieved": 10,
+   "retrieved_rate": 0.909,
+   "retrieved_ci95": [
+    0.623,
+    0.984
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.09,
+   "mean_simulations": 11.36,
+   "mean_planning_s": 64.53
+  },
+  {
+   "difficulty": "hard",
+   "method": "combined without group CBS (check), 1 sweep",
+   "trials": 11,
+   "retrieved": 7,
+   "retrieved_rate": 0.636,
+   "retrieved_ci95": [
+    0.354,
+    0.848
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.91,
+   "mean_simulations": 6.73,
+   "mean_planning_s": 38.25
+  },
+  {
+   "difficulty": "hard",
+   "method": "combined without group CBS (check), 3 sweeps",
+   "trials": 11,
+   "retrieved": 10,
+   "retrieved_rate": 0.909,
+   "retrieved_ci95": [
+    0.623,
+    0.984
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.18,
+   "mean_simulations": 10.09,
+   "mean_planning_s": 57.63
+  }
+ ],
+ "held_out_from": 5,
+ "held_out_by_n": [],
+ "held_out_by_difficulty": []
+}

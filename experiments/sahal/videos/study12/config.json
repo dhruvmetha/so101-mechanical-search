@@ -1,0 +1,100 @@
+{
+  "command": "experiments/sahal/studies/12_clutter_scaling/run.py --parts videos",
+  "settings": {
+    "picks": [
+      [
+        "n03_success",
+        3,
+        "success"
+      ],
+      [
+        "n03_fail_still_blocked",
+        3,
+        "still blocked"
+      ],
+      [
+        "n06_success",
+        6,
+        "success"
+      ],
+      [
+        "n06_fail_jammed",
+        6,
+        "jammed"
+      ],
+      [
+        "n10_success",
+        10,
+        "success"
+      ],
+      [
+        "n10_fail_toppled",
+        10,
+        "toppled"
+      ]
+    ],
+    "side_by_side": "successes_n03_n06_n10",
+    "after_failure_s": 2.0,
+    "fps": 30,
+    "slow_motion_repeat": 2,
+    "slow_motion_pad_frames": 6,
+    "end_hold_s": 1.0,
+    "quality": 6,
+    "size": {
+      "radius_m": 0.0225,
+      "height_m": 0.05,
+      "grasp_up_m": null
+    },
+    "random_sweeps": {
+      "study_seed": 12,
+      "scene_dir": "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/scenes/clutter",
+      "out_dir": "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/studies/12_clutter_scaling/outputs",
+      "scene_prefix": "clutter",
+      "size": {
+        "radius_m": 0.0225,
+        "height_m": 0.05,
+        "grasp_up_m": null
+      },
+      "friction": 0.55,
+      "n_scenes": 10,
+      "n_grays": 3,
+      "candidate_batch": 40,
+      "max_candidates": 2000,
+      "max_placement_tries": 500,
+      "trials_per_scene": 500,
+      "trials_per_job": 25,
+      "quick_trials": 20,
+      "length_range_m": [
+        0.02,
+        0.12
+      ],
+      "max_direction_deg": 157.5,
+      "start_sideways_m": 0.01,
+      "start_back_m": 0.01,
+      "max_attempts": 200,
+      "length_bins_cm": [
+        [
+          2,
+          5
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          8,
+          12
+        ]
+      ],
+      "zone_csv": "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/studies/11_wide_cylinders/outputs/reach_grid.csv",
+      "zone_grid_m": 0.02,
+      "outcome_rule": "v2",
+      "description": "random: red in the wide graspable zone, N - 1 grays anywhere"
+    }
+  },
+  "python": "3.11.17",
+  "mujoco": "3.8.1",
+  "numpy": "2.4.6",
+  "machine": "arm64",
+  "written": "2026-11-29 13:48:26"
+}

@@ -1,0 +1,4 @@
+video,n_cylinders,scene,scene_seed,method,difficulty,sweeps,groups,saved_outcome,replayed_outcome,replay_matches,seconds,size_mb
+combined3_group_cbs_hard.mp4,10,30,13-10-30-0,"combined, first found (relaxed), 3 sweeps",hard,1,cyl_gray_5+cyl_gray_0+cyl_gray_7,retrieved,retrieved,True,24.8,1.19
+combined3_group_of_2_plus.mp4,6,22,13-6-22-4,"combined, first found (relaxed), 3 sweeps",hard,2,cyl_gray_3+cyl_gray_2 cyl_gray_2,retrieved,retrieved,True,35.8,1.63
+combined3_failure.mp4,8,5,13-8-5-0,"combined, first found (relaxed), 3 sweeps",hard,3,cyl_gray_4 cyl_gray_3 cyl_gray_3+cyl_gray_6,still blocked,still blocked,True,55.6,2.34

@@ -1,0 +1,177 @@
+{
+  "command": "experiments/sahal/studies/15_ph/run.py --variant no_grouping",
+  "settings": {
+    "variant": "no_grouping",
+    "variant_settings": {
+      "width_mode": "jaw tips",
+      "fallback": true,
+      "rule": "relaxed",
+      "label": "",
+      "planners": [],
+      "compared": [
+        "main"
+      ],
+      "scenes_per_n": 50,
+      "methods_table": [
+        [
+          "PHIS + fallback, no grouping (relaxed), 1 sweep",
+          "PHIS + fallback, no grouping",
+          1
+        ],
+        [
+          "PHIS + fallback, no grouping (relaxed), 3 sweeps",
+          "PHIS + fallback, no grouping",
+          3
+        ]
+      ],
+      "grouping": false
+    },
+    "reuse": true,
+    "reuse_sources": {
+      "heuristic + sim check (relaxed)": [
+        "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/studies/14_imm4m/outputs/quick/relaxed/trials.csv",
+        "heuristic + sim check"
+      ],
+      "I-M4M (relaxed), 1 sweep": [
+        "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/studies/14_imm4m/outputs/quick/relaxed/trials.csv",
+        "I-M4M, 1 sweep"
+      ],
+      "I-M4M (relaxed), 3 sweeps": [
+        "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/studies/14_imm4m/outputs/quick/relaxed/trials.csv",
+        "I-M4M, 3 sweeps"
+      ],
+      "PHIA blind, 1 sweep": [
+        "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/studies/15_ph/outputs/quick/jaw_tips/trials.csv",
+        "PHIA blind, 1 sweep"
+      ],
+      "PHIS + fallback (relaxed), 1 sweep": [
+        "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/studies/15_ph/outputs/quick/fallback_relaxed/trials.csv",
+        "PHIS + fallback (relaxed), 1 sweep"
+      ],
+      "PHIS + fallback (relaxed), 3 sweeps": [
+        "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/studies/15_ph/outputs/quick/fallback_relaxed/trials.csv",
+        "PHIS + fallback (relaxed), 3 sweeps"
+      ]
+    },
+    "quick": false,
+    "parts": [
+      "trials"
+    ],
+    "scene_seed": 13,
+    "size": {
+      "radius_m": 0.0225,
+      "height_m": 0.05,
+      "grasp_up_m": null
+    },
+    "ns": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8
+    ],
+    "scenes_per_n": 50,
+    "max_scene_attempts": 100,
+    "sweep_budgets": [
+      1,
+      3
+    ],
+    "max_simulations": 30,
+    "methods": {
+      "PHIS + fallback, no grouping (relaxed), 1 sweep": [
+        "PHIS + fallback, no grouping",
+        1
+      ],
+      "PHIS + fallback, no grouping (relaxed), 3 sweeps": [
+        "PHIS + fallback, no grouping",
+        3
+      ]
+    },
+    "ph_groups": {
+      "PERSISTENCE_M": 0.015,
+      "GRIPPER_WIDTH_FACTOR": 1.1
+    },
+    "ph_sweep": {
+      "OVERSHOOT_M": 0.03,
+      "SIDE_TIE_M": 0.001,
+      "MIN_STROKE_M": 0.005,
+      "JAW_TIP_DEPTH_M": 0.01,
+      "GRIPPER_BODIES": [
+        "gripper",
+        "moving_jaw_so101_v1"
+      ],
+      "WIDTH_PROBE_START_XY": [
+        0.38,
+        -0.03
+      ],
+      "WIDTH_PROBE_END_XY": [
+        0.38,
+        0.05
+      ]
+    },
+    "imm4m": {
+      "RED_MOVED_LIMIT_M": 0.005,
+      "BLOCKER_MOVED_M": 0.005
+    },
+    "multi_blocker_sweep": 2,
+    "corridor_margin_m": 0.005,
+    "random_sweeps": {
+      "study_seed": 13,
+      "scene_dir": "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/scenes/clutter",
+      "out_dir": "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/studies/15_ph/outputs",
+      "scene_prefix": "s15",
+      "size": {
+        "radius_m": 0.0225,
+        "height_m": 0.05,
+        "grasp_up_m": null
+      },
+      "friction": 0.55,
+      "n_scenes": 10,
+      "n_grays": 3,
+      "candidate_batch": 40,
+      "max_candidates": 2000,
+      "max_placement_tries": 500,
+      "trials_per_scene": 500,
+      "trials_per_job": 25,
+      "quick_trials": 20,
+      "length_range_m": [
+        0.02,
+        0.12
+      ],
+      "max_direction_deg": 157.5,
+      "start_sideways_m": 0.01,
+      "start_back_m": 0.01,
+      "max_attempts": 200,
+      "length_bins_cm": [
+        [
+          2,
+          5
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          8,
+          12
+        ]
+      ],
+      "zone_csv": "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/studies/11_wide_cylinders/outputs/reach_grid.csv",
+      "zone_grid_m": 0.02,
+      "outcome_rule": "v2",
+      "description": "random: red in the wide graspable zone, N - 1 grays anywhere, not retrievable"
+    },
+    "rules": [
+      "strict",
+      "relaxed"
+    ],
+    "study13_trials": "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/studies/13_heuristic_vs_random/outputs/trials.csv",
+    "study14_trials": "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/studies/14_imm4m/outputs/trials.csv"
+  },
+  "python": "3.11.17",
+  "mujoco": "3.8.1",
+  "numpy": "2.4.6",
+  "machine": "arm64",
+  "written": "2026-12-17 15:24:59"
+}

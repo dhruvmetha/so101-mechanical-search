@@ -1,0 +1,107 @@
+{
+  "command": "experiments/sahal/studies/14_imm4m/run.py --parts analyse",
+  "settings": {
+    "quick": false,
+    "parts": [
+      "analyse"
+    ],
+    "scene_seed": 13,
+    "size": {
+      "radius_m": 0.0225,
+      "height_m": 0.05,
+      "grasp_up_m": null
+    },
+    "ns": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8
+    ],
+    "scenes_per_n": 100,
+    "max_scene_attempts": 100,
+    "sweep_budgets": [
+      1,
+      3
+    ],
+    "max_simulations": 30,
+    "baseline_ns": [
+      6,
+      8
+    ],
+    "max_sweep_attempts": 200,
+    "imm4m": {
+      "RED_MOVED_LIMIT_M": 0.005,
+      "REPLANS_PER_STATE": 1,
+      "CANDIDATE_KEY_MM": 1
+    },
+    "cbs": {
+      "GRID_M": 0.01,
+      "WALL_GAP_M": 0.005,
+      "RED_GAP_M": 0.005,
+      "FAILED_GOAL_RADIUS_M": 0.02,
+      "FAILED_GOAL_PENALTY_STEPS": 20,
+      "HORIZON_EXTRA_STEPS": 80,
+      "MAX_CT_NODES": 400,
+      "MAX_LOW_LEVEL_EXPANSIONS": 60000
+    },
+    "push_from_path": {
+      "OVERSHOOT_M": 0.03,
+      "SHORTCUT_STEP_M": 0.005
+    },
+    "corridor_margin_m": 0.005,
+    "random_sweeps": {
+      "study_seed": 13,
+      "scene_dir": "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/scenes/clutter",
+      "out_dir": "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/studies/14_imm4m/outputs",
+      "scene_prefix": "s14",
+      "size": {
+        "radius_m": 0.0225,
+        "height_m": 0.05,
+        "grasp_up_m": null
+      },
+      "friction": 0.55,
+      "n_scenes": 10,
+      "n_grays": 3,
+      "candidate_batch": 40,
+      "max_candidates": 2000,
+      "max_placement_tries": 500,
+      "trials_per_scene": 500,
+      "trials_per_job": 25,
+      "quick_trials": 20,
+      "length_range_m": [
+        0.02,
+        0.12
+      ],
+      "max_direction_deg": 157.5,
+      "start_sideways_m": 0.01,
+      "start_back_m": 0.01,
+      "max_attempts": 200,
+      "length_bins_cm": [
+        [
+          2,
+          5
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          8,
+          12
+        ]
+      ],
+      "zone_csv": "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/studies/11_wide_cylinders/outputs/reach_grid.csv",
+      "zone_grid_m": 0.02,
+      "outcome_rule": "v2",
+      "description": "random: red in the wide graspable zone, N - 1 grays anywhere, not retrievable"
+    },
+    "study13_trials": "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/studies/13_heuristic_vs_random/outputs/trials.csv"
+  },
+  "python": "3.11.17",
+  "mujoco": "3.8.1",
+  "numpy": "2.4.6",
+  "machine": "arm64",
+  "written": "2026-12-17 12:21:31"
+}

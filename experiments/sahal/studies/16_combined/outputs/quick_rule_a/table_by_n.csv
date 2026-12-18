@@ -1,0 +1,89 @@
+n_cylinders,method,trials,retrieved,retrieved_rate,retrieved_ci95,toppled,mean_sweeps,mean_simulations,mean_planning_s
+2,heuristic + sim check (relaxed),5,3,0.6,"[0.231, 0.882]",0,1.0,1.4,3.55
+2,"I-M4M (relaxed), 1 sweep",5,5,1.0,"[0.566, 1.0]",0,1.0,2.0,5.05
+2,"I-M4M (relaxed), 3 sweeps",5,5,1.0,"[0.566, 1.0]",0,1.0,2.0,4.94
+2,"PHIS + fallback (relaxed), 1 sweep",5,5,1.0,"[0.566, 1.0]",0,1.0,4.0,10.96
+2,"PHIS + fallback (relaxed), 3 sweeps",5,5,1.0,"[0.566, 1.0]",0,1.0,4.0,10.36
+2,"PHIS + fallback, no grouping (relaxed), 1 sweep",5,5,1.0,"[0.566, 1.0]",0,1.0,4.0,12.04
+2,"PHIS + fallback, no grouping (relaxed), 3 sweeps",5,5,1.0,"[0.566, 1.0]",0,1.0,4.0,12.04
+2,"combined (relaxed), 1 sweep",5,5,1.0,"[0.566, 1.0]",0,1.0,6.0,15.06
+2,"combined (relaxed), 3 sweeps",5,5,1.0,"[0.566, 1.0]",0,1.0,6.0,15.06
+2,"combined without group CBS (check), 1 sweep",5,5,1.0,"[0.566, 1.0]",0,1.0,4.0,10.11
+2,"combined without group CBS (check), 3 sweeps",5,5,1.0,"[0.566, 1.0]",0,1.0,4.0,10.11
+3,heuristic + sim check (relaxed),5,4,0.8,"[0.376, 0.964]",0,1.0,1.2,3.89
+3,"I-M4M (relaxed), 1 sweep",5,4,0.8,"[0.376, 0.964]",0,0.8,2.0,6.43
+3,"I-M4M (relaxed), 3 sweeps",5,4,0.8,"[0.376, 0.964]",0,0.8,2.0,6.25
+3,"PHIS + fallback (relaxed), 1 sweep",5,4,0.8,"[0.376, 0.964]",0,0.8,3.6,12.3
+3,"PHIS + fallback (relaxed), 3 sweeps",5,4,0.8,"[0.376, 0.964]",0,0.8,3.6,11.65
+3,"PHIS + fallback, no grouping (relaxed), 1 sweep",5,4,0.8,"[0.376, 0.964]",0,0.8,2.6,8.55
+3,"PHIS + fallback, no grouping (relaxed), 3 sweeps",5,4,0.8,"[0.376, 0.964]",0,0.8,2.6,8.55
+3,"combined (relaxed), 1 sweep",5,4,0.8,"[0.376, 0.964]",0,0.8,6.0,18.0
+3,"combined (relaxed), 3 sweeps",5,4,0.8,"[0.376, 0.964]",0,0.8,6.0,18.0
+3,"combined without group CBS (check), 1 sweep",5,4,0.8,"[0.376, 0.964]",0,0.8,3.6,10.76
+3,"combined without group CBS (check), 3 sweeps",5,4,0.8,"[0.376, 0.964]",0,0.8,3.6,10.76
+4,heuristic + sim check (relaxed),5,4,0.8,"[0.376, 0.964]",0,1.0,1.8,5.27
+4,"I-M4M (relaxed), 1 sweep",5,5,1.0,"[0.566, 1.0]",0,1.0,3.4,10.0
+4,"I-M4M (relaxed), 3 sweeps",5,5,1.0,"[0.566, 1.0]",0,1.4,4.0,12.13
+4,"PHIS + fallback (relaxed), 1 sweep",5,5,1.0,"[0.566, 1.0]",0,1.0,5.2,20.36
+4,"PHIS + fallback (relaxed), 3 sweeps",5,5,1.0,"[0.566, 1.0]",0,1.0,5.2,20.37
+4,"PHIS + fallback, no grouping (relaxed), 1 sweep",5,5,1.0,"[0.566, 1.0]",0,1.0,3.8,13.98
+4,"PHIS + fallback, no grouping (relaxed), 3 sweeps",5,5,1.0,"[0.566, 1.0]",0,1.0,3.8,13.98
+4,"combined (relaxed), 1 sweep",5,5,1.0,"[0.566, 1.0]",0,1.0,8.4,28.54
+4,"combined (relaxed), 3 sweeps",5,5,1.0,"[0.566, 1.0]",0,1.0,8.4,28.54
+4,"combined without group CBS (check), 1 sweep",5,5,1.0,"[0.566, 1.0]",0,1.0,5.2,18.88
+4,"combined without group CBS (check), 3 sweeps",5,5,1.0,"[0.566, 1.0]",0,1.0,5.2,18.88
+5,heuristic + sim check (relaxed),5,4,0.8,"[0.376, 0.964]",0,1.0,1.2,5.02
+5,"I-M4M (relaxed), 1 sweep",5,4,0.8,"[0.376, 0.964]",0,0.8,3.2,10.32
+5,"I-M4M (relaxed), 3 sweeps",5,4,0.8,"[0.376, 0.964]",0,1.2,2.8,9.51
+5,"PHIS + fallback (relaxed), 1 sweep",5,5,1.0,"[0.566, 1.0]",0,1.0,6.2,26.27
+5,"PHIS + fallback (relaxed), 3 sweeps",5,5,1.0,"[0.566, 1.0]",0,1.0,6.2,27.01
+5,"PHIS + fallback, no grouping (relaxed), 1 sweep",5,4,0.8,"[0.376, 0.964]",0,1.0,4.0,15.89
+5,"PHIS + fallback, no grouping (relaxed), 3 sweeps",5,5,1.0,"[0.566, 1.0]",0,1.2,5.4,21.16
+5,"combined (relaxed), 1 sweep",5,5,1.0,"[0.566, 1.0]",0,1.0,9.0,33.12
+5,"combined (relaxed), 3 sweeps",5,5,1.0,"[0.566, 1.0]",0,1.0,9.0,33.12
+5,"combined without group CBS (check), 1 sweep",5,5,1.0,"[0.566, 1.0]",0,1.0,6.2,24.25
+5,"combined without group CBS (check), 3 sweeps",5,5,1.0,"[0.566, 1.0]",0,1.0,6.2,24.25
+6,heuristic + sim check (relaxed),5,2,0.4,"[0.118, 0.769]",0,1.0,1.6,6.26
+6,"I-M4M (relaxed), 1 sweep",5,3,0.6,"[0.231, 0.882]",0,1.0,7.0,27.93
+6,"I-M4M (relaxed), 3 sweeps",5,4,0.8,"[0.376, 0.964]",0,1.8,5.6,22.56
+6,"PHIS + fallback (relaxed), 1 sweep",5,4,0.8,"[0.376, 0.964]",0,0.8,5.6,29.17
+6,"PHIS + fallback (relaxed), 3 sweeps",5,4,0.8,"[0.376, 0.964]",0,0.8,5.6,27.61
+6,"PHIS + fallback, no grouping (relaxed), 1 sweep",5,3,0.6,"[0.231, 0.882]",0,0.8,3.0,13.42
+6,"PHIS + fallback, no grouping (relaxed), 3 sweeps",5,4,0.8,"[0.376, 0.964]",0,1.0,4.2,18.82
+6,"combined (relaxed), 1 sweep",5,4,0.8,"[0.376, 0.964]",0,0.8,8.6,37.98
+6,"combined (relaxed), 3 sweeps",5,4,0.8,"[0.376, 0.964]",0,0.8,8.6,37.98
+6,"combined without group CBS (check), 1 sweep",5,4,0.8,"[0.376, 0.964]",0,0.8,5.6,26.64
+6,"combined without group CBS (check), 3 sweeps",5,4,0.8,"[0.376, 0.964]",0,0.8,5.6,26.64
+8,heuristic + sim check (relaxed),5,4,0.8,"[0.376, 0.964]",0,1.0,3.0,15.57
+8,"I-M4M (relaxed), 1 sweep",5,3,0.6,"[0.231, 0.882]",0,0.8,4.8,24.16
+8,"I-M4M (relaxed), 3 sweeps",5,4,0.8,"[0.376, 0.964]",0,1.8,6.0,31.31
+8,"PHIS + fallback (relaxed), 1 sweep",5,3,0.6,"[0.231, 0.882]",0,1.0,6.8,43.3
+8,"PHIS + fallback (relaxed), 3 sweeps",5,5,1.0,"[0.566, 1.0]",0,1.4,11.8,68.83
+8,"PHIS + fallback, no grouping (relaxed), 1 sweep",5,1,0.2,"[0.036, 0.624]",0,1.0,3.8,18.24
+8,"PHIS + fallback, no grouping (relaxed), 3 sweeps",5,5,1.0,"[0.566, 1.0]",0,1.8,9.8,49.6
+8,"combined (relaxed), 1 sweep",5,4,0.8,"[0.376, 0.964]",0,1.0,10.6,58.86
+8,"combined (relaxed), 3 sweeps",5,5,1.0,"[0.566, 1.0]",0,1.2,12.2,70.07
+8,"combined without group CBS (check), 1 sweep",5,3,0.6,"[0.231, 0.882]",0,1.0,6.8,39.8
+8,"combined without group CBS (check), 3 sweeps",5,5,1.0,"[0.566, 1.0]",0,1.4,11.8,67.17
+10,heuristic + sim check (relaxed),5,2,0.4,"[0.118, 0.769]",0,1.0,2.2,10.42
+10,"I-M4M (relaxed), 1 sweep",5,2,0.4,"[0.118, 0.769]",0,0.8,6.2,28.68
+10,"I-M4M (relaxed), 3 sweeps",5,3,0.6,"[0.231, 0.882]",0,2.2,9.6,49.24
+10,"PHIS + fallback (relaxed), 1 sweep",5,3,0.6,"[0.231, 0.882]",0,0.8,6.2,38.22
+10,"PHIS + fallback (relaxed), 3 sweeps",5,4,0.8,"[0.376, 0.964]",0,1.0,8.6,55.77
+10,"PHIS + fallback, no grouping (relaxed), 1 sweep",5,2,0.4,"[0.118, 0.769]",0,0.8,3.2,17.37
+10,"PHIS + fallback, no grouping (relaxed), 3 sweeps",5,4,0.8,"[0.376, 0.964]",0,1.2,6.2,33.94
+10,"combined (relaxed), 1 sweep",5,3,0.6,"[0.231, 0.882]",0,0.8,8.6,50.79
+10,"combined (relaxed), 3 sweeps",5,4,0.8,"[0.376, 0.964]",0,1.0,11.0,67.14
+10,"combined without group CBS (check), 1 sweep",5,3,0.6,"[0.231, 0.882]",0,0.8,6.2,36.24
+10,"combined without group CBS (check), 3 sweeps",5,4,0.8,"[0.376, 0.964]",0,1.0,8.6,51.14
+all,heuristic + sim check (relaxed),35,23,0.657,"[0.492, 0.792]",0,1.0,1.77,7.14
+all,"I-M4M (relaxed), 1 sweep",35,26,0.743,"[0.579, 0.858]",0,0.89,4.09,16.08
+all,"I-M4M (relaxed), 3 sweeps",35,29,0.829,"[0.673, 0.919]",0,1.46,4.57,19.42
+all,"PHIS + fallback (relaxed), 1 sweep",35,29,0.829,"[0.673, 0.919]",0,0.91,5.37,25.8
+all,"PHIS + fallback (relaxed), 3 sweeps",35,32,0.914,"[0.776, 0.97]",0,1.0,6.43,31.66
+all,"PHIS + fallback, no grouping (relaxed), 1 sweep",35,24,0.686,"[0.52, 0.814]",0,0.91,3.49,14.21
+all,"PHIS + fallback, no grouping (relaxed), 3 sweeps",35,32,0.914,"[0.776, 0.97]",0,1.14,5.14,22.58
+all,"combined (relaxed), 1 sweep",35,30,0.857,"[0.706, 0.937]",0,0.91,8.17,34.62
+all,"combined (relaxed), 3 sweeps",35,32,0.914,"[0.776, 0.97]",0,0.97,8.74,38.56
+all,"combined without group CBS (check), 1 sweep",35,29,0.829,"[0.673, 0.919]",0,0.91,5.37,23.81
+all,"combined without group CBS (check), 3 sweeps",35,32,0.914,"[0.776, 0.97]",0,1.0,6.43,29.85

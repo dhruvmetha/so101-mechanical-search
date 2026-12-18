@@ -1,0 +1,31 @@
+{
+  "command": "experiments/sahal/studies/16_combined/run.py --quick --parts trials videos",
+  "settings": {
+    "picks": [
+      [
+        "combined3_group_cbs_hard",
+        "combined (relaxed), 3 sweeps",
+        "group cbs hard"
+      ],
+      [
+        "combined3_failure",
+        "combined (relaxed), 3 sweeps",
+        "failure"
+      ]
+    ],
+    "after_failure_s": 2.0,
+    "fps": 30,
+    "quality": 6,
+    "size": {
+      "radius_m": 0.0225,
+      "height_m": 0.05,
+      "grasp_up_m": null
+    },
+    "trials_csv": "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/studies/16_combined/outputs/quick/trials.csv"
+  },
+  "python": "3.11.17",
+  "mujoco": "3.8.1",
+  "numpy": "2.4.6",
+  "machine": "arm64",
+  "written": "2026-12-17 16:59:25"
+}

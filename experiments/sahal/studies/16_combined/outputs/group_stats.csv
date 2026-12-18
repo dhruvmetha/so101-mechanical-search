@@ -1,0 +1,9 @@
+method,trials,executed_sweeps,mean_group_size,groups_of_2_plus,sweeps_moving_2_plus_blockers,share_moving_2_plus,fallback_sweeps
+"I-M4M (relaxed), 1 sweep",305,238,1.0,0,80,0.336,0
+"I-M4M (relaxed), 3 sweeps",305,347,1.0,0,91,0.262,0
+"PHIS + fallback (relaxed), 1 sweep",305,287,1.16,36,86,0.3,131
+"PHIS + fallback (relaxed), 3 sweeps",305,311,1.16,40,96,0.309,147
+"PHIS + fallback, no grouping (relaxed), 1 sweep",305,284,1.0,0,60,0.211,36
+"PHIS + fallback, no grouping (relaxed), 3 sweeps",305,336,1.0,0,78,0.232,50
+"combined, first found (relaxed), 1 sweep",350,333,1.23,60,127,0.381,63
+"combined, first found (relaxed), 3 sweeps",350,367,1.23,68,143,0.39,81

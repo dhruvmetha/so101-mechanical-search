@@ -1,0 +1,8 @@
+n_cylinders,scene_seed,video,trial,cylinder,direction_deg,length_cm,saved_outcome,replayed_outcome,replay_matches,retrieve_reason,seconds,over_limit,size_mb,cylinder_size
+3,12-3-0-3,n03_success.mp4,0,cyl_gray_1,-79.55,8.58,success,success,True,retrieved,21.3,False,0.82,r2.25_h5_g2.5
+3,12-3-4-4,n03_fail_still_blocked.mp4,4,cyl_gray_0,8.5,4.21,still blocked,still blocked,False,pick: left the shelf: cyl_gray_0,20.5,False,0.69,r2.25_h5_g2.5
+6,12-6-0-1,n06_success.mp4,0,cyl_gray_2,66.48,10.51,success,success,False,retrieved,20.4,False,0.88,r2.25_h5_g2.5
+6,12-6-3-0,n06_fail_jammed.mp4,3,cyl_gray_4,-151.55,9.47,jammed,jammed,False,,24.6,False,0.95,r2.25_h5_g2.5
+10,12-10-7-0,n10_success.mp4,7,cyl_gray_5,-154.79,3.97,success,success,True,retrieved,22.1,False,1.07,r2.25_h5_g2.5
+10,12-10-5-0,n10_fail_toppled.mp4,5,cyl_gray_8,35.43,5.73,toppled,toppled,True,,13.1,False,0.44,r2.25_h5_g2.5
+3 6 10,,successes_n03_n06_n10.mp4,0 0 7,,,,success,,False,,22.1,,1.02,

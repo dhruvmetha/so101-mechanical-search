@@ -18,7 +18,11 @@ wide cylinders' graspable zone (study 11's reach grid, inside the env's action b
 MAX_SCENE_ATTEMPTS. Then one random sweep, sampled as in studies 10 and 11 (common.random_sweeps.run_trial; refused
 sweeps redrawn), classified by rule v2, and the exact check decides success. Example scene pictures go to
 outputs/examples/. analyse: tables and plots again from trials.csv. --quick: N = 3 and 10, QUICK_TRIALS each, into
-outputs/quick/. See README.md.
+outputs/quick/.
+
+videos: the VIDEO_PICKS trials replayed (the scene redrawn from its seed, the same sweep) and rendered with
+common/sweep_videos.py, top-down view | wrist camera, into experiments/sahal/videos/study12/, plus one clip of the
+successes side by side on the same board scale. Each replay is checked against trials.csv (videos.csv). See README.md.
 """
 
 from __future__ import annotations
@@ -36,7 +40,7 @@ import common  # noqa: E402,F401
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-from common import cylinder_size, plotting, random_sweeps, retrieval_check, runner, scenes  # noqa: E402
+from common import cylinder_size, plotting, random_sweeps, retrieval_check, runner, scenes, sweep_videos  # noqa: E402
 from common.cylinder_size import CylinderSize  # noqa: E402
 from skills import sweep as sweep_skill  # noqa: E402
 from so101sim.shelf import TARGET  # noqa: E402
@@ -70,6 +74,14 @@ EARLIER = {
                                         size=SIZE),
                  STUDIES_DIR / "11_wide_cylinders" / "outputs" / "trials.csv"),
 }
+# videos: the first trial in trials.csv with each N and outcome (none hand-picked)
+VIDEO_DIR = Path(__file__).resolve().parents[2] / "videos" / "study12"
+VIDEO_PICKS = [("n03_success", 3, "success"), ("n03_fail_still_blocked", 3, "still blocked"),
+               ("n06_success", 6, "success"), ("n06_fail_jammed", 6, "jammed"),
+               ("n10_success", 10, "success"), ("n10_fail_toppled", 10, "toppled")]
+SIDE_BY_SIDE_NAME = "successes_n03_n06_n10"  # the three successes above, top-down only, the whole board in each
+VIDEO_AFTER_FAILURE_S = 2.0
+MAX_VIDEO_S = 30.0
 UNCHANGED_OUTCOMES = ("success", "still blocked")  # no env failure, arm force <= 100 N, speeds <= 1 m/s (rule v1)
 REPLAY_CHECK_SAMPLE = 100
 OUTCOMES_V2 = ("success", "still blocked", "toppled", "jammed", "gray left the board", "red left the board",
@@ -197,6 +209,10 @@ def settings_for(n_cylinders: int) -> random_sweeps.Settings:
     return dataclasses.replace(BASE, n_grays=n_cylinders - 1, scene_prefix=f"n{n_cylinders:02d}")
 
 
+def scene_seed(n_cylinders: int, trial: int, attempt: int) -> list[int]:
+    return [STUDY_SEED, n_cylinders, trial, attempt]
+
+
 def trial_job(job: tuple[int, list[int], Path | None]) -> list[dict]:
     """A block of trials at one N: per trial, draw scenes until one stands and is blocked, then one random sweep."""
     n_cylinders, trials, examples = job
@@ -209,7 +225,7 @@ def trial_job(job: tuple[int, list[int], Path | None]) -> list[dict]:
         drawn = {"no_room": 0, "did_not_settle": 0, "solvable": 0}
         record = {"n_cylinders": n_cylinders, "trial": trial}
         for attempt in range(MAX_SCENE_ATTEMPTS):
-            seed = [STUDY_SEED, n_cylinders, trial, attempt]
+            seed = scene_seed(n_cylinders, trial, attempt)
             scene = random_sweeps.draw_candidate(settings, trial, env.env.layout, zone, seed=seed)
             if scene is None:
                 drawn["no_room"] += 1
@@ -363,11 +379,64 @@ def _typed(row: dict) -> dict:
     return out
 
 
+# ---- videos ----------------------------------------------------------------------------------------------------
+
+def replay_saved(env: sweep_videos.RecordingShelf, row: dict) -> sweep_videos.Replay:
+    """Redraw the trial's scene from its seed, place it, run the same checks the trial ran before its sweep (so
+    the state the sweep starts from is the same), then replay the sweep and, if it didn't fail, the pick + pull."""
+    n_cylinders, trial = row["n_cylinders"], row["trial"]
+    settings = settings_for(n_cylinders)
+    scene = random_sweeps.draw_candidate(settings, trial, env.env.layout, random_sweeps.graspable_zone(settings),
+                                         seed=scene_seed(n_cylinders, trial, row["attempts"] - 1))
+    scenes.place_scene(env, scene)
+    if retrieval_check.can_retrieve(env, mode="exact")[0]:
+        raise SystemExit(f"N {n_cylinders} trial {trial}: the redrawn scene is not blocked")
+    retrieval_check.min_gray_clearance(env)
+    return sweep_videos.replay_from_start(settings, env, scene, n_cylinders, row, VIDEO_AFTER_FAILURE_S)
+
+
+def part_videos(out: Path) -> None:
+    rows = [_typed(r) for r in runner.read_csv(out / "trials.csv")]
+    cylinder_size.use(SIZE)
+    env = sweep_videos.RecordingShelf()
+    report, boards = [], []
+    try:
+        for name, n_cylinders, outcome in VIDEO_PICKS:
+            row = next(r for r in rows if r["n_cylinders"] == n_cylinders and r["outcome"] == outcome)
+            replay = replay_saved(env, row)
+            frames = sweep_videos.compose(env, replay, f"N = {n_cylinders}  {sweep_videos.sweep_label(row)}",
+                                          "top+wrist")
+            report.append({"n_cylinders": n_cylinders, "scene_seed": row["scene_seed"],
+                           **sweep_videos.write_video(VIDEO_DIR / f"{name}.mp4", frames, replay, row, MAX_VIDEO_S)})
+            print(report[-1], flush=True)
+            if outcome == "success":
+                label = f"N = {n_cylinders}  trial {row['trial']}  swept {row['cylinder'].replace('cyl_', '')}"
+                boards.append((sweep_videos.compose(env, replay, label, "board"), replay, row))
+    finally:
+        env.close()
+    frames = sweep_videos.side_by_side([clip for clip, _, _ in boards])
+    path = VIDEO_DIR / f"{SIDE_BY_SIDE_NAME}.mp4"
+    sweep_videos.write_mp4(path, frames)
+    report.append({"video": path.name, "n_cylinders": " ".join(str(r["n_cylinders"]) for _, _, r in boards),
+                   "trial": " ".join(str(r["trial"]) for _, _, r in boards), "saved_outcome": "success",
+                   "replay_matches": all(sweep_videos.matches(replay, r) for _, replay, r in boards),
+                   "seconds": round(len(frames) / sweep_videos.VIDEO_FPS, 1),
+                   "size_mb": round(path.stat().st_size / 1e6, 2)})
+    print(report[-1], flush=True)
+    runner.write_csv(VIDEO_DIR / "videos.csv", report)
+    runner.save_config(VIDEO_DIR, {"picks": VIDEO_PICKS, "side_by_side": SIDE_BY_SIDE_NAME,
+                                   "after_failure_s": VIDEO_AFTER_FAILURE_S, "fps": sweep_videos.VIDEO_FPS,
+                                   "slow_motion_repeat": sweep_videos.SLOW_MOTION_REPEAT,
+                                   "slow_motion_pad_frames": sweep_videos.SLOW_MOTION_PAD_FRAMES,
+                                   "end_hold_s": sweep_videos.END_HOLD_S, "quality": sweep_videos.QUALITY,
+                                   "size": SIZE.__dict__, "random_sweeps": BASE.config()})
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--quick", action="store_true", help="N = 3 and 10, QUICK_TRIALS each, into outputs/quick/")
     parser.add_argument("--workers", type=int, default=10)
-    parser.add_argument("--parts", nargs="+", default=["trials"], choices=["reclassify", "trials", "analyse"])
+    parser.add_argument("--parts", nargs="+", default=["trials"], choices=["reclassify", "trials", "analyse", "videos"])
     args = parser.parse_args()
     out = OUT_DIR / "quick" if args.quick else OUT_DIR
     out.mkdir(parents=True, exist_ok=True)
@@ -377,12 +446,15 @@ def main() -> None:
         part_trials(out, args.quick, args.workers)
     if "analyse" in args.parts:
         part_analyse(out)
-    runner.save_config(out, {
-        "quick": args.quick, "parts": args.parts, "study_seed": STUDY_SEED, "size": SIZE.__dict__,
-        "ns": QUICK_NS if args.quick else NS, "trials_per_n": QUICK_TRIALS if args.quick else TRIALS_PER_N,
-        "max_scene_attempts": MAX_SCENE_ATTEMPTS, "examples_per_n": EXAMPLES_PER_N,
-        "replay_check_sample": REPLAY_CHECK_SAMPLE, "sweep_heights_m": sweep_skill.SWEEP_HEIGHTS_M,
-        "random_sweeps": BASE.config(), "cylinder_size_open_gap_slack_m": cylinder_size.OPEN_GAP_SLACK_M})
+    if "videos" in args.parts:
+        part_videos(out)
+    if set(args.parts) - {"videos"}:  # the videos keep their own config.json in VIDEO_DIR
+        runner.save_config(out, {
+            "quick": args.quick, "parts": args.parts, "study_seed": STUDY_SEED, "size": SIZE.__dict__,
+            "ns": QUICK_NS if args.quick else NS, "trials_per_n": QUICK_TRIALS if args.quick else TRIALS_PER_N,
+            "max_scene_attempts": MAX_SCENE_ATTEMPTS, "examples_per_n": EXAMPLES_PER_N,
+            "replay_check_sample": REPLAY_CHECK_SAMPLE, "sweep_heights_m": sweep_skill.SWEEP_HEIGHTS_M,
+            "random_sweeps": BASE.config(), "cylinder_size_open_gap_slack_m": cylinder_size.OPEN_GAP_SLACK_M})
 
 
 if __name__ == "__main__":

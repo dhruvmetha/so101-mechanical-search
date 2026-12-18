@@ -280,6 +280,12 @@ class RedAndGraysShelf(SingleRedShelf):
     """SingleRedShelf with some gray cylinders standing on the board too, placed by the caller. The grays placed join
     the task's checks (topple, off the board, at rest); the rest stay parked off stage."""
 
+    def __init__(self, **kwargs) -> None:
+        super().__init__(**kwargs)
+        inner = self.env
+        # each cylinder's friction as built, given back to it whenever it is parked (reset_scene)
+        self._stock_friction = {n: self.model.geom_friction[inner._geom[n]].copy() for n in inner._body}
+
     def reset_scene(self, *, seed: int = 0, red_xy, gray_xys: dict[str, tuple[float, float]],
                     physics: dict | str | None = None) -> dict:
         """Stand the red at `red_xy` and each named gray at its xy, then let them come to rest. Returns where each
@@ -287,9 +293,15 @@ class RedAndGraysShelf(SingleRedShelf):
 
         The scene's cylinders join the task before `_start` sets friction and density, which apply only to the task's
         cylinders. (Fixed 2026-11-25: they joined after, so a gray kept whatever friction and density it last had:
-        the model's stock friction 1.0 and density 1000 in a new env's first scene.)"""
+        the model's stock friction 1.0 and density 1000 in a new env's first scene.)
+
+        Every cylinder left out of the scene gets the model's stock friction, mass and inertia back first. (Fixed
+        2026-11-29: a parked gray kept the density of the last scene that used it, and `_set_physics`'s mj_setConst
+        computes model constants, the solver's mean inertia among them, from every body, parked ones included; so
+        with scenes of different sizes, a trial depended on which scenes the env had run before.)"""
         inner = self.env
         names = (TARGET, *gray_xys)
+        self._restore_parked(names)
         inner.cyls, inner.grays = names, tuple(gray_xys)
         inner._rest_dofs = rest.free_dofs(self.model, names)
         inner._cyl_geoms = frozenset(inner._geom[n] for n in names)
@@ -307,6 +319,16 @@ class RedAndGraysShelf(SingleRedShelf):
         poses = {n: inner.cylinder_pose(n) for n in names}
         return {"xy": {n: poses[n]["pos"][:2].copy() for n in names}, "tilt": {n: poses[n]["tilt"] for n in names},
                 "touched_arm": bool(touched), "resting": bool(resting)}
+
+
+    def _restore_parked(self, names: tuple[str, ...]) -> None:
+        """The model's stock friction, mass and inertia for every cylinder not in `names`."""
+        inner, model = self.env, self.model
+        for n in inner._body:
+            if n not in names:
+                model.geom_friction[inner._geom[n]] = self._stock_friction[n]
+                model.body_mass[inner._body[n]] = inner._nominal_mass[n]
+                model.body_inertia[inner._body[n]] = inner._nominal_inertia[n]
 
 
 def _first_touch(model: mujoco.MjModel, data: mujoco.MjData, arm: frozenset[int], others: frozenset[int]) -> str | None:

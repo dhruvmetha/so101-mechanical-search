@@ -48,6 +48,22 @@ def read_csv(path: Path) -> list[dict]:
         return list(csv.DictReader(f))
 
 
+def typed(row: dict) -> dict:
+    """A CSV row read back: empty cells None, True/False as booleans, numbers as numbers, the rest as text."""
+    out = {}
+    for k, v in row.items():
+        if v == "" or v is None:
+            out[k] = None
+        elif v in ("True", "False"):
+            out[k] = v == "True"
+        else:
+            try:
+                out[k] = float(v) if any(c in v for c in ".e") else int(v)
+            except ValueError:
+                out[k] = v
+    return out
+
+
 def save_config(out_dir: Path, settings: dict) -> None:
     """config.json: the study's settings plus the command, versions and time, next to its outputs."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -61,6 +77,16 @@ def save_config(out_dir: Path, settings: dict) -> None:
         "written": time.strftime("%Y-%m-%d %H:%M:%S"),
     }
     (out_dir / "config.json").write_text(json.dumps(config, indent=2, default=_jsonable) + "\n")
+
+
+def note_rerun(out_dir: Path) -> None:
+    """Add this command and time to config.json's "reruns", keeping the settings of the run that made the outputs
+    (a re-analysis of saved trials changes no setting)."""
+    path = out_dir / "config.json"
+    config = json.loads(path.read_text())
+    config.setdefault("reruns", []).append({"command": " ".join(sys.argv),
+                                            "written": time.strftime("%Y-%m-%d %H:%M:%S")})
+    path.write_text(json.dumps(config, indent=2, default=_jsonable) + "\n")
 
 
 def _jsonable(value):

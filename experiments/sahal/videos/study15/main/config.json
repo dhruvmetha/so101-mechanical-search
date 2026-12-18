@@ -1,0 +1,55 @@
+{
+  "command": "experiments/sahal/studies/15_ph/run.py --variant main --parts videos",
+  "settings": {
+    "picks": [
+      [
+        "phis3_success_largest_group",
+        "PHIS",
+        3,
+        "largest group"
+      ],
+      [
+        "phia_blind3_failure",
+        "PHIA blind",
+        3,
+        "failure"
+      ],
+      [
+        "phis_fallback3_hard_success",
+        "PHIS + fallback",
+        3,
+        "hard success"
+      ],
+      [
+        "phis_fallback3_beats_imm4m",
+        "PHIS + fallback",
+        3,
+        "beats I-M4M"
+      ],
+      [
+        "phis_fallback3_failure",
+        "PHIS + fallback",
+        3,
+        "failure"
+      ]
+    ],
+    "beaten": [
+      "I-M4M",
+      3
+    ],
+    "after_failure_s": 2.0,
+    "fps": 30,
+    "quality": 6,
+    "size": {
+      "radius_m": 0.0225,
+      "height_m": 0.05,
+      "grasp_up_m": null
+    },
+    "trials_csv": "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/studies/15_ph/outputs/main/trials.csv"
+  },
+  "python": "3.11.17",
+  "mujoco": "3.8.1",
+  "numpy": "2.4.6",
+  "machine": "arm64",
+  "written": "2026-12-17 15:06:20"
+}

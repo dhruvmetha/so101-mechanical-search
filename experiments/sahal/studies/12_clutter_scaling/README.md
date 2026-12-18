@@ -8,7 +8,7 @@ as the board gets more crowded, from 3 to 10 cylinders?
 (the quick run timed 14.7 s per trial at N = 3 and 16.6 s at N = 10, all 10 workers busy).
 
 **The friction-order fix applies.** This study ran after the fix in `common/shelf_env.py` (2026-11-25): every
-scene's grays get the scene's friction and density, whatever the worker ran before (HANDOFF.md section 15).
+scene's grays get the scene's friction and density, whatever the worker ran before (HANDOFF.md section 20).
 
 ## Step 0: outcome rule v2, and studies 10 and 11 under it
 

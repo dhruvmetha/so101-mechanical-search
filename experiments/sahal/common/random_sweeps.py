@@ -136,6 +136,32 @@ def draw_candidate(settings: Settings, index: int, layout, zone: set | None,
                         positions=positions, description=settings.description)
 
 
+def draw_blocked_scene(settings: Settings, env: RedAndGraysShelf, scene_index: int,
+                       max_attempts: int) -> tuple[scenes.Scene | None, dict]:
+    """Draw scenes, seed [study_seed, cylinders counting the red, scene_index, attempt], until one stands and
+    can_retrieve(mode="exact") says the red is blocked; leave it placed. Returns it (None after max_attempts) and
+    how the draws went. Studies 13 and 14 share their scenes this way."""
+    zone = graspable_zone(settings)
+    n_cylinders = settings.n_grays + 1
+    drawn = {"no_room": 0, "did_not_settle": 0, "solvable": 0}
+    for attempt in range(max_attempts):
+        seed = [settings.study_seed, n_cylinders, scene_index, attempt]
+        scene = draw_candidate(settings, scene_index, env.env.layout, zone, seed=seed)
+        if scene is None:
+            drawn["no_room"] += 1
+            continue
+        try:
+            scenes.place_scene(env, scene)
+        except scenes.SceneError:
+            drawn["did_not_settle"] += 1
+            continue
+        if retrieval_check.can_retrieve(env, mode="exact")[0]:
+            drawn["solvable"] += 1
+            continue
+        return scene, {**drawn, "scene_seed": "-".join(map(str, seed)), "attempts": attempt + 1}
+    return None, {**drawn, "scene_seed": None, "attempts": max_attempts}
+
+
 def candidate_job(job: tuple[Settings, int]) -> dict:
     """Draw, place and check one candidate scene."""
     settings, index = job

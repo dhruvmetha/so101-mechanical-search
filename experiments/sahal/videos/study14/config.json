@@ -1,0 +1,31 @@
+{
+  "command": "experiments/sahal/studies/14_imm4m/run.py --parts videos",
+  "settings": {
+    "picks": [
+      [
+        "imm4m3_success_most_sweeps",
+        3,
+        "most sweeps"
+      ],
+      [
+        "imm4m3_failure",
+        3,
+        "failure"
+      ]
+    ],
+    "after_failure_s": 2.0,
+    "fps": 30,
+    "quality": 6,
+    "size": {
+      "radius_m": 0.0225,
+      "height_m": 0.05,
+      "grasp_up_m": null
+    },
+    "trials_csv": "/Users/sahalpatel/Downloads/so101-mechanical-search-mechanical-search/experiments/sahal/studies/14_imm4m/outputs/trials.csv"
+  },
+  "python": "3.11.17",
+  "mujoco": "3.8.1",
+  "numpy": "2.4.6",
+  "machine": "arm64",
+  "written": "2026-12-16 16:45:48"
+}

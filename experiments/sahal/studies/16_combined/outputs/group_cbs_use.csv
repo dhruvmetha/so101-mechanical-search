@@ -1,0 +1,3 @@
+method,trials,successes,successes_using_group_cbs,share_using_group_cbs,group_cbs_sweeps_run,mean_group_cbs_group_size,group_cbs_groups_of_2_plus,cbs_calls,cbs_failures,cbs_failure_share,scenes_with_a_cbs_failure
+"combined, first found (relaxed), 1 sweep",350,298,231,0.775,237,1.12,28,350,47,0.134,47
+"combined, first found (relaxed), 3 sweeps",350,322,235,0.73,240,1.12,28,409,91,0.222,50

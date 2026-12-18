@@ -1,0 +1,25 @@
+difficulty,method,trials,retrieved,retrieved_rate,retrieved_ci95,toppled,mean_sweeps,mean_simulations,mean_planning_s,mean_robot_time_s
+easy,"I-M4M (relaxed), 1 sweep",138,116,0.841,"[0.77, 0.892]",1,0.88,2.09,6.73,7.3
+easy,"I-M4M (relaxed), 3 sweeps",138,116,0.841,"[0.77, 0.892]",1,0.99,2.2,7.27,7.9
+easy,"PHIS + fallback (relaxed), 1 sweep",138,128,0.928,"[0.872, 0.96]",1,0.93,3.43,11.42,7.4
+easy,"PHIS + fallback (relaxed), 3 sweeps",138,128,0.928,"[0.872, 0.96]",1,0.93,3.43,11.4,7.4
+easy,"PHIS + fallback, no grouping (relaxed), 1 sweep",138,128,0.928,"[0.872, 0.96]",1,0.93,3.43,11.28,7.4
+easy,"PHIS + fallback, no grouping (relaxed), 3 sweeps",138,128,0.928,"[0.872, 0.96]",1,0.93,3.43,11.28,7.4
+easy,"combined, first found (relaxed), 1 sweep",138,129,0.935,"[0.881, 0.965]",1,0.93,1.88,7.65,7.9
+easy,"combined, first found (relaxed), 3 sweeps",138,129,0.935,"[0.881, 0.965]",1,0.93,1.88,7.65,7.9
+medium,"I-M4M (relaxed), 1 sweep",100,77,0.77,"[0.678, 0.842]",2,0.92,3.95,14.86,7.5
+medium,"I-M4M (relaxed), 3 sweeps",100,82,0.82,"[0.733, 0.883]",1,1.48,4.92,19.61,11.3
+medium,"PHIS + fallback (relaxed), 1 sweep",100,91,0.91,"[0.838, 0.952]",1,0.93,5.72,26.26,7.9
+medium,"PHIS + fallback (relaxed), 3 sweeps",100,92,0.92,"[0.85, 0.959]",1,0.94,5.74,26.32,7.9
+medium,"PHIS + fallback, no grouping (relaxed), 1 sweep",100,74,0.74,"[0.646, 0.816]",1,0.9,3.35,13.37,6.9
+medium,"PHIS + fallback, no grouping (relaxed), 3 sweeps",100,90,0.9,"[0.826, 0.945]",1,1.06,4.14,16.66,8.3
+medium,"combined, first found (relaxed), 1 sweep",100,92,0.92,"[0.85, 0.959]",1,0.95,2.7,14.48,8.2
+medium,"combined, first found (relaxed), 3 sweeps",100,92,0.92,"[0.85, 0.959]",1,0.96,2.72,14.65,8.3
+hard,"I-M4M (relaxed), 1 sweep",67,46,0.687,"[0.568, 0.785]",3,0.78,5.12,22.22,6.2
+hard,"I-M4M (relaxed), 3 sweeps",67,50,0.746,"[0.631, 0.835]",2,1.54,5.87,26.44,11.3
+hard,"PHIS + fallback (relaxed), 1 sweep",67,47,0.701,"[0.583, 0.798]",1,0.99,6.61,38.48,8.4
+hard,"PHIS + fallback (relaxed), 3 sweeps",67,60,0.896,"[0.8, 0.948]",1,1.33,9.54,55.07,11.3
+hard,"PHIS + fallback, no grouping (relaxed), 1 sweep",67,36,0.537,"[0.419, 0.651]",2,0.99,3.67,16.57,7.6
+hard,"PHIS + fallback, no grouping (relaxed), 3 sweeps",67,60,0.896,"[0.8, 0.948]",1,1.52,6.58,30.47,12.1
+hard,"combined, first found (relaxed), 1 sweep",67,52,0.776,"[0.663, 0.859]",3,0.99,4.21,26.79,8.6
+hard,"combined, first found (relaxed), 3 sweeps",67,62,0.925,"[0.837, 0.968]",0,1.22,5.39,34.66,10.6

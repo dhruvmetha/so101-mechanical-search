@@ -1,0 +1,3584 @@
+{
+ "variant": "main",
+ "run_wall_s": 2666.4,
+ "workers": 10,
+ "trials": 1800,
+ "study13_seed_mismatches": 0,
+ "study14_seed_mismatches": 0,
+ "compared_variant_seed_mismatches": 0,
+ "compared_variant_trials": 0,
+ "no_blocked_scene": 0,
+ "reused_rows": 180,
+ "earlier_match": {
+  "heuristic + sim check (relaxed)": {
+   "compared": 0,
+   "matched": 0,
+   "mismatches": []
+  },
+  "I-M4M (relaxed), 1 sweep": {
+   "compared": 0,
+   "matched": 0,
+   "mismatches": []
+  },
+  "I-M4M (relaxed), 3 sweeps": {
+   "compared": 0,
+   "matched": 0,
+   "mismatches": []
+  },
+  "PHIA blind, 1 sweep": {
+   "compared": 0,
+   "matched": 0,
+   "mismatches": []
+  },
+  "PHIS + fallback (relaxed), 1 sweep": {
+   "compared": 0,
+   "matched": 0,
+   "mismatches": []
+  },
+  "PHIS + fallback (relaxed), 3 sweeps": {
+   "compared": 0,
+   "matched": 0,
+   "mismatches": []
+  }
+ },
+ "start_homology": {
+  "scenes": 300,
+  "min_radius_mm": [
+   83.9
+  ],
+  "gripper_width_mm": [
+   35.4
+  ],
+  "groups_at_h": {
+   "1": 245,
+   "2": 48,
+   "3": 7
+  },
+  "persistent_radii": {
+   "1": 276,
+   "2": 23,
+   "3": 1
+  },
+  "blockers": {
+   "1": 138,
+   "2": 98,
+   "3": 44,
+   "4": 18,
+   "5": 2
+  }
+ },
+ "group_stats": [
+  {
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 300,
+   "executed_sweeps": 270,
+   "mean_group_size": 1.05,
+   "groups_of_2_plus": 13,
+   "sweeps_moving_2_plus_blockers": 105,
+   "share_moving_2_plus": 0.389,
+   "fallback_sweeps": 0
+  },
+  {
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 300,
+   "executed_sweeps": 234,
+   "mean_group_size": 1.0,
+   "groups_of_2_plus": 0,
+   "sweeps_moving_2_plus_blockers": 78,
+   "share_moving_2_plus": 0.333,
+   "fallback_sweeps": 0
+  },
+  {
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 300,
+   "executed_sweeps": 336,
+   "mean_group_size": 1.0,
+   "groups_of_2_plus": 0,
+   "sweeps_moving_2_plus_blockers": 87,
+   "share_moving_2_plus": 0.259,
+   "fallback_sweeps": 0
+  },
+  {
+   "method": "PHIA blind, 1 sweep",
+   "trials": 295,
+   "executed_sweeps": 249,
+   "mean_group_size": 1.59,
+   "groups_of_2_plus": 107,
+   "sweeps_moving_2_plus_blockers": 104,
+   "share_moving_2_plus": 0.418,
+   "fallback_sweeps": 0
+  },
+  {
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 300,
+   "executed_sweeps": 283,
+   "mean_group_size": 1.16,
+   "groups_of_2_plus": 35,
+   "sweeps_moving_2_plus_blockers": 84,
+   "share_moving_2_plus": 0.297,
+   "fallback_sweeps": 127
+  },
+  {
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 300,
+   "executed_sweeps": 306,
+   "mean_group_size": 1.16,
+   "groups_of_2_plus": 39,
+   "sweeps_moving_2_plus_blockers": 94,
+   "share_moving_2_plus": 0.307,
+   "fallback_sweeps": 142
+  }
+ ],
+ "per_method": {
+  "heuristic + sim check (relaxed)": {
+   "outcomes": {
+    "retrieved": 206,
+    "still blocked": 94
+   },
+   "stop_reasons": {
+    "valid sweep": 300
+   },
+   "dropped": {},
+   "invalid": {
+    "red moved, not retrievable": 40,
+    "toppled": 25,
+    "glitch": 2
+   },
+   "relaxed_accepted": 16,
+   "execution_mismatches": 0
+  },
+  "I-M4M (relaxed), 1 sweep": {
+   "outcomes": {
+    "retrieved": 237,
+    "still blocked": 63
+   },
+   "stop_reasons": {
+    "exhausted": 63,
+    "retrievable": 237
+   },
+   "dropped": {
+    "segment 0 off the reachable floor": 65
+   },
+   "invalid": {
+    "red moved, not retrievable": 49,
+    "jammed": 18,
+    "toppled": 27,
+    "glitch": 4,
+    "arm touched the red, not retrievable": 9,
+    "arm hit the shelf": 5
+   },
+   "relaxed_accepted": 18,
+   "execution_mismatches": 0
+  },
+  "I-M4M (relaxed), 3 sweeps": {
+   "outcomes": {
+    "retrieved": 245,
+    "still blocked": 55
+   },
+   "stop_reasons": {
+    "exhausted": 54,
+    "retrievable": 245,
+    "simulation budget": 1
+   },
+   "dropped": {
+    "segment 0 off the reachable floor": 154
+   },
+   "invalid": {
+    "red moved, not retrievable": 72,
+    "jammed": 25,
+    "toppled": 24,
+    "arm touched the red, not retrievable": 25,
+    "arm hit the shelf": 4,
+    "glitch": 2
+   },
+   "relaxed_accepted": 25,
+   "execution_mismatches": 0
+  },
+  "PHIA blind, 1 sweep": {
+   "outcomes": {
+    "glitch": 5,
+    "gray left the board": 1,
+    "jammed": 3,
+    "retrieved": 200,
+    "still blocked": 58,
+    "toppled": 33
+   },
+   "stop_reasons": {
+    "no candidate": 46,
+    "sweep budget": 212,
+    "sweep failed: glitch": 5,
+    "sweep failed: gray left the board": 1,
+    "sweep failed: jammed": 3,
+    "sweep failed: toppled": 33
+   },
+   "dropped": {
+    "refused: 23 mm": 4,
+    "off the reachable floor": 48
+   },
+   "invalid": {},
+   "relaxed_accepted": 0,
+   "execution_mismatches": 0
+  },
+  "PHIS + fallback (relaxed), 1 sweep": {
+   "outcomes": {
+    "retrieved": 263,
+    "still blocked": 37
+   },
+   "stop_reasons": {
+    "exhausted": 17,
+    "retrievable": 263,
+    "sweep budget": 20
+   },
+   "dropped": {
+    "off the reachable floor": 169,
+    "refused: 23 mm": 6
+   },
+   "invalid": {
+    "red moved, not retrievable": 34,
+    "toppled": 109,
+    "glitch": 17,
+    "jammed": 10,
+    "arm touched the red, not retrievable": 18,
+    "gray left the board": 6,
+    "arm hit the shelf": 2
+   },
+   "relaxed_accepted": 37,
+   "execution_mismatches": 0
+  },
+  "PHIS + fallback (relaxed), 3 sweeps": {
+   "outcomes": {
+    "retrieved": 276,
+    "still blocked": 24
+   },
+   "stop_reasons": {
+    "exhausted": 20,
+    "retrievable": 276,
+    "sweep budget": 4
+   },
+   "dropped": {
+    "off the reachable floor": 248,
+    "refused: 23 mm": 8
+   },
+   "invalid": {
+    "red moved, not retrievable": 45,
+    "toppled": 131,
+    "glitch": 23,
+    "jammed": 12,
+    "arm touched the red, not retrievable": 22,
+    "gray left the board": 8,
+    "arm hit the shelf": 2
+   },
+   "relaxed_accepted": 42,
+   "execution_mismatches": 0
+  }
+ },
+ "by_n": [
+  {
+   "n_cylinders": 2,
+   "method": "random (study 13)",
+   "trials": 50,
+   "retrieved": 4,
+   "retrieved_rate": 0.08,
+   "retrieved_ci95": [
+    0.032,
+    0.188
+   ],
+   "toppled": 3,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 2,
+   "method": "heuristic (study 13)",
+   "trials": 50,
+   "retrieved": 26,
+   "retrieved_rate": 0.52,
+   "retrieved_ci95": [
+    0.385,
+    0.652
+   ],
+   "toppled": 2,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 2,
+   "method": "heuristic + sim check",
+   "trials": 50,
+   "retrieved": 30,
+   "retrieved_rate": 0.6,
+   "retrieved_ci95": [
+    0.462,
+    0.724
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.2,
+   "mean_planning_s": 6.27
+  },
+  {
+   "n_cylinders": 2,
+   "method": "I-M4M, 1 sweep",
+   "trials": 50,
+   "retrieved": 43,
+   "retrieved_rate": 0.86,
+   "retrieved_ci95": [
+    0.738,
+    0.93
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.86,
+   "mean_simulations": 1.72,
+   "mean_planning_s": 8.82
+  },
+  {
+   "n_cylinders": 2,
+   "method": "I-M4M, 3 sweeps",
+   "trials": 50,
+   "retrieved": 43,
+   "retrieved_rate": 0.86,
+   "retrieved_ci95": [
+    0.738,
+    0.93
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.86,
+   "mean_simulations": 1.72,
+   "mean_planning_s": 7.98
+  },
+  {
+   "n_cylinders": 2,
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 50,
+   "retrieved": 30,
+   "retrieved_rate": 0.6,
+   "retrieved_ci95": [
+    0.462,
+    0.724
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.28,
+   "mean_planning_s": 3.44
+  },
+  {
+   "n_cylinders": 2,
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 50,
+   "retrieved": 43,
+   "retrieved_rate": 0.86,
+   "retrieved_ci95": [
+    0.738,
+    0.93
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.86,
+   "mean_simulations": 1.72,
+   "mean_planning_s": 4.51
+  },
+  {
+   "n_cylinders": 2,
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 50,
+   "retrieved": 43,
+   "retrieved_rate": 0.86,
+   "retrieved_ci95": [
+    0.738,
+    0.93
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.86,
+   "mean_simulations": 1.72,
+   "mean_planning_s": 4.5
+  },
+  {
+   "n_cylinders": 2,
+   "method": "PHIA blind, 1 sweep",
+   "trials": 50,
+   "retrieved": 48,
+   "retrieved_rate": 0.96,
+   "retrieved_ci95": [
+    0.865,
+    0.989
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.96,
+   "mean_simulations": 0.0,
+   "mean_planning_s": 0.9
+  },
+  {
+   "n_cylinders": 2,
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 50,
+   "retrieved": 48,
+   "retrieved_rate": 0.96,
+   "retrieved_ci95": [
+    0.865,
+    0.989
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.96,
+   "mean_simulations": 3.56,
+   "mean_planning_s": 9.55
+  },
+  {
+   "n_cylinders": 2,
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 50,
+   "retrieved": 48,
+   "retrieved_rate": 0.96,
+   "retrieved_ci95": [
+    0.865,
+    0.989
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.96,
+   "mean_simulations": 3.56,
+   "mean_planning_s": 9.49
+  },
+  {
+   "n_cylinders": 3,
+   "method": "random (study 13)",
+   "trials": 50,
+   "retrieved": 13,
+   "retrieved_rate": 0.26,
+   "retrieved_ci95": [
+    0.159,
+    0.396
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 3,
+   "method": "heuristic (study 13)",
+   "trials": 50,
+   "retrieved": 36,
+   "retrieved_rate": 0.72,
+   "retrieved_ci95": [
+    0.583,
+    0.825
+   ],
+   "toppled": 3,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 3,
+   "method": "heuristic + sim check",
+   "trials": 50,
+   "retrieved": 39,
+   "retrieved_rate": 0.78,
+   "retrieved_ci95": [
+    0.648,
+    0.872
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.08,
+   "mean_planning_s": 3.81
+  },
+  {
+   "n_cylinders": 3,
+   "method": "I-M4M, 1 sweep",
+   "trials": 50,
+   "retrieved": 48,
+   "retrieved_rate": 0.96,
+   "retrieved_ci95": [
+    0.865,
+    0.989
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.96,
+   "mean_simulations": 2.46,
+   "mean_planning_s": 8.07
+  },
+  {
+   "n_cylinders": 3,
+   "method": "I-M4M, 3 sweeps",
+   "trials": 50,
+   "retrieved": 48,
+   "retrieved_rate": 0.96,
+   "retrieved_ci95": [
+    0.865,
+    0.989
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.1,
+   "mean_simulations": 2.46,
+   "mean_planning_s": 8.13
+  },
+  {
+   "n_cylinders": 3,
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 50,
+   "retrieved": 39,
+   "retrieved_rate": 0.78,
+   "retrieved_ci95": [
+    0.648,
+    0.872
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.1,
+   "mean_planning_s": 3.75
+  },
+  {
+   "n_cylinders": 3,
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 50,
+   "retrieved": 48,
+   "retrieved_rate": 0.96,
+   "retrieved_ci95": [
+    0.865,
+    0.989
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.96,
+   "mean_simulations": 2.48,
+   "mean_planning_s": 7.88
+  },
+  {
+   "n_cylinders": 3,
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 50,
+   "retrieved": 48,
+   "retrieved_rate": 0.96,
+   "retrieved_ci95": [
+    0.865,
+    0.989
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.1,
+   "mean_simulations": 2.48,
+   "mean_planning_s": 7.93
+  },
+  {
+   "n_cylinders": 3,
+   "method": "PHIA blind, 1 sweep",
+   "trials": 49,
+   "retrieved": 45,
+   "retrieved_rate": 0.918,
+   "retrieved_ci95": [
+    0.808,
+    0.968
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.96,
+   "mean_simulations": 0.0,
+   "mean_planning_s": 1.15
+  },
+  {
+   "n_cylinders": 3,
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 50,
+   "retrieved": 49,
+   "retrieved_rate": 0.98,
+   "retrieved_ci95": [
+    0.895,
+    0.996
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.98,
+   "mean_simulations": 4.64,
+   "mean_planning_s": 16.32
+  },
+  {
+   "n_cylinders": 3,
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 50,
+   "retrieved": 49,
+   "retrieved_rate": 0.98,
+   "retrieved_ci95": [
+    0.895,
+    0.996
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.98,
+   "mean_simulations": 4.64,
+   "mean_planning_s": 16.25
+  },
+  {
+   "n_cylinders": 4,
+   "method": "random (study 13)",
+   "trials": 50,
+   "retrieved": 9,
+   "retrieved_rate": 0.18,
+   "retrieved_ci95": [
+    0.098,
+    0.308
+   ],
+   "toppled": 3,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 4,
+   "method": "heuristic (study 13)",
+   "trials": 50,
+   "retrieved": 34,
+   "retrieved_rate": 0.68,
+   "retrieved_ci95": [
+    0.542,
+    0.792
+   ],
+   "toppled": 3,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 4,
+   "method": "heuristic + sim check",
+   "trials": 50,
+   "retrieved": 38,
+   "retrieved_rate": 0.76,
+   "retrieved_ci95": [
+    0.626,
+    0.857
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.32,
+   "mean_planning_s": 5.23
+  },
+  {
+   "n_cylinders": 4,
+   "method": "I-M4M, 1 sweep",
+   "trials": 50,
+   "retrieved": 40,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.67,
+    0.888
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.88,
+   "mean_simulations": 2.8,
+   "mean_planning_s": 9.7
+  },
+  {
+   "n_cylinders": 4,
+   "method": "I-M4M, 3 sweeps",
+   "trials": 50,
+   "retrieved": 40,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.67,
+    0.888
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.12,
+   "mean_simulations": 2.78,
+   "mean_planning_s": 9.9
+  },
+  {
+   "n_cylinders": 4,
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 50,
+   "retrieved": 39,
+   "retrieved_rate": 0.78,
+   "retrieved_ci95": [
+    0.648,
+    0.872
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.34,
+   "mean_planning_s": 5.0
+  },
+  {
+   "n_cylinders": 4,
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 50,
+   "retrieved": 40,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.67,
+    0.888
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.88,
+   "mean_simulations": 2.9,
+   "mean_planning_s": 9.97
+  },
+  {
+   "n_cylinders": 4,
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 50,
+   "retrieved": 40,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.67,
+    0.888
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.12,
+   "mean_simulations": 2.92,
+   "mean_planning_s": 10.25
+  },
+  {
+   "n_cylinders": 4,
+   "method": "PHIA blind, 1 sweep",
+   "trials": 49,
+   "retrieved": 34,
+   "retrieved_rate": 0.694,
+   "retrieved_ci95": [
+    0.555,
+    0.805
+   ],
+   "toppled": 6,
+   "mean_sweeps": 0.84,
+   "mean_simulations": 0.0,
+   "mean_planning_s": 1.31
+  },
+  {
+   "n_cylinders": 4,
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 50,
+   "retrieved": 45,
+   "retrieved_rate": 0.9,
+   "retrieved_ci95": [
+    0.786,
+    0.957
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.9,
+   "mean_simulations": 4.42,
+   "mean_planning_s": 18.2
+  },
+  {
+   "n_cylinders": 4,
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 50,
+   "retrieved": 45,
+   "retrieved_rate": 0.9,
+   "retrieved_ci95": [
+    0.786,
+    0.957
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.9,
+   "mean_simulations": 4.42,
+   "mean_planning_s": 18.2
+  },
+  {
+   "n_cylinders": 5,
+   "method": "random (study 13)",
+   "trials": 50,
+   "retrieved": 4,
+   "retrieved_rate": 0.08,
+   "retrieved_ci95": [
+    0.032,
+    0.188
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 5,
+   "method": "heuristic (study 13)",
+   "trials": 50,
+   "retrieved": 33,
+   "retrieved_rate": 0.66,
+   "retrieved_ci95": [
+    0.522,
+    0.776
+   ],
+   "toppled": 5,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 5,
+   "method": "heuristic + sim check",
+   "trials": 50,
+   "retrieved": 36,
+   "retrieved_rate": 0.72,
+   "retrieved_ci95": [
+    0.583,
+    0.825
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.32,
+   "mean_planning_s": 5.45
+  },
+  {
+   "n_cylinders": 5,
+   "method": "I-M4M, 1 sweep",
+   "trials": 50,
+   "retrieved": 41,
+   "retrieved_rate": 0.82,
+   "retrieved_ci95": [
+    0.692,
+    0.902
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.94,
+   "mean_simulations": 4.1,
+   "mean_planning_s": 14.47
+  },
+  {
+   "n_cylinders": 5,
+   "method": "I-M4M, 3 sweeps",
+   "trials": 50,
+   "retrieved": 42,
+   "retrieved_rate": 0.84,
+   "retrieved_ci95": [
+    0.715,
+    0.917
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.58,
+   "mean_simulations": 5.12,
+   "mean_planning_s": 19.1
+  },
+  {
+   "n_cylinders": 5,
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 50,
+   "retrieved": 38,
+   "retrieved_rate": 0.76,
+   "retrieved_ci95": [
+    0.626,
+    0.857
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.28,
+   "mean_planning_s": 5.3
+  },
+  {
+   "n_cylinders": 5,
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 50,
+   "retrieved": 41,
+   "retrieved_rate": 0.82,
+   "retrieved_ci95": [
+    0.692,
+    0.902
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.94,
+   "mean_simulations": 4.06,
+   "mean_planning_s": 14.44
+  },
+  {
+   "n_cylinders": 5,
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 50,
+   "retrieved": 43,
+   "retrieved_rate": 0.86,
+   "retrieved_ci95": [
+    0.738,
+    0.93
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.54,
+   "mean_simulations": 4.96,
+   "mean_planning_s": 18.49
+  },
+  {
+   "n_cylinders": 5,
+   "method": "PHIA blind, 1 sweep",
+   "trials": 49,
+   "retrieved": 33,
+   "retrieved_rate": 0.673,
+   "retrieved_ci95": [
+    0.534,
+    0.788
+   ],
+   "toppled": 6,
+   "mean_sweeps": 0.86,
+   "mean_simulations": 0.0,
+   "mean_planning_s": 1.4
+  },
+  {
+   "n_cylinders": 5,
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 50,
+   "retrieved": 45,
+   "retrieved_rate": 0.9,
+   "retrieved_ci95": [
+    0.786,
+    0.957
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.98,
+   "mean_simulations": 5.22,
+   "mean_planning_s": 23.47
+  },
+  {
+   "n_cylinders": 5,
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 50,
+   "retrieved": 47,
+   "retrieved_rate": 0.94,
+   "retrieved_ci95": [
+    0.838,
+    0.979
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.08,
+   "mean_simulations": 5.54,
+   "mean_planning_s": 25.11
+  },
+  {
+   "n_cylinders": 6,
+   "method": "random (study 13)",
+   "trials": 49,
+   "retrieved": 8,
+   "retrieved_rate": 0.163,
+   "retrieved_ci95": [
+    0.085,
+    0.29
+   ],
+   "toppled": 7,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 6,
+   "method": "heuristic (study 13)",
+   "trials": 50,
+   "retrieved": 25,
+   "retrieved_rate": 0.5,
+   "retrieved_ci95": [
+    0.366,
+    0.634
+   ],
+   "toppled": 8,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 6,
+   "method": "heuristic + sim check",
+   "trials": 50,
+   "retrieved": 26,
+   "retrieved_rate": 0.52,
+   "retrieved_ci95": [
+    0.385,
+    0.652
+   ],
+   "toppled": 2,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.3,
+   "mean_planning_s": 5.5
+  },
+  {
+   "n_cylinders": 6,
+   "method": "I-M4M, 1 sweep",
+   "trials": 50,
+   "retrieved": 38,
+   "retrieved_rate": 0.76,
+   "retrieved_ci95": [
+    0.626,
+    0.857
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.9,
+   "mean_simulations": 4.34,
+   "mean_planning_s": 17.16
+  },
+  {
+   "n_cylinders": 6,
+   "method": "I-M4M, 3 sweeps",
+   "trials": 50,
+   "retrieved": 40,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.67,
+    0.888
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.54,
+   "mean_simulations": 4.82,
+   "mean_planning_s": 20.28
+  },
+  {
+   "n_cylinders": 6,
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 50,
+   "retrieved": 28,
+   "retrieved_rate": 0.56,
+   "retrieved_ci95": [
+    0.423,
+    0.688
+   ],
+   "toppled": 2,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.38,
+   "mean_planning_s": 5.75
+  },
+  {
+   "n_cylinders": 6,
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 50,
+   "retrieved": 38,
+   "retrieved_rate": 0.76,
+   "retrieved_ci95": [
+    0.626,
+    0.857
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.9,
+   "mean_simulations": 4.6,
+   "mean_planning_s": 18.12
+  },
+  {
+   "n_cylinders": 6,
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 50,
+   "retrieved": 40,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.67,
+    0.888
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.56,
+   "mean_simulations": 4.86,
+   "mean_planning_s": 19.89
+  },
+  {
+   "n_cylinders": 6,
+   "method": "PHIA blind, 1 sweep",
+   "trials": 50,
+   "retrieved": 29,
+   "retrieved_rate": 0.58,
+   "retrieved_ci95": [
+    0.442,
+    0.706
+   ],
+   "toppled": 12,
+   "mean_sweeps": 0.82,
+   "mean_simulations": 0.0,
+   "mean_planning_s": 1.45
+  },
+  {
+   "n_cylinders": 6,
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 50,
+   "retrieved": 40,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.67,
+    0.888
+   ],
+   "toppled": 2,
+   "mean_sweeps": 0.88,
+   "mean_simulations": 5.26,
+   "mean_planning_s": 26.44
+  },
+  {
+   "n_cylinders": 6,
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 50,
+   "retrieved": 43,
+   "retrieved_rate": 0.86,
+   "retrieved_ci95": [
+    0.738,
+    0.93
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.98,
+   "mean_simulations": 6.44,
+   "mean_planning_s": 32.44
+  },
+  {
+   "n_cylinders": 8,
+   "method": "random (study 13)",
+   "trials": 50,
+   "retrieved": 9,
+   "retrieved_rate": 0.18,
+   "retrieved_ci95": [
+    0.098,
+    0.308
+   ],
+   "toppled": 9,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 8,
+   "method": "heuristic (study 13)",
+   "trials": 48,
+   "retrieved": 25,
+   "retrieved_rate": 0.521,
+   "retrieved_ci95": [
+    0.383,
+    0.655
+   ],
+   "toppled": 9,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 8,
+   "method": "heuristic + sim check",
+   "trials": 50,
+   "retrieved": 31,
+   "retrieved_rate": 0.62,
+   "retrieved_ci95": [
+    0.482,
+    0.741
+   ],
+   "toppled": 3,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.68,
+   "mean_planning_s": 9.24
+  },
+  {
+   "n_cylinders": 8,
+   "method": "I-M4M, 1 sweep",
+   "trials": 50,
+   "retrieved": 27,
+   "retrieved_rate": 0.54,
+   "retrieved_ci95": [
+    0.404,
+    0.67
+   ],
+   "toppled": 3,
+   "mean_sweeps": 0.68,
+   "mean_simulations": 4.18,
+   "mean_planning_s": 20.21
+  },
+  {
+   "n_cylinders": 8,
+   "method": "I-M4M, 3 sweeps",
+   "trials": 50,
+   "retrieved": 31,
+   "retrieved_rate": 0.62,
+   "retrieved_ci95": [
+    0.482,
+    0.741
+   ],
+   "toppled": 2,
+   "mean_sweeps": 1.38,
+   "mean_simulations": 5.5,
+   "mean_planning_s": 28.14
+  },
+  {
+   "n_cylinders": 8,
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 50,
+   "retrieved": 32,
+   "retrieved_rate": 0.64,
+   "retrieved_ci95": [
+    0.501,
+    0.759
+   ],
+   "toppled": 3,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 2.08,
+   "mean_planning_s": 10.54
+  },
+  {
+   "n_cylinders": 8,
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 50,
+   "retrieved": 27,
+   "retrieved_rate": 0.54,
+   "retrieved_ci95": [
+    0.404,
+    0.67
+   ],
+   "toppled": 3,
+   "mean_sweeps": 0.68,
+   "mean_simulations": 4.16,
+   "mean_planning_s": 20.28
+  },
+  {
+   "n_cylinders": 8,
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 50,
+   "retrieved": 31,
+   "retrieved_rate": 0.62,
+   "retrieved_ci95": [
+    0.482,
+    0.741
+   ],
+   "toppled": 2,
+   "mean_sweeps": 1.34,
+   "mean_simulations": 5.88,
+   "mean_planning_s": 28.73
+  },
+  {
+   "n_cylinders": 8,
+   "method": "PHIA blind, 1 sweep",
+   "trials": 48,
+   "retrieved": 11,
+   "retrieved_rate": 0.229,
+   "retrieved_ci95": [
+    0.133,
+    0.365
+   ],
+   "toppled": 15,
+   "mean_sweeps": 0.62,
+   "mean_simulations": 0.0,
+   "mean_planning_s": 1.73
+  },
+  {
+   "n_cylinders": 8,
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 50,
+   "retrieved": 36,
+   "retrieved_rate": 0.72,
+   "retrieved_ci95": [
+    0.583,
+    0.825
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.96,
+   "mean_simulations": 6.06,
+   "mean_planning_s": 37.8
+  },
+  {
+   "n_cylinders": 8,
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 50,
+   "retrieved": 44,
+   "retrieved_rate": 0.88,
+   "retrieved_ci95": [
+    0.762,
+    0.944
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.22,
+   "mean_simulations": 8.28,
+   "mean_planning_s": 50.83
+  },
+  {
+   "n_cylinders": "all",
+   "method": "random (study 13)",
+   "trials": 299,
+   "retrieved": 47,
+   "retrieved_rate": 0.157,
+   "retrieved_ci95": [
+    0.12,
+    0.203
+   ],
+   "toppled": 22,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": "all",
+   "method": "heuristic (study 13)",
+   "trials": 298,
+   "retrieved": 179,
+   "retrieved_rate": 0.601,
+   "retrieved_ci95": [
+    0.544,
+    0.655
+   ],
+   "toppled": 30,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": "all",
+   "method": "heuristic + sim check",
+   "trials": 300,
+   "retrieved": 200,
+   "retrieved_rate": 0.667,
+   "retrieved_ci95": [
+    0.612,
+    0.718
+   ],
+   "toppled": 7,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.32,
+   "mean_planning_s": 5.92
+  },
+  {
+   "n_cylinders": "all",
+   "method": "I-M4M, 1 sweep",
+   "trials": 300,
+   "retrieved": 237,
+   "retrieved_rate": 0.79,
+   "retrieved_ci95": [
+    0.74,
+    0.832
+   ],
+   "toppled": 6,
+   "mean_sweeps": 0.87,
+   "mean_simulations": 3.27,
+   "mean_planning_s": 13.07
+  },
+  {
+   "n_cylinders": "all",
+   "method": "I-M4M, 3 sweeps",
+   "trials": 300,
+   "retrieved": 244,
+   "retrieved_rate": 0.813,
+   "retrieved_ci95": [
+    0.765,
+    0.853
+   ],
+   "toppled": 4,
+   "mean_sweeps": 1.26,
+   "mean_simulations": 3.73,
+   "mean_planning_s": 15.59
+  },
+  {
+   "n_cylinders": "all",
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 300,
+   "retrieved": 206,
+   "retrieved_rate": 0.687,
+   "retrieved_ci95": [
+    0.632,
+    0.737
+   ],
+   "toppled": 7,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.41,
+   "mean_planning_s": 5.63
+  },
+  {
+   "n_cylinders": "all",
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 300,
+   "retrieved": 237,
+   "retrieved_rate": 0.79,
+   "retrieved_ci95": [
+    0.74,
+    0.832
+   ],
+   "toppled": 6,
+   "mean_sweeps": 0.87,
+   "mean_simulations": 3.32,
+   "mean_planning_s": 12.54
+  },
+  {
+   "n_cylinders": "all",
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 300,
+   "retrieved": 245,
+   "retrieved_rate": 0.817,
+   "retrieved_ci95": [
+    0.769,
+    0.856
+   ],
+   "toppled": 4,
+   "mean_sweeps": 1.25,
+   "mean_simulations": 3.8,
+   "mean_planning_s": 14.97
+  },
+  {
+   "n_cylinders": "all",
+   "method": "PHIA blind, 1 sweep",
+   "trials": 295,
+   "retrieved": 200,
+   "retrieved_rate": 0.678,
+   "retrieved_ci95": [
+    0.623,
+    0.729
+   ],
+   "toppled": 40,
+   "mean_sweeps": 0.84,
+   "mean_simulations": 0.0,
+   "mean_planning_s": 1.32
+  },
+  {
+   "n_cylinders": "all",
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 300,
+   "retrieved": 263,
+   "retrieved_rate": 0.877,
+   "retrieved_ci95": [
+    0.835,
+    0.909
+   ],
+   "toppled": 3,
+   "mean_sweeps": 0.94,
+   "mean_simulations": 4.86,
+   "mean_planning_s": 21.96
+  },
+  {
+   "n_cylinders": "all",
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 300,
+   "retrieved": 276,
+   "retrieved_rate": 0.92,
+   "retrieved_ci95": [
+    0.884,
+    0.946
+   ],
+   "toppled": 3,
+   "mean_sweeps": 1.02,
+   "mean_simulations": 5.48,
+   "mean_planning_s": 25.39
+  }
+ ],
+ "by_difficulty": [
+  {
+   "difficulty": "easy",
+   "method": "random (study 13)",
+   "trials": 137,
+   "retrieved": 27,
+   "retrieved_rate": 0.197,
+   "retrieved_ci95": [
+    0.139,
+    0.272
+   ],
+   "toppled": 4,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "difficulty": "easy",
+   "method": "heuristic (study 13)",
+   "trials": 138,
+   "retrieved": 88,
+   "retrieved_rate": 0.638,
+   "retrieved_ci95": [
+    0.555,
+    0.713
+   ],
+   "toppled": 9,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "difficulty": "easy",
+   "method": "heuristic + sim check",
+   "trials": 138,
+   "retrieved": 98,
+   "retrieved_rate": 0.71,
+   "retrieved_ci95": [
+    0.63,
+    0.779
+   ],
+   "toppled": 2,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.2,
+   "mean_planning_s": 5.15
+  },
+  {
+   "difficulty": "easy",
+   "method": "I-M4M, 1 sweep",
+   "trials": 138,
+   "retrieved": 116,
+   "retrieved_rate": 0.841,
+   "retrieved_ci95": [
+    0.77,
+    0.892
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.88,
+   "mean_simulations": 2.15,
+   "mean_planning_s": 8.47
+  },
+  {
+   "difficulty": "easy",
+   "method": "I-M4M, 3 sweeps",
+   "trials": 138,
+   "retrieved": 116,
+   "retrieved_rate": 0.841,
+   "retrieved_ci95": [
+    0.77,
+    0.892
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.99,
+   "mean_simulations": 2.2,
+   "mean_planning_s": 8.5
+  },
+  {
+   "difficulty": "easy",
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 138,
+   "retrieved": 100,
+   "retrieved_rate": 0.725,
+   "retrieved_ci95": [
+    0.645,
+    0.792
+   ],
+   "toppled": 2,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.25,
+   "mean_planning_s": 4.11
+  },
+  {
+   "difficulty": "easy",
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 138,
+   "retrieved": 116,
+   "retrieved_rate": 0.841,
+   "retrieved_ci95": [
+    0.77,
+    0.892
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.88,
+   "mean_simulations": 2.09,
+   "mean_planning_s": 6.73
+  },
+  {
+   "difficulty": "easy",
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 138,
+   "retrieved": 116,
+   "retrieved_rate": 0.841,
+   "retrieved_ci95": [
+    0.77,
+    0.892
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.99,
+   "mean_simulations": 2.2,
+   "mean_planning_s": 7.27
+  },
+  {
+   "difficulty": "easy",
+   "method": "PHIA blind, 1 sweep",
+   "trials": 136,
+   "retrieved": 125,
+   "retrieved_rate": 0.919,
+   "retrieved_ci95": [
+    0.861,
+    0.954
+   ],
+   "toppled": 2,
+   "mean_sweeps": 0.93,
+   "mean_simulations": 0.0,
+   "mean_planning_s": 0.94
+  },
+  {
+   "difficulty": "easy",
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 138,
+   "retrieved": 128,
+   "retrieved_rate": 0.928,
+   "retrieved_ci95": [
+    0.872,
+    0.96
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.93,
+   "mean_simulations": 3.43,
+   "mean_planning_s": 11.42
+  },
+  {
+   "difficulty": "easy",
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 138,
+   "retrieved": 128,
+   "retrieved_rate": 0.928,
+   "retrieved_ci95": [
+    0.872,
+    0.96
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.93,
+   "mean_simulations": 3.43,
+   "mean_planning_s": 11.4
+  },
+  {
+   "difficulty": "medium",
+   "method": "random (study 13)",
+   "trials": 98,
+   "retrieved": 12,
+   "retrieved_rate": 0.122,
+   "retrieved_ci95": [
+    0.071,
+    0.202
+   ],
+   "toppled": 7,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "difficulty": "medium",
+   "method": "heuristic (study 13)",
+   "trials": 97,
+   "retrieved": 62,
+   "retrieved_rate": 0.639,
+   "retrieved_ci95": [
+    0.54,
+    0.728
+   ],
+   "toppled": 7,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "difficulty": "medium",
+   "method": "heuristic + sim check",
+   "trials": 98,
+   "retrieved": 68,
+   "retrieved_rate": 0.694,
+   "retrieved_ci95": [
+    0.597,
+    0.776
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.3,
+   "mean_planning_s": 5.61
+  },
+  {
+   "difficulty": "medium",
+   "method": "I-M4M, 1 sweep",
+   "trials": 98,
+   "retrieved": 76,
+   "retrieved_rate": 0.776,
+   "retrieved_ci95": [
+    0.683,
+    0.847
+   ],
+   "toppled": 2,
+   "mean_sweeps": 0.92,
+   "mean_simulations": 3.85,
+   "mean_planning_s": 14.6
+  },
+  {
+   "difficulty": "medium",
+   "method": "I-M4M, 3 sweeps",
+   "trials": 98,
+   "retrieved": 79,
+   "retrieved_rate": 0.806,
+   "retrieved_ci95": [
+    0.717,
+    0.872
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.46,
+   "mean_simulations": 4.73,
+   "mean_planning_s": 19.54
+  },
+  {
+   "difficulty": "medium",
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 98,
+   "retrieved": 69,
+   "retrieved_rate": 0.704,
+   "retrieved_ci95": [
+    0.607,
+    0.785
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.39,
+   "mean_planning_s": 5.74
+  },
+  {
+   "difficulty": "medium",
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 98,
+   "retrieved": 76,
+   "retrieved_rate": 0.776,
+   "retrieved_ci95": [
+    0.683,
+    0.847
+   ],
+   "toppled": 2,
+   "mean_sweeps": 0.92,
+   "mean_simulations": 3.88,
+   "mean_planning_s": 14.52
+  },
+  {
+   "difficulty": "medium",
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 98,
+   "retrieved": 80,
+   "retrieved_rate": 0.816,
+   "retrieved_ci95": [
+    0.728,
+    0.881
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.45,
+   "mean_simulations": 4.88,
+   "mean_planning_s": 19.41
+  },
+  {
+   "difficulty": "medium",
+   "method": "PHIA blind, 1 sweep",
+   "trials": 96,
+   "retrieved": 63,
+   "retrieved_rate": 0.656,
+   "retrieved_ci95": [
+    0.557,
+    0.744
+   ],
+   "toppled": 15,
+   "mean_sweeps": 0.86,
+   "mean_simulations": 0.0,
+   "mean_planning_s": 1.44
+  },
+  {
+   "difficulty": "medium",
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 98,
+   "retrieved": 89,
+   "retrieved_rate": 0.908,
+   "retrieved_ci95": [
+    0.835,
+    0.951
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.93,
+   "mean_simulations": 5.68,
+   "mean_planning_s": 25.92
+  },
+  {
+   "difficulty": "medium",
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 98,
+   "retrieved": 90,
+   "retrieved_rate": 0.918,
+   "retrieved_ci95": [
+    0.847,
+    0.958
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.94,
+   "mean_simulations": 5.7,
+   "mean_planning_s": 25.98
+  },
+  {
+   "difficulty": "hard",
+   "method": "random (study 13)",
+   "trials": 64,
+   "retrieved": 8,
+   "retrieved_rate": 0.125,
+   "retrieved_ci95": [
+    0.065,
+    0.228
+   ],
+   "toppled": 11,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "difficulty": "hard",
+   "method": "heuristic (study 13)",
+   "trials": 63,
+   "retrieved": 29,
+   "retrieved_rate": 0.46,
+   "retrieved_ci95": [
+    0.343,
+    0.582
+   ],
+   "toppled": 14,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "difficulty": "hard",
+   "method": "heuristic + sim check",
+   "trials": 64,
+   "retrieved": 34,
+   "retrieved_rate": 0.531,
+   "retrieved_ci95": [
+    0.411,
+    0.648
+   ],
+   "toppled": 5,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.59,
+   "mean_planning_s": 8.04
+  },
+  {
+   "difficulty": "hard",
+   "method": "I-M4M, 1 sweep",
+   "trials": 64,
+   "retrieved": 45,
+   "retrieved_rate": 0.703,
+   "retrieved_ci95": [
+    0.582,
+    0.801
+   ],
+   "toppled": 3,
+   "mean_sweeps": 0.78,
+   "mean_simulations": 4.78,
+   "mean_planning_s": 20.65
+  },
+  {
+   "difficulty": "hard",
+   "method": "I-M4M, 3 sweeps",
+   "trials": 64,
+   "retrieved": 49,
+   "retrieved_rate": 0.766,
+   "retrieved_ci95": [
+    0.649,
+    0.853
+   ],
+   "toppled": 2,
+   "mean_sweeps": 1.56,
+   "mean_simulations": 5.5,
+   "mean_planning_s": 24.83
+  },
+  {
+   "difficulty": "hard",
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 64,
+   "retrieved": 37,
+   "retrieved_rate": 0.578,
+   "retrieved_ci95": [
+    0.456,
+    0.691
+   ],
+   "toppled": 5,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.8,
+   "mean_planning_s": 8.73
+  },
+  {
+   "difficulty": "hard",
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 64,
+   "retrieved": 45,
+   "retrieved_rate": 0.703,
+   "retrieved_ci95": [
+    0.582,
+    0.801
+   ],
+   "toppled": 3,
+   "mean_sweeps": 0.78,
+   "mean_simulations": 5.11,
+   "mean_planning_s": 22.01
+  },
+  {
+   "difficulty": "hard",
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 64,
+   "retrieved": 49,
+   "retrieved_rate": 0.766,
+   "retrieved_ci95": [
+    0.649,
+    0.853
+   ],
+   "toppled": 2,
+   "mean_sweeps": 1.53,
+   "mean_simulations": 5.61,
+   "mean_planning_s": 24.75
+  },
+  {
+   "difficulty": "hard",
+   "method": "PHIA blind, 1 sweep",
+   "trials": 63,
+   "retrieved": 12,
+   "retrieved_rate": 0.19,
+   "retrieved_ci95": [
+    0.112,
+    0.304
+   ],
+   "toppled": 23,
+   "mean_sweeps": 0.63,
+   "mean_simulations": 0.0,
+   "mean_planning_s": 1.97
+  },
+  {
+   "difficulty": "hard",
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 64,
+   "retrieved": 46,
+   "retrieved_rate": 0.719,
+   "retrieved_ci95": [
+    0.599,
+    0.814
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 6.67,
+   "mean_planning_s": 38.64
+  },
+  {
+   "difficulty": "hard",
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 64,
+   "retrieved": 58,
+   "retrieved_rate": 0.906,
+   "retrieved_ci95": [
+    0.81,
+    0.956
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.34,
+   "mean_simulations": 9.55,
+   "mean_planning_s": 54.64
+  }
+ ],
+ "held_out_scenes_from": 5,
+ "held_out_by_n": [
+  {
+   "n_cylinders": 2,
+   "method": "random (study 13)",
+   "trials": 45,
+   "retrieved": 4,
+   "retrieved_rate": 0.089,
+   "retrieved_ci95": [
+    0.035,
+    0.207
+   ],
+   "toppled": 3,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 2,
+   "method": "heuristic (study 13)",
+   "trials": 45,
+   "retrieved": 24,
+   "retrieved_rate": 0.533,
+   "retrieved_ci95": [
+    0.391,
+    0.671
+   ],
+   "toppled": 2,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 2,
+   "method": "heuristic + sim check",
+   "trials": 45,
+   "retrieved": 27,
+   "retrieved_rate": 0.6,
+   "retrieved_ci95": [
+    0.455,
+    0.73
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.2,
+   "mean_planning_s": 6.3
+  },
+  {
+   "n_cylinders": 2,
+   "method": "I-M4M, 1 sweep",
+   "trials": 45,
+   "retrieved": 38,
+   "retrieved_rate": 0.844,
+   "retrieved_ci95": [
+    0.712,
+    0.923
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.84,
+   "mean_simulations": 1.69,
+   "mean_planning_s": 8.66
+  },
+  {
+   "n_cylinders": 2,
+   "method": "I-M4M, 3 sweeps",
+   "trials": 45,
+   "retrieved": 38,
+   "retrieved_rate": 0.844,
+   "retrieved_ci95": [
+    0.712,
+    0.923
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.84,
+   "mean_simulations": 1.69,
+   "mean_planning_s": 7.81
+  },
+  {
+   "n_cylinders": 2,
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 45,
+   "retrieved": 27,
+   "retrieved_rate": 0.6,
+   "retrieved_ci95": [
+    0.455,
+    0.73
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.27,
+   "mean_planning_s": 3.43
+  },
+  {
+   "n_cylinders": 2,
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 45,
+   "retrieved": 38,
+   "retrieved_rate": 0.844,
+   "retrieved_ci95": [
+    0.712,
+    0.923
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.84,
+   "mean_simulations": 1.69,
+   "mean_planning_s": 4.45
+  },
+  {
+   "n_cylinders": 2,
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 45,
+   "retrieved": 38,
+   "retrieved_rate": 0.844,
+   "retrieved_ci95": [
+    0.712,
+    0.923
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.84,
+   "mean_simulations": 1.69,
+   "mean_planning_s": 4.45
+  },
+  {
+   "n_cylinders": 2,
+   "method": "PHIA blind, 1 sweep",
+   "trials": 45,
+   "retrieved": 43,
+   "retrieved_rate": 0.956,
+   "retrieved_ci95": [
+    0.852,
+    0.988
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.96,
+   "mean_simulations": 0.0,
+   "mean_planning_s": 0.9
+  },
+  {
+   "n_cylinders": 2,
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 45,
+   "retrieved": 43,
+   "retrieved_rate": 0.956,
+   "retrieved_ci95": [
+    0.852,
+    0.988
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.96,
+   "mean_simulations": 3.51,
+   "mean_planning_s": 9.4
+  },
+  {
+   "n_cylinders": 2,
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 45,
+   "retrieved": 43,
+   "retrieved_rate": 0.956,
+   "retrieved_ci95": [
+    0.852,
+    0.988
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.96,
+   "mean_simulations": 3.51,
+   "mean_planning_s": 9.4
+  },
+  {
+   "n_cylinders": 3,
+   "method": "random (study 13)",
+   "trials": 45,
+   "retrieved": 12,
+   "retrieved_rate": 0.267,
+   "retrieved_ci95": [
+    0.16,
+    0.41
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 3,
+   "method": "heuristic (study 13)",
+   "trials": 45,
+   "retrieved": 33,
+   "retrieved_rate": 0.733,
+   "retrieved_ci95": [
+    0.59,
+    0.84
+   ],
+   "toppled": 2,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 3,
+   "method": "heuristic + sim check",
+   "trials": 45,
+   "retrieved": 35,
+   "retrieved_rate": 0.778,
+   "retrieved_ci95": [
+    0.637,
+    0.875
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.07,
+   "mean_planning_s": 3.78
+  },
+  {
+   "n_cylinders": 3,
+   "method": "I-M4M, 1 sweep",
+   "trials": 45,
+   "retrieved": 44,
+   "retrieved_rate": 0.978,
+   "retrieved_ci95": [
+    0.884,
+    0.996
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.98,
+   "mean_simulations": 2.51,
+   "mean_planning_s": 8.2
+  },
+  {
+   "n_cylinders": 3,
+   "method": "I-M4M, 3 sweeps",
+   "trials": 45,
+   "retrieved": 44,
+   "retrieved_rate": 0.978,
+   "retrieved_ci95": [
+    0.884,
+    0.996
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.13,
+   "mean_simulations": 2.51,
+   "mean_planning_s": 8.27
+  },
+  {
+   "n_cylinders": 3,
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 45,
+   "retrieved": 35,
+   "retrieved_rate": 0.778,
+   "retrieved_ci95": [
+    0.637,
+    0.875
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.09,
+   "mean_planning_s": 3.73
+  },
+  {
+   "n_cylinders": 3,
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 45,
+   "retrieved": 44,
+   "retrieved_rate": 0.978,
+   "retrieved_ci95": [
+    0.884,
+    0.996
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.98,
+   "mean_simulations": 2.53,
+   "mean_planning_s": 8.04
+  },
+  {
+   "n_cylinders": 3,
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 45,
+   "retrieved": 44,
+   "retrieved_rate": 0.978,
+   "retrieved_ci95": [
+    0.884,
+    0.996
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.13,
+   "mean_simulations": 2.53,
+   "mean_planning_s": 8.12
+  },
+  {
+   "n_cylinders": 3,
+   "method": "PHIA blind, 1 sweep",
+   "trials": 44,
+   "retrieved": 41,
+   "retrieved_rate": 0.932,
+   "retrieved_ci95": [
+    0.818,
+    0.977
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.98,
+   "mean_simulations": 0.0,
+   "mean_planning_s": 1.15
+  },
+  {
+   "n_cylinders": 3,
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 45,
+   "retrieved": 45,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.921,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 4.76,
+   "mean_planning_s": 16.76
+  },
+  {
+   "n_cylinders": 3,
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 45,
+   "retrieved": 45,
+   "retrieved_rate": 1.0,
+   "retrieved_ci95": [
+    0.921,
+    1.0
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 4.76,
+   "mean_planning_s": 16.76
+  },
+  {
+   "n_cylinders": 4,
+   "method": "random (study 13)",
+   "trials": 45,
+   "retrieved": 6,
+   "retrieved_rate": 0.133,
+   "retrieved_ci95": [
+    0.063,
+    0.262
+   ],
+   "toppled": 2,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 4,
+   "method": "heuristic (study 13)",
+   "trials": 45,
+   "retrieved": 31,
+   "retrieved_rate": 0.689,
+   "retrieved_ci95": [
+    0.543,
+    0.805
+   ],
+   "toppled": 2,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 4,
+   "method": "heuristic + sim check",
+   "trials": 45,
+   "retrieved": 34,
+   "retrieved_rate": 0.756,
+   "retrieved_ci95": [
+    0.613,
+    0.858
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.27,
+   "mean_planning_s": 5.1
+  },
+  {
+   "n_cylinders": 4,
+   "method": "I-M4M, 1 sweep",
+   "trials": 45,
+   "retrieved": 35,
+   "retrieved_rate": 0.778,
+   "retrieved_ci95": [
+    0.637,
+    0.875
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.87,
+   "mean_simulations": 2.76,
+   "mean_planning_s": 9.66
+  },
+  {
+   "n_cylinders": 4,
+   "method": "I-M4M, 3 sweeps",
+   "trials": 45,
+   "retrieved": 35,
+   "retrieved_rate": 0.778,
+   "retrieved_ci95": [
+    0.637,
+    0.875
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.09,
+   "mean_simulations": 2.69,
+   "mean_planning_s": 9.68
+  },
+  {
+   "n_cylinders": 4,
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 45,
+   "retrieved": 35,
+   "retrieved_rate": 0.778,
+   "retrieved_ci95": [
+    0.637,
+    0.875
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.29,
+   "mean_planning_s": 4.97
+  },
+  {
+   "n_cylinders": 4,
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 45,
+   "retrieved": 35,
+   "retrieved_rate": 0.778,
+   "retrieved_ci95": [
+    0.637,
+    0.875
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.87,
+   "mean_simulations": 2.84,
+   "mean_planning_s": 9.97
+  },
+  {
+   "n_cylinders": 4,
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 45,
+   "retrieved": 35,
+   "retrieved_rate": 0.778,
+   "retrieved_ci95": [
+    0.637,
+    0.875
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.09,
+   "mean_simulations": 2.8,
+   "mean_planning_s": 10.04
+  },
+  {
+   "n_cylinders": 4,
+   "method": "PHIA blind, 1 sweep",
+   "trials": 44,
+   "retrieved": 29,
+   "retrieved_rate": 0.659,
+   "retrieved_ci95": [
+    0.511,
+    0.781
+   ],
+   "toppled": 6,
+   "mean_sweeps": 0.82,
+   "mean_simulations": 0.0,
+   "mean_planning_s": 1.32
+  },
+  {
+   "n_cylinders": 4,
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 45,
+   "retrieved": 40,
+   "retrieved_rate": 0.889,
+   "retrieved_ci95": [
+    0.765,
+    0.952
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.89,
+   "mean_simulations": 4.33,
+   "mean_planning_s": 17.96
+  },
+  {
+   "n_cylinders": 4,
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 45,
+   "retrieved": 40,
+   "retrieved_rate": 0.889,
+   "retrieved_ci95": [
+    0.765,
+    0.952
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.89,
+   "mean_simulations": 4.33,
+   "mean_planning_s": 17.96
+  },
+  {
+   "n_cylinders": 5,
+   "method": "random (study 13)",
+   "trials": 45,
+   "retrieved": 3,
+   "retrieved_rate": 0.067,
+   "retrieved_ci95": [
+    0.023,
+    0.179
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 5,
+   "method": "heuristic (study 13)",
+   "trials": 45,
+   "retrieved": 30,
+   "retrieved_rate": 0.667,
+   "retrieved_ci95": [
+    0.521,
+    0.786
+   ],
+   "toppled": 4,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 5,
+   "method": "heuristic + sim check",
+   "trials": 45,
+   "retrieved": 32,
+   "retrieved_rate": 0.711,
+   "retrieved_ci95": [
+    0.566,
+    0.823
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.33,
+   "mean_planning_s": 5.46
+  },
+  {
+   "n_cylinders": 5,
+   "method": "I-M4M, 1 sweep",
+   "trials": 45,
+   "retrieved": 37,
+   "retrieved_rate": 0.822,
+   "retrieved_ci95": [
+    0.687,
+    0.907
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.96,
+   "mean_simulations": 4.22,
+   "mean_planning_s": 14.94
+  },
+  {
+   "n_cylinders": 5,
+   "method": "I-M4M, 3 sweeps",
+   "trials": 45,
+   "retrieved": 38,
+   "retrieved_rate": 0.844,
+   "retrieved_ci95": [
+    0.712,
+    0.923
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.62,
+   "mean_simulations": 5.4,
+   "mean_planning_s": 20.2
+  },
+  {
+   "n_cylinders": 5,
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 45,
+   "retrieved": 34,
+   "retrieved_rate": 0.756,
+   "retrieved_ci95": [
+    0.613,
+    0.858
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.29,
+   "mean_planning_s": 5.33
+  },
+  {
+   "n_cylinders": 5,
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 45,
+   "retrieved": 37,
+   "retrieved_rate": 0.822,
+   "retrieved_ci95": [
+    0.687,
+    0.907
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.96,
+   "mean_simulations": 4.16,
+   "mean_planning_s": 14.9
+  },
+  {
+   "n_cylinders": 5,
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 45,
+   "retrieved": 39,
+   "retrieved_rate": 0.867,
+   "retrieved_ci95": [
+    0.738,
+    0.937
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.58,
+   "mean_simulations": 5.2,
+   "mean_planning_s": 19.49
+  },
+  {
+   "n_cylinders": 5,
+   "method": "PHIA blind, 1 sweep",
+   "trials": 44,
+   "retrieved": 29,
+   "retrieved_rate": 0.659,
+   "retrieved_ci95": [
+    0.511,
+    0.781
+   ],
+   "toppled": 6,
+   "mean_sweeps": 0.86,
+   "mean_simulations": 0.0,
+   "mean_planning_s": 1.42
+  },
+  {
+   "n_cylinders": 5,
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 45,
+   "retrieved": 40,
+   "retrieved_rate": 0.889,
+   "retrieved_ci95": [
+    0.765,
+    0.952
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.98,
+   "mean_simulations": 5.11,
+   "mean_planning_s": 23.16
+  },
+  {
+   "n_cylinders": 5,
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 45,
+   "retrieved": 42,
+   "retrieved_rate": 0.933,
+   "retrieved_ci95": [
+    0.821,
+    0.977
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.09,
+   "mean_simulations": 5.47,
+   "mean_planning_s": 24.89
+  },
+  {
+   "n_cylinders": 6,
+   "method": "random (study 13)",
+   "trials": 44,
+   "retrieved": 8,
+   "retrieved_rate": 0.182,
+   "retrieved_ci95": [
+    0.095,
+    0.32
+   ],
+   "toppled": 6,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 6,
+   "method": "heuristic (study 13)",
+   "trials": 45,
+   "retrieved": 23,
+   "retrieved_rate": 0.511,
+   "retrieved_ci95": [
+    0.37,
+    0.65
+   ],
+   "toppled": 7,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 6,
+   "method": "heuristic + sim check",
+   "trials": 45,
+   "retrieved": 24,
+   "retrieved_rate": 0.533,
+   "retrieved_ci95": [
+    0.391,
+    0.671
+   ],
+   "toppled": 2,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.29,
+   "mean_planning_s": 5.44
+  },
+  {
+   "n_cylinders": 6,
+   "method": "I-M4M, 1 sweep",
+   "trials": 45,
+   "retrieved": 35,
+   "retrieved_rate": 0.778,
+   "retrieved_ci95": [
+    0.637,
+    0.875
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.89,
+   "mean_simulations": 4.13,
+   "mean_planning_s": 16.16
+  },
+  {
+   "n_cylinders": 6,
+   "method": "I-M4M, 3 sweeps",
+   "trials": 45,
+   "retrieved": 36,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.662,
+    0.891
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.51,
+   "mean_simulations": 4.8,
+   "mean_planning_s": 20.0
+  },
+  {
+   "n_cylinders": 6,
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 45,
+   "retrieved": 26,
+   "retrieved_rate": 0.578,
+   "retrieved_ci95": [
+    0.433,
+    0.71
+   ],
+   "toppled": 2,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.36,
+   "mean_planning_s": 5.69
+  },
+  {
+   "n_cylinders": 6,
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 45,
+   "retrieved": 35,
+   "retrieved_rate": 0.778,
+   "retrieved_ci95": [
+    0.637,
+    0.875
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.89,
+   "mean_simulations": 4.33,
+   "mean_planning_s": 17.03
+  },
+  {
+   "n_cylinders": 6,
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 45,
+   "retrieved": 36,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.662,
+    0.891
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.53,
+   "mean_simulations": 4.78,
+   "mean_planning_s": 19.6
+  },
+  {
+   "n_cylinders": 6,
+   "method": "PHIA blind, 1 sweep",
+   "trials": 45,
+   "retrieved": 26,
+   "retrieved_rate": 0.578,
+   "retrieved_ci95": [
+    0.433,
+    0.71
+   ],
+   "toppled": 11,
+   "mean_sweeps": 0.82,
+   "mean_simulations": 0.0,
+   "mean_planning_s": 1.44
+  },
+  {
+   "n_cylinders": 6,
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 45,
+   "retrieved": 36,
+   "retrieved_rate": 0.8,
+   "retrieved_ci95": [
+    0.662,
+    0.891
+   ],
+   "toppled": 2,
+   "mean_sweeps": 0.89,
+   "mean_simulations": 5.22,
+   "mean_planning_s": 26.13
+  },
+  {
+   "n_cylinders": 6,
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 45,
+   "retrieved": 39,
+   "retrieved_rate": 0.867,
+   "retrieved_ci95": [
+    0.738,
+    0.937
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 6.53,
+   "mean_planning_s": 32.98
+  },
+  {
+   "n_cylinders": 8,
+   "method": "random (study 13)",
+   "trials": 45,
+   "retrieved": 7,
+   "retrieved_rate": 0.156,
+   "retrieved_ci95": [
+    0.077,
+    0.288
+   ],
+   "toppled": 7,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 8,
+   "method": "heuristic (study 13)",
+   "trials": 43,
+   "retrieved": 23,
+   "retrieved_rate": 0.535,
+   "retrieved_ci95": [
+    0.389,
+    0.675
+   ],
+   "toppled": 6,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": 8,
+   "method": "heuristic + sim check",
+   "trials": 45,
+   "retrieved": 27,
+   "retrieved_rate": 0.6,
+   "retrieved_ci95": [
+    0.455,
+    0.73
+   ],
+   "toppled": 3,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.62,
+   "mean_planning_s": 8.85
+  },
+  {
+   "n_cylinders": 8,
+   "method": "I-M4M, 1 sweep",
+   "trials": 45,
+   "retrieved": 24,
+   "retrieved_rate": 0.533,
+   "retrieved_ci95": [
+    0.391,
+    0.671
+   ],
+   "toppled": 3,
+   "mean_sweeps": 0.67,
+   "mean_simulations": 4.16,
+   "mean_planning_s": 20.02
+  },
+  {
+   "n_cylinders": 8,
+   "method": "I-M4M, 3 sweeps",
+   "trials": 45,
+   "retrieved": 27,
+   "retrieved_rate": 0.6,
+   "retrieved_ci95": [
+    0.455,
+    0.73
+   ],
+   "toppled": 2,
+   "mean_sweeps": 1.33,
+   "mean_simulations": 5.47,
+   "mean_planning_s": 27.87
+  },
+  {
+   "n_cylinders": 8,
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 45,
+   "retrieved": 28,
+   "retrieved_rate": 0.622,
+   "retrieved_ci95": [
+    0.476,
+    0.749
+   ],
+   "toppled": 3,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.98,
+   "mean_planning_s": 9.98
+  },
+  {
+   "n_cylinders": 8,
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 45,
+   "retrieved": 24,
+   "retrieved_rate": 0.533,
+   "retrieved_ci95": [
+    0.391,
+    0.671
+   ],
+   "toppled": 3,
+   "mean_sweeps": 0.67,
+   "mean_simulations": 4.09,
+   "mean_planning_s": 19.85
+  },
+  {
+   "n_cylinders": 8,
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 45,
+   "retrieved": 27,
+   "retrieved_rate": 0.6,
+   "retrieved_ci95": [
+    0.455,
+    0.73
+   ],
+   "toppled": 2,
+   "mean_sweeps": 1.29,
+   "mean_simulations": 5.87,
+   "mean_planning_s": 28.44
+  },
+  {
+   "n_cylinders": 8,
+   "method": "PHIA blind, 1 sweep",
+   "trials": 43,
+   "retrieved": 9,
+   "retrieved_rate": 0.209,
+   "retrieved_ci95": [
+    0.114,
+    0.352
+   ],
+   "toppled": 13,
+   "mean_sweeps": 0.6,
+   "mean_simulations": 0.0,
+   "mean_planning_s": 1.69
+  },
+  {
+   "n_cylinders": 8,
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 45,
+   "retrieved": 33,
+   "retrieved_rate": 0.733,
+   "retrieved_ci95": [
+    0.59,
+    0.84
+   ],
+   "toppled": 0,
+   "mean_sweeps": 0.96,
+   "mean_simulations": 5.98,
+   "mean_planning_s": 37.19
+  },
+  {
+   "n_cylinders": 8,
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 45,
+   "retrieved": 39,
+   "retrieved_rate": 0.867,
+   "retrieved_ci95": [
+    0.738,
+    0.937
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.2,
+   "mean_simulations": 7.89,
+   "mean_planning_s": 48.83
+  },
+  {
+   "n_cylinders": "all",
+   "method": "random (study 13)",
+   "trials": 269,
+   "retrieved": 40,
+   "retrieved_rate": 0.149,
+   "retrieved_ci95": [
+    0.111,
+    0.196
+   ],
+   "toppled": 18,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": "all",
+   "method": "heuristic (study 13)",
+   "trials": 268,
+   "retrieved": 164,
+   "retrieved_rate": 0.612,
+   "retrieved_ci95": [
+    0.552,
+    0.668
+   ],
+   "toppled": 23,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "n_cylinders": "all",
+   "method": "heuristic + sim check",
+   "trials": 270,
+   "retrieved": 179,
+   "retrieved_rate": 0.663,
+   "retrieved_ci95": [
+    0.605,
+    0.717
+   ],
+   "toppled": 7,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.3,
+   "mean_planning_s": 5.82
+  },
+  {
+   "n_cylinders": "all",
+   "method": "I-M4M, 1 sweep",
+   "trials": 270,
+   "retrieved": 213,
+   "retrieved_rate": 0.789,
+   "retrieved_ci95": [
+    0.736,
+    0.833
+   ],
+   "toppled": 6,
+   "mean_sweeps": 0.87,
+   "mean_simulations": 3.24,
+   "mean_planning_s": 12.94
+  },
+  {
+   "n_cylinders": "all",
+   "method": "I-M4M, 3 sweeps",
+   "trials": 270,
+   "retrieved": 218,
+   "retrieved_rate": 0.807,
+   "retrieved_ci95": [
+    0.756,
+    0.85
+   ],
+   "toppled": 4,
+   "mean_sweeps": 1.26,
+   "mean_simulations": 3.76,
+   "mean_planning_s": 15.64
+  },
+  {
+   "n_cylinders": "all",
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 270,
+   "retrieved": 185,
+   "retrieved_rate": 0.685,
+   "retrieved_ci95": [
+    0.628,
+    0.738
+   ],
+   "toppled": 7,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.38,
+   "mean_planning_s": 5.52
+  },
+  {
+   "n_cylinders": "all",
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 270,
+   "retrieved": 213,
+   "retrieved_rate": 0.789,
+   "retrieved_ci95": [
+    0.736,
+    0.833
+   ],
+   "toppled": 6,
+   "mean_sweeps": 0.87,
+   "mean_simulations": 3.27,
+   "mean_planning_s": 12.37
+  },
+  {
+   "n_cylinders": "all",
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 270,
+   "retrieved": 219,
+   "retrieved_rate": 0.811,
+   "retrieved_ci95": [
+    0.76,
+    0.853
+   ],
+   "toppled": 4,
+   "mean_sweeps": 1.24,
+   "mean_simulations": 3.81,
+   "mean_planning_s": 15.02
+  },
+  {
+   "n_cylinders": "all",
+   "method": "PHIA blind, 1 sweep",
+   "trials": 265,
+   "retrieved": 177,
+   "retrieved_rate": 0.668,
+   "retrieved_ci95": [
+    0.609,
+    0.722
+   ],
+   "toppled": 37,
+   "mean_sweeps": 0.84,
+   "mean_simulations": 0.0,
+   "mean_planning_s": 1.32
+  },
+  {
+   "n_cylinders": "all",
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 270,
+   "retrieved": 237,
+   "retrieved_rate": 0.878,
+   "retrieved_ci95": [
+    0.833,
+    0.912
+   ],
+   "toppled": 3,
+   "mean_sweeps": 0.94,
+   "mean_simulations": 4.82,
+   "mean_planning_s": 21.77
+  },
+  {
+   "n_cylinders": "all",
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 270,
+   "retrieved": 248,
+   "retrieved_rate": 0.919,
+   "retrieved_ci95": [
+    0.88,
+    0.946
+   ],
+   "toppled": 3,
+   "mean_sweeps": 1.02,
+   "mean_simulations": 5.41,
+   "mean_planning_s": 25.14
+  }
+ ],
+ "held_out_by_difficulty": [
+  {
+   "difficulty": "easy",
+   "method": "random (study 13)",
+   "trials": 125,
+   "retrieved": 24,
+   "retrieved_rate": 0.192,
+   "retrieved_ci95": [
+    0.133,
+    0.27
+   ],
+   "toppled": 4,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "difficulty": "easy",
+   "method": "heuristic (study 13)",
+   "trials": 126,
+   "retrieved": 81,
+   "retrieved_rate": 0.643,
+   "retrieved_ci95": [
+    0.556,
+    0.721
+   ],
+   "toppled": 9,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "difficulty": "easy",
+   "method": "heuristic + sim check",
+   "trials": 126,
+   "retrieved": 90,
+   "retrieved_rate": 0.714,
+   "retrieved_ci95": [
+    0.63,
+    0.786
+   ],
+   "toppled": 2,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.2,
+   "mean_planning_s": 5.14
+  },
+  {
+   "difficulty": "easy",
+   "method": "I-M4M, 1 sweep",
+   "trials": 126,
+   "retrieved": 105,
+   "retrieved_rate": 0.833,
+   "retrieved_ci95": [
+    0.759,
+    0.888
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.87,
+   "mean_simulations": 2.18,
+   "mean_planning_s": 8.53
+  },
+  {
+   "difficulty": "easy",
+   "method": "I-M4M, 3 sweeps",
+   "trials": 126,
+   "retrieved": 105,
+   "retrieved_rate": 0.833,
+   "retrieved_ci95": [
+    0.759,
+    0.888
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.99,
+   "mean_simulations": 2.24,
+   "mean_planning_s": 8.59
+  },
+  {
+   "difficulty": "easy",
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 126,
+   "retrieved": 92,
+   "retrieved_rate": 0.73,
+   "retrieved_ci95": [
+    0.647,
+    0.8
+   ],
+   "toppled": 2,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.25,
+   "mean_planning_s": 4.16
+  },
+  {
+   "difficulty": "easy",
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 126,
+   "retrieved": 105,
+   "retrieved_rate": 0.833,
+   "retrieved_ci95": [
+    0.759,
+    0.888
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.87,
+   "mean_simulations": 2.12,
+   "mean_planning_s": 6.86
+  },
+  {
+   "difficulty": "easy",
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 126,
+   "retrieved": 105,
+   "retrieved_rate": 0.833,
+   "retrieved_ci95": [
+    0.759,
+    0.888
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.99,
+   "mean_simulations": 2.24,
+   "mean_planning_s": 7.46
+  },
+  {
+   "difficulty": "easy",
+   "method": "PHIA blind, 1 sweep",
+   "trials": 124,
+   "retrieved": 114,
+   "retrieved_rate": 0.919,
+   "retrieved_ci95": [
+    0.858,
+    0.956
+   ],
+   "toppled": 2,
+   "mean_sweeps": 0.93,
+   "mean_simulations": 0.0,
+   "mean_planning_s": 0.94
+  },
+  {
+   "difficulty": "easy",
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 126,
+   "retrieved": 117,
+   "retrieved_rate": 0.929,
+   "retrieved_ci95": [
+    0.87,
+    0.962
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.93,
+   "mean_simulations": 3.44,
+   "mean_planning_s": 11.48
+  },
+  {
+   "difficulty": "easy",
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 126,
+   "retrieved": 117,
+   "retrieved_rate": 0.929,
+   "retrieved_ci95": [
+    0.87,
+    0.962
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.93,
+   "mean_simulations": 3.44,
+   "mean_planning_s": 11.48
+  },
+  {
+   "difficulty": "medium",
+   "method": "random (study 13)",
+   "trials": 88,
+   "retrieved": 9,
+   "retrieved_rate": 0.102,
+   "retrieved_ci95": [
+    0.055,
+    0.183
+   ],
+   "toppled": 7,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "difficulty": "medium",
+   "method": "heuristic (study 13)",
+   "trials": 87,
+   "retrieved": 56,
+   "retrieved_rate": 0.644,
+   "retrieved_ci95": [
+    0.539,
+    0.736
+   ],
+   "toppled": 4,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "difficulty": "medium",
+   "method": "heuristic + sim check",
+   "trials": 88,
+   "retrieved": 60,
+   "retrieved_rate": 0.682,
+   "retrieved_ci95": [
+    0.579,
+    0.77
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.28,
+   "mean_planning_s": 5.57
+  },
+  {
+   "difficulty": "medium",
+   "method": "I-M4M, 1 sweep",
+   "trials": 88,
+   "retrieved": 68,
+   "retrieved_rate": 0.773,
+   "retrieved_ci95": [
+    0.675,
+    0.848
+   ],
+   "toppled": 2,
+   "mean_sweeps": 0.92,
+   "mean_simulations": 3.88,
+   "mean_planning_s": 14.75
+  },
+  {
+   "difficulty": "medium",
+   "method": "I-M4M, 3 sweeps",
+   "trials": 88,
+   "retrieved": 71,
+   "retrieved_rate": 0.807,
+   "retrieved_ci95": [
+    0.712,
+    0.876
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.47,
+   "mean_simulations": 4.85,
+   "mean_planning_s": 20.1
+  },
+  {
+   "difficulty": "medium",
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 88,
+   "retrieved": 61,
+   "retrieved_rate": 0.693,
+   "retrieved_ci95": [
+    0.59,
+    0.78
+   ],
+   "toppled": 0,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.38,
+   "mean_planning_s": 5.74
+  },
+  {
+   "difficulty": "medium",
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 88,
+   "retrieved": 68,
+   "retrieved_rate": 0.773,
+   "retrieved_ci95": [
+    0.675,
+    0.848
+   ],
+   "toppled": 2,
+   "mean_sweeps": 0.92,
+   "mean_simulations": 3.89,
+   "mean_planning_s": 14.69
+  },
+  {
+   "difficulty": "medium",
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 88,
+   "retrieved": 72,
+   "retrieved_rate": 0.818,
+   "retrieved_ci95": [
+    0.725,
+    0.885
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.45,
+   "mean_simulations": 4.99,
+   "mean_planning_s": 19.94
+  },
+  {
+   "difficulty": "medium",
+   "method": "PHIA blind, 1 sweep",
+   "trials": 86,
+   "retrieved": 55,
+   "retrieved_rate": 0.64,
+   "retrieved_ci95": [
+    0.534,
+    0.733
+   ],
+   "toppled": 14,
+   "mean_sweeps": 0.86,
+   "mean_simulations": 0.0,
+   "mean_planning_s": 1.45
+  },
+  {
+   "difficulty": "medium",
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 88,
+   "retrieved": 80,
+   "retrieved_rate": 0.909,
+   "retrieved_ci95": [
+    0.831,
+    0.953
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.93,
+   "mean_simulations": 5.67,
+   "mean_planning_s": 26.08
+  },
+  {
+   "difficulty": "medium",
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 88,
+   "retrieved": 81,
+   "retrieved_rate": 0.92,
+   "retrieved_ci95": [
+    0.845,
+    0.961
+   ],
+   "toppled": 1,
+   "mean_sweeps": 0.94,
+   "mean_simulations": 5.69,
+   "mean_planning_s": 26.18
+  },
+  {
+   "difficulty": "hard",
+   "method": "random (study 13)",
+   "trials": 56,
+   "retrieved": 7,
+   "retrieved_rate": 0.125,
+   "retrieved_ci95": [
+    0.062,
+    0.236
+   ],
+   "toppled": 7,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "difficulty": "hard",
+   "method": "heuristic (study 13)",
+   "trials": 55,
+   "retrieved": 27,
+   "retrieved_rate": 0.491,
+   "retrieved_ci95": [
+    0.364,
+    0.619
+   ],
+   "toppled": 10,
+   "mean_sweeps": 1.0,
+   "mean_simulations": null,
+   "mean_planning_s": null
+  },
+  {
+   "difficulty": "hard",
+   "method": "heuristic + sim check",
+   "trials": 56,
+   "retrieved": 29,
+   "retrieved_rate": 0.518,
+   "retrieved_ci95": [
+    0.39,
+    0.643
+   ],
+   "toppled": 5,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.54,
+   "mean_planning_s": 7.75
+  },
+  {
+   "difficulty": "hard",
+   "method": "I-M4M, 1 sweep",
+   "trials": 56,
+   "retrieved": 40,
+   "retrieved_rate": 0.714,
+   "retrieved_ci95": [
+    0.585,
+    0.816
+   ],
+   "toppled": 3,
+   "mean_sweeps": 0.77,
+   "mean_simulations": 4.64,
+   "mean_planning_s": 20.01
+  },
+  {
+   "difficulty": "hard",
+   "method": "I-M4M, 3 sweeps",
+   "trials": 56,
+   "retrieved": 42,
+   "retrieved_rate": 0.75,
+   "retrieved_ci95": [
+    0.623,
+    0.845
+   ],
+   "toppled": 2,
+   "mean_sweeps": 1.52,
+   "mean_simulations": 5.46,
+   "mean_planning_s": 24.48
+  },
+  {
+   "difficulty": "hard",
+   "method": "heuristic + sim check (relaxed)",
+   "trials": 56,
+   "retrieved": 32,
+   "retrieved_rate": 0.571,
+   "retrieved_ci95": [
+    0.441,
+    0.692
+   ],
+   "toppled": 5,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 1.68,
+   "mean_planning_s": 8.24
+  },
+  {
+   "difficulty": "hard",
+   "method": "I-M4M (relaxed), 1 sweep",
+   "trials": 56,
+   "retrieved": 40,
+   "retrieved_rate": 0.714,
+   "retrieved_ci95": [
+    0.585,
+    0.816
+   ],
+   "toppled": 3,
+   "mean_sweeps": 0.77,
+   "mean_simulations": 4.91,
+   "mean_planning_s": 21.15
+  },
+  {
+   "difficulty": "hard",
+   "method": "I-M4M (relaxed), 3 sweeps",
+   "trials": 56,
+   "retrieved": 42,
+   "retrieved_rate": 0.75,
+   "retrieved_ci95": [
+    0.623,
+    0.845
+   ],
+   "toppled": 2,
+   "mean_sweeps": 1.48,
+   "mean_simulations": 5.5,
+   "mean_planning_s": 24.31
+  },
+  {
+   "difficulty": "hard",
+   "method": "PHIA blind, 1 sweep",
+   "trials": 55,
+   "retrieved": 8,
+   "retrieved_rate": 0.145,
+   "retrieved_ci95": [
+    0.076,
+    0.262
+   ],
+   "toppled": 21,
+   "mean_sweeps": 0.62,
+   "mean_simulations": 0.0,
+   "mean_planning_s": 1.95
+  },
+  {
+   "difficulty": "hard",
+   "method": "PHIS + fallback (relaxed), 1 sweep",
+   "trials": 56,
+   "retrieved": 40,
+   "retrieved_rate": 0.714,
+   "retrieved_ci95": [
+    0.585,
+    0.816
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.0,
+   "mean_simulations": 6.59,
+   "mean_planning_s": 38.13
+  },
+  {
+   "difficulty": "hard",
+   "method": "PHIS + fallback (relaxed), 3 sweeps",
+   "trials": 56,
+   "retrieved": 50,
+   "retrieved_rate": 0.893,
+   "retrieved_ci95": [
+    0.785,
+    0.95
+   ],
+   "toppled": 1,
+   "mean_sweeps": 1.36,
+   "mean_simulations": 9.43,
+   "mean_planning_s": 54.22
+  }
+ ]
+}

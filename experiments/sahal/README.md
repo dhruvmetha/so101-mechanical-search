@@ -2,7 +2,7 @@
 
 The shelf task's board (`so101sim/shelf.py`): the red cylinder alone (studies 01 to 06), then with two grays (07, 08),
 then three grays in random scenes (10, 11; 11 with wider, shorter cylinders). Full simulator state, no repo files
-changed. **Known issues, not yet fixed: HANDOFF.md section 15.** Demo videos: `videos/` (`videos/README.md`).
+changed. **Known issues, not yet fixed: HANDOFF.md section 20.** A new session starts at HANDOFF.md section 1. Demo videos: `videos/` (`videos/README.md`).
 `HANDOFF.md` is the summary for Dhruv. Each study's README has its question, method, results and caveats.
 
 | study | question |
@@ -18,8 +18,12 @@ changed. **Known issues, not yet fixed: HANDOFF.md section 15.** Demo videos: `v
 | `studies/10_random_sweeps` | in random blocked scenes (red + 3 grays), how often does one random sensible sweep make the red retrievable |
 | `studies/11_wide_cylinders` | wider, shorter cylinders (r 2.25 cm, 5 cm tall) that sweeps never topple; study 10 again at that size |
 | `studies/12_clutter_scaling` | outcome rule v2 (studies 10 and 11 recounted), then success of one random sweep against clutter, N = 3 to 10 wide cylinders: 27.8% to 7.8% |
+| `studies/13_heuristic_vs_random` | one corridor-clearing heuristic sweep against one random sweep, (start, end), N = 2 to 5: 64% against 19% full retrievals |
+| `studies/14_imm4m` | an I-M4M-style planner (CBS + simulated sweeps, 1 or 3 sweeps) against study 13's sweeps and the heuristic with a sim check, N = 2 to 8: 77% / 80% against 66%, 59% and 19% |
+| `studies/15_ph` | persistent homology (PHIA, PHIS) alone: h options, fallback candidates, a relaxed validity rule; on 300 scenes PHIS + fallback (3 sweeps) 92% against I-M4M 82% |
+| `studies/16_combined` | stage 3, the combined planner: group CBS (blockers grouped by distance and CBS exit direction, one sweep per group), then PHIS + fallback, first plan found; N = 2 to 8 and 10: 93% (3 sweeps) against PHIS + fallback 92% on 305 shared scenes, at half the simulations; 86% at N = 10 |
 
-Latest, in brief (details in HANDOFF.md, sections 10 to 14):
+Latest, in brief (details in HANDOFF.md, sections 11 to 19):
 
 - **07, retrieval check.** `can_retrieve(env, mode)`. `"hybrid"` (default, for search): the env's own refusals,
   then the plan's smallest gap to a gray: −5 mm or more is yes, an overlap over 33 mm is no, in between it simulates
@@ -42,7 +46,7 @@ Latest, in brief (details in HANDOFF.md, sections 10 to 14):
   | success | 27.1% | 20.5% |
   | still blocked | 55.6% | 70.5% |
   | toppled, as reported | 10.6% | 0.55% |
-  | toppled, recounted with rule v2 (study 12, HANDOFF section 14) | 11.8% | 4.7% |
+  | toppled, recounted with rule v2 (study 12, HANDOFF section 15) | 11.8% | 4.7% |
   | jammed | 6.0% | 8.3% |
   | glitch-flagged | 2.8% | 5.8% |
 
@@ -58,7 +62,10 @@ Latest, in brief (details in HANDOFF.md, sections 10 to 14):
 
 `common/`: the env (`shelf_env.py`), what is measured (`measures.py`), plots (`plotting.py`), and running and saving
 (`runner.py`), the retrieval check (`retrieval_check.py`), scenes (`scenes.py`, stored in `scenes/`), other cylinder
-sizes (`cylinder_size.py`), random sweeps (`random_sweeps.py`) and demo videos (`sweep_videos.py`). `skills/`: new skills built on the repo's primitives (`sweep.py`).
+sizes (`cylinder_size.py`), random sweeps (`random_sweeps.py`), demo videos (`sweep_videos.py`), the red's retrieval corridor and its blockers
+(`ngr.py`), heuristic and random (start, end) sweeps (`heuristic_sweep.py`), study 13's single-sweep methods (`sweep_methods.py`), Conflict-Based
+Search for where the grays go (`cbs.py`), CBS paths as sweeps (`push_from_path.py`) and the I-M4M-style planner (`imm4m.py`). `skills/`: new skills
+built on the repo's primitives (`sweep.py`). `tests/`: unit tests (`test_cbs.py`; run with the venv's Python).
 
 ## Run
 
