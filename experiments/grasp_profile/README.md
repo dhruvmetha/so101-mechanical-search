@@ -1,0 +1,13 @@
+# Paired grasp infrastructure audit
+
+Both sides use the lazy planner and configuration 394 from the previous benchmark. Each pair runs sequentially on a pinned core with alternating order, separate processes and the same scene. The 320 layouts for each robot include 80 instances per blocker group. The pilots use two additional layouts per robot.
+
+The worker extends the existing lazy search probes. Run it with the corresponding package snapshots, native timer and allocation wrappers, and fixed fixture. The pilot compiles the two libraries and records their checksums for the full panel. Its third pass checks the SIMD clearances against exact queries. The two timed passes exclude that audit. The verifier checks each against the frozen lazy run, including proposal ordering, grasp dependencies, controls, state hashes, steps, attempts, returned archive and independent replay. Rejection and replay failures remain in the denominators.
+
+Both adapters run four-lane forward kinematics, geometry checks and a shared VAMP validation loop. The first and last poses of dense trajectories retain exact checks. Model edits invalidate the affected topology. The fixture poses are refreshed for each query. SO-101 can reuse a closed extraction between different jaw openings within one fixed parked grasp grid. KUKA keeps its existing grasp grid and ranking cache. The planner still reviews every populated arrangement and simulates every charged sweep.
+
+The report gives an additive search partition, separate replay timing and nested operations with counts. A VAMP solve can return a direct edge without building a tree. A physical call is one simulated sweep, including its separation and settling. The physics timer measures calls to mj_step from native search code. C++ allocation probes count operator new calls linked into the adapter, excluding allocations inside MuJoCo, Python, the OS and external libraries. A timing flag calls for inspection and is independent of the exact behavior gate.
+
+## Off-shelf contact diagnostic
+
+In a separate process, `parked.py` compares idle stepping before and after masking the off-shelf cylinders. `parked_stroke.py` captures the first actual contact stroke for each SO-101 pilot. It reproduces the original actuator interpolation, checks the full terminal position and velocity against native execution, then repeats the same controls with the parked geom masks set to zero. It reports the first divergent active step and the peak and final cylinder-center discrepancies in millimeters. These disposable runs cannot affect the comparison. Idle agreement alone did not predict agreement under contact.

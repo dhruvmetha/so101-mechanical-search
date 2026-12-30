@@ -20,7 +20,36 @@ dependencies = [
 mjx = ["mujoco-mjx[warp]==3.8.1", "jax[cuda12]"]
 
 [tool.setuptools]
-packages = ["so101sim"]
+packages = [
+    "so101sim",
+    "so101sim.models",
+    "shelf_search",
+    "shelf_search.envs",
+    "shelf_search.evaluation",
+    "shelf_search.planners",
+    "shelf_search.proposals",
+    "shelf_search.robots",
+    "shelf_search.robots.kuka",
+    "shelf_search.robots.kuka.bindings",
+    "shelf_search.robots.kuka.vamp",
+    "shelf_search.robots.so101",
+    "shelf_search.robots.so101.runtime",
+    "shelf_search.robots.so101.runtime.common",
+    "shelf_search.robots.so101.runtime.skills",
+    "shelf_search.robots.so101.runtime.so101_vamp",
+    "shelf_search.robots.so101.runtime.so101sim",
+    "shelf_search.search",
+]
+package-dir = { "so101sim.models" = "models" }
+
+[tool.setuptools.package-data]
+"so101sim.models" = ["*.xml", "robotstudio_so101/*.xml", "robotstudio_so101/LICENSE", "robotstudio_so101/assets/*.stl"]
+"shelf_search" = ["data/*.json", "data/*.csv"]
+"shelf_search.robots.kuka" = ["*.xml", "*.STL", "*.LICENSE", "assets/*.obj"]
+"shelf_search.robots.so101.runtime" = ["reach_grid.csv"]
+"shelf_search.robots" = ["*.hh", "build_native.sh"]
+"shelf_search.robots.kuka.vamp" = ["*.cpp", "*.hh", "*.sh"]
+"shelf_search.robots.so101.runtime.so101_vamp" = ["*.cpp", "*.sh", "*.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

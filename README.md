@@ -8,6 +8,8 @@ only inside the bin. `so101sim.mechsearch` has a 30 Hz env and a pick/place/push
 Whether this trains a VLA or an RL policy is still open. The older `BinPickEnv`, which moves loose cubes
 into a small bin, still works.
 
+For the SO-101 and KUKA retrieval benchmark, see the [shelf search guide](docs/shelf-search.md).
+
 ## Run it
 
 ```bash

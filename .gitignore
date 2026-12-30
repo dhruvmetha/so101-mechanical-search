@@ -5,3 +5,6 @@ outputs/
 models/.candidate_*
 demonstrator/episodes/*.png
 MUJOCO_LOG.TXT
+
+# Locally built MuJoCo/VAMP libraries
+shelf_search/**/_rrtc.so
