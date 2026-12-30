@@ -24,6 +24,17 @@ Both robot environments build the physics and collision models with exactly the 
 
 See the [paired cylinder benchmark](../experiments/active_profile/README.md) for the comparison protocol.
 
+## Reproduce the SO-101 baseline
+
+The corrected 320-scene benchmark uses configuration 394, seed 2311, 32 sweep calls and at most three straight sweeps. The following command selects its settings on one main layout. Use a fresh archive path on each invocation.
+
+```bash
+SO101_SIMD=1 SO101_STRICT=1 SO101_KERNELS=scan,dense,stroke,ik,sample,rank \
+  python -m shelf_search so101 1604 394 --fixture fresh33 --sweep-planning lazy --archive plan.npz
+```
+
+The [solvability audit](../experiments/recovery/README.md) deliberately permits many independent searches on each failed scene. Keep that coverage separate from the baseline's success rate.
+
 ## Lazy sweep planning
 
 Use `make_env(..., sweep_planning="lazy")` or pass `--sweep-planning lazy` on the command line. Use `legacy` (the default) for historical experiments. Enable the native kernels described below to reproduce the paired comparison. For example, run a single SO-101 pilot from the project root after building the libraries.
